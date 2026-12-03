@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]  # other branches run through their pull request
+  pull_request:
+
+concurrency:  # a new commit cancels the run of the previous one on the same branch or pull request
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-2025  # MCP for Primavera P6 is a Windows product: same runner as its CI
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        # the private name check (P6DASH_FORBIDDEN) runs on the maintainer's PC only; node checks the page script
+        run: python -m pytest -q -p no:cacheprovider
+      - name: Demo dashboard
+        run: p6-dashboard build --xer tests/fixtures/demo_update.xer tests/fixtures/demo_baseline.xer --project DEMO-SS225 --out DEMO-SS225.dashboard.html
+      - uses: actions/upload-artifact@v7
+        if: matrix.python == '3.13'
+        with:
+          name: demo-dashboard
+          path: DEMO-SS225.dashboard.html
+          retention-days: 14

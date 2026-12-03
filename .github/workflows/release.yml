@@ -1,0 +1,48 @@
+name: Release
+
+# A tag vX.Y.Z builds the wheel, the source archive and the demo dashboard and opens a DRAFT GitHub release with
+# them; it is published by hand after the checks of RELEASING.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Version matches the tag
+        shell: bash
+        run: |
+          v=$(python -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('p6_dashboard/__init__.py').read())[1])")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "p6_dashboard.__version__ $v does not match tag $GITHUB_REF_NAME"; exit 1; }
+      - name: Install and test
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install --upgrade pip build
+          python -m pip install -e ".[dev]"
+          ruff check .
+          python -m pytest -q -p no:cacheprovider
+      - name: Build
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m build
+          p6-dashboard build --xer tests/fixtures/demo_update.xer tests/fixtures/demo_baseline.xer --project DEMO-SS225 --out dist/DEMO-SS225.dashboard.html
+      - name: Checksums
+        shell: bash
+        run: cd dist && sha256sum * > SHA256SUMS
+      - name: Draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(python -c "import re,sys; t=open('CHANGELOG.md',encoding='utf-8').read(); m=re.search(r'^## ' + re.escape(sys.argv[1]) + r'\b.*?\n(.*?)(?=^## |\Z)', t, re.S | re.M); print(m[1].strip() if m else '')" "${GITHUB_REF_NAME#v}")
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --title "p6-dashboard ${GITHUB_REF_NAME}" --notes "$notes"

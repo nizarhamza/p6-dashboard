@@ -14,6 +14,21 @@ dependencies = [
     "p6mcp @ git+https://github.com/nizarhamza/p6-mcp@v4.2.0",
 ]
 
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Scheduling",
+]
+keywords = ["primavera", "p6", "xer", "dashboard", "earned value", "scheduling"]
+
+[project.urls]
+Homepage = "https://github.com/nizarhamza/p6-dashboard"
+Issues = "https://github.com/nizarhamza/p6-dashboard/issues"
+Changelog = "https://github.com/nizarhamza/p6-dashboard/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 

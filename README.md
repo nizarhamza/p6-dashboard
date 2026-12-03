@@ -13,6 +13,16 @@ criticality and float path; the filters and the view are kept in the link, so a 
 activity panel shows its dates, cost, resources, predecessors and successors. Light and dark themes. Large
 projects are embedded compressed (a 3,000 activity project makes a file of about 0.6 MB, fonts included).
 
+![Overview of the synthetic demo project](docs/screenshots/overview.png)
+
+| Cost | Resources | Critical path |
+| --- | --- | --- |
+| ![Cost view](docs/screenshots/cost.png) | ![Resources view](docs/screenshots/resources.png) | ![Critical path view](docs/screenshots/critical-path.png) |
+
+The dark theme follows the system setting or the button in the header:
+[overview in the dark theme](docs/screenshots/overview-dark.png). All screenshots show the synthetic demo project
+of `tests/fixtures`.
+
 ## What it reads
 
 Every source MCP for Primavera P6 reads: a P6 Professional standalone database, the product's local copy of a
@@ -21,6 +31,9 @@ come from the product's own readers, so they match its tools: planned value as `
 spread over working time as `p6_progress_curve`, variances and float in working days.
 
 ## Try it
+
+Python 3.10 or later (CI runs 3.12 and 3.13 on Windows) and Git: MCP for Primavera P6 is installed from its
+release tag on GitHub.
 
 ```powershell
 python -m venv .venv
