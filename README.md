@@ -60,7 +60,7 @@ Without `--db` or `--xer`, the database MCP for Primavera P6 is set to use is re
 ## Browse the projects of a source
 
 ```powershell
-.venv\Scripts\p6-dashboard serve --xer testsixtures\demo_update.xer testsixtures\demo_baseline.xer
+.venv\Scripts\p6-dashboard serve --xer tests\fixtures\demo_update.xer tests\fixtures\demo_baseline.xer
 ```
 
 `serve` opens the browser on the projects of the source, grouped by EPS (baselines and template projects left
