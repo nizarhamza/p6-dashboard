@@ -17,6 +17,7 @@ EXPECTED = {
     "calendars": ["con", "only"], "measure_rows": ["con", "pid", "measure", "resource", "every_type", "role"],
     "curve_items": ["rows", "dd", "ev", "sp"], "ev_map": ["con", "pid"], "ev_pct": ["r", "ev"],
     "cum": ["items", "edges"], "value_at": ["items", "t"], "period_edges": ["lo", "hi", "period", "week_day"],
+    "etc_setting": ["con", "pid"], "expense_rows": ["con", "pid"],
 }
 
 
@@ -29,6 +30,14 @@ def test_reader_signature(name):
 def test_spread_class():
     sp = inspect.signature(P6.Spread.__init__)
     assert list(sp.parameters)[1:4] == ["con", "pids", "measure"]
+
+
+def test_network_and_cost_helpers():
+    assert list(inspect.signature(P6.Net.__init__).parameters)[1:3] == ["con", "pid"]
+    for name in ("gap", "lag_hpd"):
+        assert callable(getattr(P6.Net, name))
+    assert 0 < P6.gap_tol_h < 1
+    assert {"remaining_cost", "pf_1", "pf_cpi", "pf_cpi_spi", "pf_custom"} <= set(P6.etc_formulas)
 
 
 def test_no_private_names():

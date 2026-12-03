@@ -21,14 +21,15 @@ from typing import Any, Optional, Sequence
 from p6_dashboard import __version__
 from p6_dashboard.sources import P6, P6MCP_VERSION, Source
 
-SCHEMA = 1
+SCHEMA = 2
 EPOCH = datetime(1970, 1, 1)
 NEAR_CRITICAL_DAYS = 10.0
 UNCODED = "(Not coded)"
 TYPES = {"TT_Task": 0, "TT_Mile": 1, "TT_FinMile": 2, "TT_LOE": 3, "TT_WBS": 4, "TT_Rsrc": 5}
 STATUS = {"TK_NotStart": 0, "TK_Active": 1, "TK_Complete": 2}
 FIELDS = ["id", "name", "type", "status", "wbs", "codes", "crit", "w", "blw", "ev", "pv", "pct", "bs", "bf", "cs", "cf",
-          "as", "af", "tf", "fvar", "svar", "od", "rd", "drv", "fp"]
+          "as", "af", "tf", "fvar", "svar", "od", "rd", "drv", "fp", "fo"]
+REL = {"PR_FS": 0, "PR_SS": 1, "PR_FF": 2, "PR_SF": 3}  # link types as the page lists them: FS, SS, FF, SF
 
 
 class ExtractError(ValueError):
@@ -151,6 +152,90 @@ def _codes(con, pid: int, task_ids: Sequence[int], only: Optional[Sequence[str]]
     return types, of_task
 
 
+def _expenses_by_task(con, pid: int) -> tuple[dict[int, list], Optional[str]]:
+    """Expenses (PROJCOST) of the project's activities as the product reads them (P6.expense_rows), by task_id;
+    the rows carry no task_id, so it is read in the same order (a count mismatch leaves them out, with a note)."""
+    rows = P6.expense_rows(con, pid)
+    if not rows:
+        return {}, None
+    order = "e.cost_item_id" if "cost_item_id" in P6.cols(con, "PROJCOST") else "e.rowid"
+    ids = [r[0] for r in con.execute("SELECT e.task_id FROM PROJCOST e JOIN TASK t ON t.task_id = e.task_id "
+                                     "WHERE t.proj_id = ?" + P6.alive(con, "PROJCOST", "e") + P6.alive(con, "TASK", "t")
+                                     + " ORDER BY " + order, (pid,))]
+    if len(ids) != len(rows):
+        return {}, "Expenses left out of the costs: they could not be matched to their activities."
+    out: dict[int, list] = defaultdict(list)
+    for t, r in zip(ids, rows, strict=True):
+        out[t].append(r)
+    return out, None
+
+
+def _merge(a: dict, b: dict) -> dict:
+    """Two P6.curve_items results as one (budget, earned, actual and remaining quantities and items)."""
+    keys = ("planned", "actual", "remaining", "budget", "earned", "actual_qty", "remain_qty")
+    return {k: a[k] + b[k] for k in keys}
+
+
+def _code_map(con, pid: int) -> dict[int, str]:
+    return dict(con.execute("SELECT task_id, task_code FROM TASK WHERE proj_id = ?" + P6.alive(con, "TASK"), (pid,)))
+
+
+def _by_code(con, bid: Optional[int], rows_by_task: dict[int, list]) -> dict[str, list]:
+    """Baseline rows (by task_id) by the Activity ID of their activity."""
+    if bid is None:
+        return {}
+    code_of = _code_map(con, bid)
+    out: dict[str, list] = {}
+    for tid, rs in rows_by_task.items():
+        out.setdefault(code_of.get(tid), []).extend(rs)
+    return out
+
+
+def _links(con, pid: int, index: dict[int, int]) -> list[list]:
+    """Relationships between the project's activities: [predecessor, successor (activity indexes), type (REL),
+    lag (working days, the lag calendar rule), driving (1: no gap on the early dates of the last F9, as
+    p6_driving_path)]."""
+    net = P6.Net(con, pid)
+    out = []
+    for lk in net.links:
+        p, s = index.get(lk["pred"]), index.get(lk["succ"])
+        if p is None or s is None:
+            continue
+        gap = net.gap(lk)
+        lag = P6.days(lk["lag"], net.lag_hpd(net.t[lk["pred"]], net.t[lk["succ"]]))
+        out.append([p, s, REL.get(lk["type"], 0), lag, 1 if gap is not None and abs(gap) <= P6.gap_tol_h else 0])
+    return out
+
+
+def _currency(con) -> Optional[str]:
+    if not {"curr_short_name", "base_exch_rate"} <= set(P6.cols(con, "CURRTYPE")):
+        return None
+    r = con.execute("SELECT curr_short_name FROM CURRTYPE WHERE base_exch_rate = 1"
+                    + P6.alive(con, "CURRTYPE")).fetchone()
+    return r and r[0]
+
+
+def _resources(con, ids: Sequence[int]) -> tuple[list[list], dict[int, int]]:
+    """[[Resource ID, name, type (0 labor, 1 nonlabor, 2 material)]] of rsrc_ids, one row per Resource ID (a
+    baseline from another XER file may repeat one), and rsrc_id -> row index."""
+    found: dict[int, tuple] = {}
+    for k in range(0, len(ids), 900):
+        part = list(ids[k:k + 900])
+        for r in con.execute("SELECT rsrc_id, rsrc_short_name, rsrc_name, rsrc_type FROM RSRC WHERE rsrc_id IN ("
+                             + ", ".join("?" * len(part)) + ")", part):
+            found[r[0]] = (r[1], r[2], r[3])
+    rows: list[list] = []
+    names: dict[str, int] = {}
+    of: dict[int, int] = {}
+    for i in ids:
+        short, name, kind = found.get(i, (f"#{i}", None, None))
+        if short not in names:
+            names[short] = len(rows)
+            rows.append([short, name or short, {"RT_Labor": 0, "RT_Equip": 1, "RT_Mat": 2}.get(kind, 1)])
+        of[i] = names[short]
+    return rows, of
+
+
 def build_dataset(src: Source, project: str, baseline: Optional[str] = None, weight: str = "auto",
                   codes: Optional[Sequence[str]] = None, near_days: float = NEAR_CRITICAL_DAYS) -> dict[str, Any]:
     """The dataset of project (Project ID) against baseline (a Project ID; default: the project baseline set in
@@ -191,12 +276,30 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
     sp = P6.Spread(con, [pid] + ([bid] if bid is not None else []), measure)
     ev_map = P6.ev_map(con, pid)
     cur_rows = _rows_by_task(con, P6.measure_rows(con, pid, measure, resource))
-    bl_rows: dict[str, list] = {}
-    if bid is not None:
-        code_of = dict(con.execute("SELECT task_id, task_code FROM TASK WHERE proj_id = ?" + P6.alive(con, "TASK"),
-                                   (bid,)).fetchall())
-        for tid, rows in _rows_by_task(con, P6.measure_rows(con, bid, measure, resource)).items():
-            bl_rows.setdefault(code_of.get(tid), []).extend(rows)
+    pids = [pid] + ([bid] if bid is not None else [])
+
+    def bl_by_code(measure_: str, resource_: Optional[str] = None, every_type: bool = False) -> dict[str, list]:
+        if bid is None:
+            return {}
+        return _by_code(con, bid, _rows_by_task(con, P6.measure_rows(con, bid, measure_, resource_, every_type)))
+    bl_rows = bl_by_code(measure, resource)
+
+    # costs (every assignment plus expenses, as p6_progress_check's cost earned value) and units of every
+    # resource type (labor for the histogram, every type for the resource table)
+    csp = sp if measure == "cost" else P6.Spread(con, pids, "cost")
+    usp = sp if measure == "units" else P6.Spread(con, pids, "units")
+    cost_rows = _rows_by_task(con, P6.measure_rows(con, pid, "cost"))
+    cost_bl = bl_by_code("cost")
+    exp_rows, exp_note = _expenses_by_task(con, pid)
+    exp_bl = _by_code(con, bid, _expenses_by_task(con, bid)[0]) if bid is not None else {}
+    if exp_note:
+        notes.append(exp_note)
+    unit_list = P6.measure_rows(con, pid, "units", None, True)
+    unit_rows = _rows_by_task(con, unit_list)
+    unit_bl = bl_by_code("units", None, True)
+    rsrc, rsrc_of = _resources(con, sorted({r["rsrc_id"] for r in unit_list if r["rsrc_id"] is not None}
+                                           | {r["rsrc_id"] for rs in unit_bl.values() for r in rs
+                                              if r["rsrc_id"] is not None}))
 
     # baseline dates by Activity ID (actual else early: the baseline as it was scheduled, as the product's dashboard)
     bl_dates: dict[str, tuple] = {}
@@ -228,7 +331,7 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
                 lo, hi = min(lo, v), max(hi, v)
     for s, f in bl_dates.values():
         lo, hi = min(lo, s or lo), max(hi, f or hi)
-    for rows in bl_rows.values():
+    for rows in [*bl_rows.values(), *cost_bl.values(), *unit_bl.values()]:
         for r in rows:
             for k in ("target_start_date", "target_end_date"):
                 v = P6.db_dt(r[k])
@@ -237,6 +340,11 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
     edges = P6.period_edges(lo, hi, "month")
 
     acts, curves = [], []
+    cost_acts: list = []
+    cost_curves: list = []
+    labor_acts: list = []
+    labor_curves: list = []
+    assigns: list = []
     totals = {"budget": 0.0, "bl_budget": 0.0, "earned": 0.0, "actual": 0.0, "pv": 0.0}
     for t in tasks:
         tid, code = t["task_id"], t["task_code"]
@@ -272,6 +380,55 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
             _sparse(P6.cum(earned_items, edges)) if earned_items else None,
             _sparse(P6.cum(fc_items, edges)) if fc_items else None,
         ])
+        # cost: current against the baseline's (the project itself without a baseline)
+        c = P6.curve_items(cost_rows.get(tid, []), dd, ev_map, csp)
+        if tid in exp_rows:
+            c = _merge(c, P6.curve_items(exp_rows[tid], dd, ev_map, None))
+        if bid is not None:
+            cb = P6.curve_items(cost_bl.get(code, []), dd, None, csp)
+            if code in exp_bl:
+                cb = _merge(cb, P6.curve_items(exp_bl[code], dd, None, None))
+        else:
+            cb = c
+        cost_pv = P6.value_at(cb["planned"], dd) if cb["planned"] else 0.0
+        if any(abs(v) > 1e-9 for v in (c["budget"], c["actual_qty"], c["remain_qty"], cb["budget"])):
+            c_earned = _scaled(c["actual"], c["earned"])
+            if c["earned"] > 0 and not c_earned and s_cur:
+                c_earned = [(c["earned"], min(s_cur, dd), min(f_cur or dd, dd))]
+            cost_acts.append([_r(c["budget"]), _r(c["earned"]), _r(c["actual_qty"]), _r(cost_pv), _r(c["remain_qty"]),
+                              _r(cb["budget"])])
+            cost_curves.append([_sparse(P6.cum(x, edges)) if x else None
+                                for x in (cb["planned"], c_earned, c["actual"], c["remaining"])])
+        else:
+            cost_acts.append(None)
+            cost_curves.append(None)
+        # units by resource [budget, actual, remaining, baseline budget] and the labor curves
+        ra: dict[int, list] = {}
+        lab, lab_bl = [], []
+        for r in unit_rows.get(tid, []):
+            if r["rsrc_id"] is None:
+                continue
+            row = ra.setdefault(rsrc_of[r["rsrc_id"]], [0.0, 0.0, 0.0, 0.0])
+            row[0] += float(r["target"])
+            row[1] += float(r["actual"])
+            row[2] += float(r["remain"])
+            if r["rsrc_kind"] == "RT_Labor":
+                lab.append(r)
+        for r in (unit_bl.get(code, []) if bid is not None else unit_rows.get(tid, [])):
+            if r["rsrc_id"] is None:
+                continue
+            ra.setdefault(rsrc_of[r["rsrc_id"]], [0.0, 0.0, 0.0, 0.0])[3] += float(r["target"])
+            if r["rsrc_kind"] == "RT_Labor":
+                lab_bl.append(r)
+        assigns.append([[i, *(_r(v) for v in q)] for i, q in sorted(ra.items())] or None)
+        if lab or lab_bl:
+            lc, lb = P6.curve_items(lab, dd, None, usp), P6.curve_items(lab_bl, dd, None, usp)
+            labor_acts.append([_r(lb["budget"]), _r(lc["budget"]), _r(lc["actual_qty"]), _r(lc["remain_qty"])])
+            labor_curves.append([_sparse(P6.cum(x, edges)) if x else None
+                                 for x in (lb["planned"], lc["actual"], lc["remaining"])])
+        else:
+            labor_acts.append(None)
+            labor_curves.append(None)
         bs, bf = bl_dates.get(code, (None, None)) if bid is not None else (
             P6.db_dt(t["target_start_date"]), P6.db_dt(t["target_end_date"]))
         tf = P6.days(t["total_float_hr_cnt"], t["hpd"]) if st != 2 else None
@@ -284,7 +441,7 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
             day(bs), day(bf), day(s_cur), day(f_cur), 1 if t["act_start_date"] else 0, 1 if t["act_end_date"] else 0,
             tf, wd(cal, bf, f_cur), wd(cal, bs, s_cur),
             P6.days(t["target_drtn_hr_cnt"], t["hpd"]), P6.days(t["remain_drtn_hr_cnt"], t["hpd"]),
-            1 if t.get("driving_path_flag") == "Y" else 0, t.get("float_path"),
+            1 if t.get("driving_path_flag") == "Y" else 0, t.get("float_path"), t.get("float_path_order"),
         ])
 
     finish = P6.db_dt(prj.get("scd_end_date")) or max((P6.db_dt(t["early_end_date"]) for t in tasks
@@ -298,6 +455,10 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
         notes.append("Unknown earned value techniques read as activity percent complete: "
                      + ", ".join(ev_map["unknown"]))
     root = nodes[0]
+    etc = P6.etc_setting(con, pid)
+    if etc["unknown"]:
+        notes.append(f"Unknown estimate to complete technique {etc['unknown']}: EAC uses AC + remaining cost.")
+    links = _links(con, pid, {t["task_id"]: k for k, t in enumerate(tasks)})
     return {
         "schema": SCHEMA,
         "meta": {"generator": f"p6-dashboard {__version__}", "p6mcp": P6MCP_VERSION,
@@ -317,6 +478,16 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
         "fields": FIELDS,
         "acts": acts,
         "curves": curves,
+        "cost": None if all(a is None for a in cost_acts) else {
+            "currency": _currency(con), "technique": etc["technique"], "pf": etc["pf"],
+            "formula": P6.etc_formulas[etc["technique"]],
+            "fields": ["bac", "ev", "ac", "pv", "rem", "blbac"], "acts": cost_acts, "curves": cost_curves},
+        "labor": None if all(a is None for a in labor_acts) else {
+            "unit": "h", "fields": ["blbudget", "budget", "actual", "remain"], "acts": labor_acts,
+            "curves": labor_curves},
+        "rsrc": rsrc,
+        "assign": assigns,
+        "links": links,
     }
 
 

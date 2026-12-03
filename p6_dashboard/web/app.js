@@ -1,4 +1,4 @@
-/* p6-dashboard front end: one dataset (window.P6DASH, built by p6_dashboard.extract), filters, six views.
+/* p6-dashboard front end: one dataset (window.P6DASH, built by p6_dashboard.extract), filters, the views.
    Plain JavaScript and SVG, no dependency. Every figure is recomputed from the activities in scope. */
 'use strict';
 const D = window.P6DASH;
@@ -12,7 +12,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fmt = (v, d = 1) => (Number.isFinite(v) ? v : 0).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 const pct = (v, d = 1) => fmt(v, d) + '%';
-const qty = v => Math.round(v).toLocaleString('en-US');
+const qty = v => (Math.round(v) || 0).toLocaleString('en-US');  // || 0: no -0
 const sgn = v => (v > 0 ? '+' : '') + fmt(v, v % 1 ? 1 : 0);
 function dstr(d) { if (d == null) return '-'; const t = new Date(Math.floor(d) * 864e5); return String(t.getUTCDate()).padStart(2, '0') + '-' + MON[t.getUTCMonth()] + '-' + String(t.getUTCFullYear()).slice(2); }
 function mstr(d) { const t = new Date(d * 864e5); return MON[t.getUTCMonth()] + ' ' + String(t.getUTCFullYear()).slice(2); }
@@ -40,10 +40,41 @@ const DIMS = [levelDim(1, 'WBS level 1'), levelDim(2, 'WBS level 2')];
 D.codes.forEach((c, j) => DIMS.push({key: 'code' + j, name: c.name, values: c.values, of: k => A[k][X.codes][j]}));
 DIMS.push({key: 'status', name: 'Status', values: STATUS, of: k => A[k][X.status]});
 DIMS.push({key: 'crit', name: 'Criticality', values: CRIT, of: k => A[k][X.crit]});
+const FPS = [...new Set(A.map(a => a[X.fp]).filter(v => v != null))].sort((p, q) => p - q);
+if (FPS.length) {
+  const at = new Map(FPS.map((v, i) => [v, i]));
+  DIMS.push({key: 'fp', name: 'Float path', values: FPS.map(v => 'Path ' + v).concat(['(No float path)']),
+    of: k => A[k][X.fp] == null ? FPS.length : at.get(A[k][X.fp])});
+}
 const DIM = Object.fromEntries(DIMS.map(d => [d.key, d]));
+const KOF = new Map(A.map((a, k) => [a[X.id], k]));
+const LINKS = D.links || [], RT = ['FS', 'SS', 'FF', 'SF'];
+const PRED = A.map(() => []), SUCC = A.map(() => []);
+LINKS.forEach(l => { PRED[l[1]].push(l); SUCC[l[0]].push(l); });
+const CUR = D.cost && D.cost.currency ? D.cost.currency + ' ' : '';
+function cpt(v, fixed) {  // 1.25M, 656k, 980 (fixed: 1.00M, else 1M)
+  if (v == null || !Number.isFinite(v)) return '-';
+  const a = Math.abs(v), [d, u] = a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : a >= 1e4 ? [1e3, 'k'] : [1, ''];
+  const dec = a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2;
+  return u ? (v / d).toLocaleString('en-US', {minimumFractionDigits: fixed ? dec : 0, maximumFractionDigits: dec}) + u : qty(v);
+}
+const mk = v => v == null || !Number.isFinite(v) ? '-' : cpt(v, true) + (CUR ? '<small>' + esc(CUR.trim()) + '</small>' : '');  // KPI value
+function money(v, compact) { return v == null || !Number.isFinite(v) ? '-' : CUR + (compact ? cpt(v) : qty(v)); }
+// sparse curves of the activities ks (get(k) = [sparse, ...]) -> per part, the increments at each month edge
+function sumSparse(ks, get, parts) {
+  const out = Array.from({length: parts}, () => new Float64Array(N));
+  for (const k of ks) { const c = get(k); if (!c) continue; for (let j = 0; j < parts; j++) { const v = c[j]; if (v) for (let i = 1; i < v.length; i++) out[j][v[0] + i - 1] += v[i]; } }
+  return out;
+}
+// a round axis top: 4 steps of a round size (1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5 or 10 x 10^n)
+function niceTop(v) { const st = Math.max(v, 1e-9) / 4, e = Math.pow(10, Math.floor(Math.log10(st))), f = st / e; return 4 * e * [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 10].find(m => f <= m + 1e-9); }
+const cumul = a => { const o = Float64Array.from(a); for (let i = 1; i < o.length; i++) o[i] += o[i - 1]; return o; };
 
 // ---------------------------------------------------------------- state
-const S = {view: 'overview', f: {}, q: '', group: D.codes.length ? 'code0' : 'wbs1', open: new Set([0]),
+const DEF_GROUP = D.codes.length ? 'code0' : 'wbs1';
+const PATHS = FPS.map(v => ['fp' + v, 'Float path ' + v]).concat(A.some(a => a[X.drv]) ? [['drv', 'Longest path']] : [], [['crit', 'Total float 0 or less']]);
+const DEF_PATH = PATHS[0][0];
+const S = {view: 'overview', f: {}, q: '', group: DEF_GROUP, open: new Set([0]), path: DEF_PATH, pathAll: false,
   acts: {mode: 'all', sort: 'fvar', dir: -1, limit: 100}};
 DIMS.forEach(d => { S.f[d.key] = new Set(); });
 let IN = A.map((_, k) => k);  // activities in scope (indexes)
@@ -259,7 +290,7 @@ function vProgress() {
   }
   const shown = months.filter(m => m.dev != null);
   const Wd = colW('half'), H = 230, L = 46, R = 14, Tp = 12, B = 30, bw = (Wd - L - R) / Math.max(1, shown.length);
-  const mx = Math.max(1, ...shown.map(m => Math.max(m.dpl, m.dev)));
+  const mx = niceTop(Math.max(1, ...shown.map(m => Math.max(m.dpl, m.dev))));
   const yb = v => Tp + (1 - v / mx) * (H - Tp - B);
   let g = '';
   for (let k = 0; k <= 4; k++) { const v = mx * k / 4; g += `<line class="grid" x1="${L}" x2="${Wd - R}" y1="${yb(v)}" y2="${yb(v)}"/><text x="${L - 8}" y="${yb(v) + 4}" text-anchor="end">${fmt(v, 1)}%</text>`; }
@@ -333,18 +364,24 @@ function vBreakdown() {
 }
 
 const COLS = [['id', 'Activity'], ['wbs', 'WBS'], ['status', 'Status'], ['bf', 'BL finish'], ['cf', 'Finish'], ['fvar', 'Finish var'], ['svar', 'Start var'], ['tf', 'Float'], ['w', 'Weight'], ['pct', '% compl.']];
-function vActivities() {
+function actRows() {
   const st = S.acts;
   let rows = IN.map(k => A[k]);
   if (st.mode === 'open') rows = rows.filter(a => a[X.status] !== 2);
   if (st.mode === 'late') rows = rows.filter(a => a[X.status] !== 2 && a[X.fvar] > 5);
   if (st.mode === 'crit') rows = rows.filter(a => a[X.crit] === 0);
   if (st.mode === 'ms') rows = rows.filter(isMs);
+  if (st.mode === 'drv') rows = rows.filter(a => a[X.drv]);
   const key = st.sort === 'wbs' ? a => W[a[X.wbs]][1] : st.sort === 'id' ? a => a[X.id] : a => a[X[st.sort]];
   rows.sort((p, q) => { const x = key(p), y = key(q); if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  return rows;
+}
+function vActivities() {
+  const st = S.acts, rows = actRows();
   const shown = rows.slice(0, st.limit);
   return `<section class="sec"><div class="head"><h2>Activities</h2><span class="aside">${rows.length.toLocaleString('en-US')} rows, ${shown.length} shown</span></div>
-    <div class="toolbar"><div class="seg" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Open'], ['late', 'Late > 5 wd'], ['crit', 'Critical'], ['ms', 'Milestones']].map(([m, l]) => `<button type="button" data-mode="${m}" aria-pressed="${st.mode === m}">${l}</button>`).join('')}</div></div>
+    <div class="toolbar"><div class="seg" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Open'], ['late', 'Late > 5 wd'], ['crit', 'Critical'], ['ms', 'Milestones']].concat(A.some(a => a[X.drv]) ? [['drv', 'Longest path']] : []).map(([m, l]) => `<button type="button" data-mode="${m}" aria-pressed="${st.mode === m}">${l}</button>`).join('')}</div>
+      <button class="iconbtn" type="button" id="csv">Download CSV (${rows.length.toLocaleString('en-US')} rows)</button></div>
     <div class="tablewrap"><table><thead><tr>${COLS.map(([c, l]) => `<th class="${['id', 'wbs', 'status'].includes(c) ? '' : 'r'}" aria-sort="${st.sort === c ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${c}">${l}${st.sort === c ? (st.dir > 0 ? ' ▴' : ' ▾') : ''}</button></th>`).join('')}</tr></thead><tbody>
     ${shown.map(a => `<tr class="click" data-act="${esc(a[X.id])}" tabindex="0"><td><span class="aid">${esc(a[X.id])}</span> - ${esc(a[X.name])}</td><td>${esc(W[a[X.wbs]][1])}</td><td><span class="st s${a[X.status]}">${STATUS[a[X.status]]}</span></td>
       <td class="r">${dstr(a[X.bf])}</td><td class="r">${dstr(a[X.cf])}${a[X.af] ? ' A' : ''}</td><td class="r">${pill(a[X.fvar])}</td><td class="r">${pill(a[X.svar])}</td>
@@ -383,25 +420,262 @@ function vMilestones() {
     </tbody></table></div></section>`;
 }
 
+// ---------------------------------------------------------------- cost
+const CF = D.cost ? Object.fromEntries(D.cost.fields.map((f, i) => [f, i])) : {};
+const TECH = {remaining_cost: 'AC + remaining cost', pf_1: 'AC + (BAC - EV)', pf_cpi: 'BAC / CPI', pf_cpi_spi: 'AC + (BAC - EV) / (CPI x SPI)', pf_custom: 'AC + PF x (BAC - EV)'};
+function costAgg(ks) {
+  const r = {bac: 0, ev: 0, ac: 0, pv: 0, rem: 0, blbac: 0};
+  for (const k of ks) { const c = D.cost.acts[k]; if (c) for (const f in r) r[f] += c[CF[f]]; }
+  r.cpi = r.ac ? r.ev / r.ac : null; r.spi = r.pv ? r.ev / r.pv : null; r.cv = r.ev - r.ac; r.sv = r.ev - r.pv;
+  const t = D.cost.technique, pf = D.cost.pf;
+  r.eac = t === 'pf_1' ? r.ac + r.bac - r.ev : t === 'pf_cpi' ? (r.cpi ? r.bac / r.cpi : null)
+    : t === 'pf_cpi_spi' ? (r.cpi && r.spi ? r.ac + (r.bac - r.ev) / (r.cpi * r.spi) : null)
+    : t === 'pf_custom' ? (pf == null ? null : r.ac + pf * (r.bac - r.ev)) : r.ac + r.rem;
+  r.etc = r.eac == null ? null : r.eac - r.ac; r.vac = r.eac == null ? null : r.bac - r.eac;
+  r.tcpi = r.eac != null && Math.abs(r.eac - r.ac) > 1e-9 ? (r.bac - r.ev) / (r.eac - r.ac) : null;
+  return r;
+}
+const idxTone = v => v == null ? '' : v >= 1 ? 'var(--good)' : v >= .9 ? 'var(--warn)' : 'var(--bad)';
+const kpi = (name, v, sub, color, cls = '') => `<div class="kpi"><div class="k">${name}</div><div class="v ${cls}" style="${color ? 'color:' + color : ''}">${v}</div><div class="s">${sub}</div></div>`;
+// cumulative lines over the month edges: series [{name, color, dash, pts: [[day, value]]}], values in money
+function valueChart(series, Wd, H, unit, aria) {
+  const M = D.months, L = 64, R = 14, Tp = 12, B = 30, x0 = M[0], x1 = M[N - 1];
+  const mx = niceTop(Math.max(1, ...series.flatMap(s => s.pts.map(p => p[1]))));
+  const xs = t => L + (t - x0) / (x1 - x0) * (Wd - L - R), ys = v => Tp + (1 - v / mx) * (H - Tp - B);
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = mx * k / 4; g += `<line class="grid" x1="${L}" x2="${Wd - R}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end">${unit(v)}</text>`; }
+  const step = Math.max(1, Math.ceil((N - 1) / Math.max(2, Math.floor((Wd - L) / 80))));
+  for (let i = 0; i < N - 1; i += step) g += `<text x="${xs((M[i] + M[i + 1]) / 2)}" y="${H - 8}" text-anchor="middle">${mstr(M[i])}</text>`;
+  const path = p => p.map((q, i) => (i ? 'L' : 'M') + xs(q[0]).toFixed(1) + ',' + ys(q[1]).toFixed(1)).join('');
+  const lines = series.map(s => `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.w || 1.8}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linecap="round"/>`).join('');
+  let hits = '';
+  for (let i = 1; i < N; i++) {
+    const rows = series.map(s => { const p = s.pts.find(q => q[0] === M[i]); return p ? [s.name, unit(p[1], true)] : null; }).filter(Boolean);
+    if (rows.length) hits += `<rect x="${xs(M[i - 1])}" y="${Tp}" width="${Math.max(1, xs(M[i]) - xs(M[i - 1]))}" height="${H - Tp - B}" fill="transparent" data-tip="${esc(tipRows('End of ' + mstr(M[i - 1]), rows))}"/>`;
+  }
+  const ddx = xs(P.dd);
+  return `<svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(aria)}">${g}<line class="axis" x1="${L}" x2="${Wd - R}" y1="${ys(0)}" y2="${ys(0)}"/>${lines}
+    <line x1="${ddx}" x2="${ddx}" y1="${Tp}" y2="${ys(0)}" stroke="var(--bad)" stroke-dasharray="3 3"/><text x="${ddx + 6}" y="${Tp + 12}" style="fill:var(--bad)">Data date ${dstr(P.dd)}</text>${hits}</svg>`;
+}
+function vCost() {
+  const T = costAgg(IN), M = D.months, dd = P.dd;
+  if (!T.bac && !T.ac && !T.rem) return '<p class="empty">No cost on the activities in scope.</p>';
+  const [pl, ev, ac, rem] = sumSparse(IN, k => D.cost.curves[k], 4).map(cumul);
+  const upto = c => [...M.keys()].filter(i => M[i] <= dd).map(i => [M[i], c[i]]);
+  const series = [
+    {name: 'Planned (PV)', color: 'var(--pv)', dash: '6 4', pts: [...M.keys()].map(i => [M[i], pl[i]])},
+    {name: 'Forecast (AC + ETC)', color: 'var(--fc)', dash: '1.5 3.5', pts: [[dd, T.ac]].concat([...M.keys()].filter(i => M[i] > dd).map(i => [M[i], T.ac + rem[i]]))},
+    {name: 'Actual cost (AC)', color: 'var(--bad)', w: 2, pts: upto(ac).concat([[dd, T.ac]])},
+    {name: 'Earned value (EV)', color: 'var(--accent)', w: 2.4, pts: upto(ev).concat([[dd, T.ev]])},
+  ];
+  const tech = TECH[D.cost.technique] || D.cost.technique;
+  const months = [];
+  for (let i = 0; i < N - 1; i++) {
+    const past = M[i + 1] <= dd;
+    months.push({t: M[i], pv: pl[i + 1] - pl[i], ev: past ? ev[i + 1] - ev[i] : null, ac: past ? ac[i + 1] - ac[i] : null,
+      cpv: pl[i + 1], cev: past ? ev[i + 1] : null, cac: past ? ac[i + 1] : null, cpi: past && ac[i + 1] ? ev[i + 1] / ac[i + 1] : null,
+      spi: past && pl[i + 1] ? ev[i + 1] / pl[i + 1] : null});
+  }
+  const rows = groupRows(S.group, IN).map(r => ({...r, c: costAgg(groupKs(S.group, r.v))})).filter(r => r.c.bac || r.c.ac || r.c.rem);
+  return `<section class="kpis" aria-label="Cost figures">
+      ${kpi('Budget (BAC)', mk(T.bac), D.baseline ? 'baseline ' + money(T.blbac, true) : 'budget at completion')}
+      ${kpi('Earned value', mk(T.ev), pct(T.bac ? 100 * T.ev / T.bac : 0) + ' of BAC', 'var(--accent)')}
+      ${kpi('Actual cost', mk(T.ac), 'CV ' + money(T.cv, true), T.cv < 0 ? 'var(--bad)' : '')}
+      ${kpi('CPI', T.cpi == null ? '-' : fmt(T.cpi, 2), 'EV / AC; SPI ' + (T.spi == null ? '-' : fmt(T.spi, 2)), idxTone(T.cpi))}
+      ${kpi('Estimate at completion', mk(T.eac), esc(tech))}
+      ${kpi('Variance at completion', mk(T.vac), 'BAC - EAC' + (T.tcpi == null ? '' : '; TCPI ' + fmt(T.tcpi, 2)), T.vac <= -0.5 ? 'var(--bad)' : T.vac >= 0.5 ? 'var(--good)' : '')}
+    </section>
+    <section class="sec"><div class="head"><h2>Cumulative cost</h2><div class="legend">${series.map(s => `<span><i class="${s.dash ? (s.dash.startsWith('1') ? 'dot' : 'dash') : ''}" style="border-color:${s.color}"></i>${s.name}</span>`).join('')}</div></div>
+      ${valueChart(series, colW('full'), 340, v => money(v, true), 'Cumulative planned value, earned value, actual cost and forecast')}
+      <p class="note">PV: the baseline's budgeted cost spread over its planned dates; EV: budgeted cost x performance % complete; AC: actual cost; forecast: AC plus the remaining cost over the remaining dates. EAC: ${esc(D.cost.formula)}. Assignments of every resource type plus expenses, as p6_progress_curve with measure cost.</p></section>
+    <section class="sec"><div class="head"><h2>Cost by ${esc(DIM[S.group].name)}</h2><div class="seg" role="group" aria-label="Group by">${DIMS.map(d => `<button type="button" data-group="${d.key}" aria-pressed="${d.key === S.group}">${esc(d.name)}</button>`).join('')}</div></div>
+    <div class="tablewrap"><table><thead><tr><th>${esc(DIM[S.group].name)}</th><th class="r">BAC</th><th class="r">PV</th><th class="r">EV</th><th class="r">AC</th><th class="r">CPI</th><th class="r">SPI</th><th class="r">EAC</th><th class="r">VAC</th></tr></thead><tbody>
+    ${rows.map(r => `<tr class="click" data-pick="${r.v}" tabindex="0"><td>${esc(r.name)}</td><td class="r">${money(r.c.bac)}</td><td class="r" style="color:var(--pv)">${money(r.c.pv)}</td><td class="r" style="color:var(--accent)">${money(r.c.ev)}</td><td class="r">${money(r.c.ac)}</td><td class="r" style="color:${idxTone(r.c.cpi)}">${r.c.cpi == null ? '-' : fmt(r.c.cpi, 2)}</td><td class="r" style="color:${idxTone(r.c.spi)}">${r.c.spi == null ? '-' : fmt(r.c.spi, 2)}</td><td class="r">${money(r.c.eac)}</td><td class="r" style="color:${r.c.vac < 0 ? 'var(--bad)' : ''}">${money(r.c.vac)}</td></tr>`).join('')}
+    </tbody></table></div></section>
+    <section class="sec"><div class="head"><h2>Monthly cost</h2><span class="aside">${esc(CUR.trim() || 'cost')}</span></div>
+    <div class="tablewrap" style="max-height:420px"><table><thead><tr><th>Month</th><th class="r">PV in month</th><th class="r">EV in month</th><th class="r">AC in month</th><th class="r">PV cum.</th><th class="r">EV cum.</th><th class="r">AC cum.</th><th class="r">CPI cum.</th><th class="r">SPI cum.</th></tr></thead><tbody>
+    ${months.map(m => `<tr><td>${mstr(m.t)}</td><td class="r">${money(m.pv)}</td><td class="r">${m.ev == null ? '' : money(m.ev)}</td><td class="r">${m.ac == null ? '' : money(m.ac)}</td><td class="r">${money(m.cpv)}</td><td class="r">${m.cev == null ? '' : money(m.cev)}</td><td class="r">${m.cac == null ? '' : money(m.cac)}</td><td class="r" style="color:${idxTone(m.cpi)}">${m.cpi == null ? '' : fmt(m.cpi, 2)}</td><td class="r" style="color:${idxTone(m.spi)}">${m.spi == null ? '' : fmt(m.spi, 2)}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+}
+function groupKs(dimKey, v) { const d = DIM[dimKey]; return IN.filter(k => d.of(k) === v); }
+
+// ---------------------------------------------------------------- resources
+const RTYPE = ['Labor', 'Nonlabor', 'Material'];
+function vResources() {
+  let out = '';
+  const hrs = (v, c) => (c ? cpt(v) : qty(v)) + ' h';
+  if (D.labor) {
+    let bl = 0, bud = 0, act = 0, rem = 0;
+    for (const k of IN) { const l = D.labor.acts[k]; if (l) { bl += l[0]; bud += l[1]; act += l[2]; rem += l[3]; } }
+    const [cb, ca, cr] = sumSparse(IN, k => D.labor.curves[k], 3), M = D.months, dd = P.dd;
+    const mon = [];
+    for (let i = 0; i < N - 1; i++) mon.push({t: M[i], bl: cb[i + 1], act: ca[i + 1], rem: cr[i + 1]});
+    const Wd = colW('full'), H = 260, L = 64, R = 14, Tp = 12, B = 30, bw = (Wd - L - R) / Math.max(1, mon.length);
+    const mx = niceTop(Math.max(1, ...mon.map(m => Math.max(m.bl, m.act + m.rem)))), yb = v => Tp + (1 - v / mx) * (H - Tp - B);
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = mx * k / 4; g += `<line class="grid" x1="${L}" x2="${Wd - R}" y1="${yb(v)}" y2="${yb(v)}"/><text x="${L - 8}" y="${yb(v) + 4}" text-anchor="end">${hrs(v, true)}</text>`; }
+    const lab = Math.max(1, Math.ceil(mon.length / Math.max(2, Math.floor((Wd - L) / 80))));
+    const bars = mon.map((m, i) => { const x = L + i * bw;
+      return `<g data-tip="${esc(tipRows(mstr(m.t), [['Baseline', hrs(m.bl)], ['Actual', hrs(m.act)], ['Remaining', hrs(m.rem)]]))}"><rect x="${x}" y="${Tp}" width="${bw}" height="${H - Tp - B}" fill="transparent"/>
+        <rect x="${x + bw * .12}" y="${yb(m.bl)}" width="${bw * .36}" height="${yb(0) - yb(m.bl)}" fill="var(--pv)" opacity=".8"/>
+        <rect x="${x + bw * .52}" y="${yb(m.act)}" width="${bw * .36}" height="${yb(0) - yb(m.act)}" fill="var(--accent)"/>
+        <rect x="${x + bw * .52}" y="${yb(m.act + m.rem)}" width="${bw * .36}" height="${yb(m.act) - yb(m.act + m.rem)}" fill="var(--fc)" opacity=".75"/>
+        ${i % lab === 0 ? `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${mstr(m.t)}</text>` : ''}</g>`; }).join('');
+    const ddx = L + ((dd - M[0]) / (M[N - 1] - M[0])) * (Wd - L - R);
+    const atc = act + rem;
+    out += `<section class="kpis" aria-label="Labor figures">
+        ${kpi('Baseline labor', cpt(bl, true) + '<small>h</small>', D.baseline ? 'budgeted in ' + esc(D.baseline.id) : 'no baseline', 'var(--pv)')}
+        ${kpi('Budgeted labor', cpt(bud, true) + '<small>h</small>', 'current budget')}
+        ${kpi('Actual', cpt(act, true) + '<small>h</small>', pct(atc ? 100 * act / atc : 0) + ' of at completion', 'var(--accent)')}
+        ${kpi('Remaining', cpt(rem, true) + '<small>h</small>', 'from the data date', 'var(--fc)')}
+        ${kpi('At completion', cpt(atc, true) + '<small>h</small>', 'actual + remaining')}
+        ${kpi('Variance', (bl - atc >= 0.5 ? '+' : '') + cpt(bl - atc, true) + '<small>h</small>', 'baseline - at completion', bl - atc <= -0.5 ? 'var(--bad)' : 'var(--good)')}
+      </section>
+      <section class="sec"><div class="head"><h2>Labor per month</h2><div class="legend"><span><i style="border-color:var(--pv);border-top-width:8px"></i>Baseline</span><span><i style="border-color:var(--accent);border-top-width:8px"></i>Actual</span><span><i style="border-color:var(--fc);border-top-width:8px"></i>Remaining</span></div></div>
+        <svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Labor units per month, baseline against actual and remaining">${g}<line class="axis" x1="${L}" x2="${Wd - R}" y1="${yb(0)}" y2="${yb(0)}"/>${bars}
+        <line x1="${ddx}" x2="${ddx}" y1="${Tp}" y2="${yb(0)}" stroke="var(--bad)" stroke-dasharray="3 3"/></svg>
+        <p class="note">Labor units (hours) of the assignments, spread over the working time of each assignment's calendar as p6_resource_loading: baseline over its planned dates, actual from the actual start to the actual finish or the data date, remaining over the remaining dates.</p></section>`;
+  }
+  if (D.rsrc.length) {
+    const tot = D.rsrc.map(() => [0, 0, 0, 0, 0]);
+    for (const k of IN) { const ra = D.assign[k]; if (ra) for (const r of ra) { const t = tot[r[0]]; t[0] += r[1]; t[1] += r[2]; t[2] += r[3]; t[3] += r[4]; t[4]++; } }
+    const rows = D.rsrc.map((r, i) => ({r, t: tot[i]})).filter(x => x.t[4]).sort((p, q) => q.t[0] - p.t[0] || q.t[3] - p.t[3]);
+    out += `<section class="sec"><div class="head"><h2>Resources</h2><span class="aside">units of the activities in scope</span></div>
+      <div class="tablewrap"><table><thead><tr><th>Resource</th><th>Type</th><th class="r">Activities</th><th class="r">Baseline</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">Remaining</th><th class="r">At completion</th><th class="r">Variance</th><th class="r">Spent</th></tr></thead><tbody>
+      ${rows.map(({r, t}) => { const atc = t[1] + t[2], v = t[3] - atc; return `<tr><td><span class="aid">${esc(r[0])}</span> - ${esc(r[1])}</td><td>${RTYPE[r[2]] || ''}</td><td class="r">${t[4]}</td><td class="r" style="color:var(--pv)">${qty(t[3])}</td><td class="r">${qty(t[0])}</td><td class="r" style="color:var(--accent)">${qty(t[1])}</td><td class="r">${qty(t[2])}</td><td class="r">${qty(atc)}</td><td class="r" style="color:${v < -0.5 ? 'var(--bad)' : ''}">${(v >= 0.5 ? '+' : '') + qty(v)}</td><td class="r">${atc ? pct(100 * t[1] / atc, 0) : '-'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="empty">No assignment in scope.</td></tr>'}
+      </tbody></table></div><p class="note">Units of every resource type, in each resource's unit of measure (hours for labor). Variance: baseline budget minus at completion.</p></section>`;
+  }
+  return out || '<p class="empty">The project has no resource assignments.</p>';
+}
+
+// ---------------------------------------------------------------- critical path
+function pathMembers(key) {
+  const all = A.map((_, k) => k).filter(k => A[k][X.type] !== 3 && A[k][X.type] !== 4);
+  if (key.startsWith('fp')) { const v = +key.slice(2); return all.filter(k => A[k][X.fp] === v).sort((p, q) => (A[p][X.fo] ?? 0) - (A[q][X.fo] ?? 0) || (A[p][X.cs] ?? 0) - (A[q][X.cs] ?? 0)); }
+  return all.filter(k => key === 'drv' ? A[k][X.drv] : A[k][X.crit] === 0).sort((p, q) => (A[p][X.cs] ?? 0) - (A[q][X.cs] ?? 0) || (A[p][X.cf] ?? 0) - (A[q][X.cf] ?? 0));
+}
+const barTone = a => a[X.status] === 2 ? 'var(--good)' : a[X.crit] === 0 ? 'var(--bad)' : a[X.crit] === 1 ? 'var(--warn)' : 'var(--accent)';
+function vPath() {
+  if (!PATHS.some(p => p[0] === S.path)) S.path = DEF_PATH;
+  const scope = new Set(IN), every = pathMembers(S.path), ks = every.filter(k => scope.has(k));
+  const pick = `<div class="seg" role="group" aria-label="Path">${PATHS.map(([k, l]) => `<button type="button" data-path="${k}" aria-pressed="${k === S.path}">${esc(l)}</button>`).join('')}</div>`;
+  if (!ks.length) return `<section class="sec"><div class="head"><h2>Critical path</h2>${pick}</div><p class="empty">No activity of this path in scope.</p></section>`;
+  const LIM = 150, shown = S.pathAll ? ks : ks.slice(0, LIM), row = new Map(shown.map((k, i) => [k, i]));
+  const Wd = colW('full'), L = Math.min(320, Math.round(Wd * .4)), R = 16, rh = 26, Tp = 30, H = Tp + shown.length * rh + 8;
+  const ts = shown.flatMap(k => [A[k][X.bs], A[k][X.bf], A[k][X.cs], A[k][X.cf]]).filter(v => v != null).concat([P.dd]);
+  const t0 = Math.min(...ts) - 7, t1 = Math.max(...ts) + 7, xs = t => L + (t - t0) / (t1 - t0) * (Wd - L - R);
+  const fit = Math.max(12, Math.floor((L - 16) / 6.8));
+  let g = '';
+  const months = D.months.filter(t => t >= t0 && t <= t1), step = Math.max(1, Math.ceil(months.length / Math.max(2, Math.floor((Wd - L) / 70))));
+  months.forEach((t, i) => { if (i % step === 0) g += `<line class="grid" x1="${xs(t)}" x2="${xs(t)}" y1="${Tp - 8}" y2="${H}"/><text x="${xs(t)}" y="16" text-anchor="middle">${mstr(t)}</text>`; });
+  g += `<line x1="${xs(P.dd)}" x2="${xs(P.dd)}" y1="${Tp - 10}" y2="${H}" stroke="var(--bad)" stroke-dasharray="3 3"/>`;
+  // driving links inside the path, behind the bars
+  for (const k of shown) for (const l of PRED[k]) {
+    if (!l[4] || !row.has(l[0])) continue;
+    const p = A[l[0]], fromS = l[2] === 1 || l[2] === 3, toS = l[2] === 0 || l[2] === 1;
+    const x1 = xs((fromS ? p[X.cs] : p[X.cf]) ?? P.dd), x2 = xs((toS ? A[k][X.cs] : A[k][X.cf]) ?? P.dd);
+    const y1 = Tp + row.get(l[0]) * rh + rh / 2, y2 = Tp + row.get(k) * rh + rh / 2, xm = Math.max(x1, x2 - 6);
+    g += `<path d="M${x1},${y1}H${xm}V${y2}H${x2}" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".7"/>`;
+  }
+  shown.forEach((k, i) => {
+    const a = A[k], y = Tp + i * rh + rh / 2, name = label(a), col = barTone(a);
+    let bar = '';
+    if (a[X.bs] != null && a[X.bf] != null) bar += `<rect x="${xs(a[X.bs])}" y="${y + 5}" width="${Math.max(2, xs(a[X.bf]) - xs(a[X.bs]))}" height="4" fill="var(--pv)" opacity=".85"/>`;
+    if (isMs(a)) { const t = a[X.type] === 1 ? a[X.cs] : a[X.cf]; if (t != null) { const x = xs(t); bar += `<path d="M${x},${y - 7}L${x + 7},${y}L${x},${y + 7}L${x - 7},${y}Z" fill="${col}"/>`; } }
+    else if (a[X.cs] != null && a[X.cf] != null) bar += `<rect x="${xs(a[X.cs])}" y="${y - 6}" width="${Math.max(2, xs(a[X.cf]) - xs(a[X.cs]))}" height="10" fill="${col}"/>`;
+    g += `<g data-act="${esc(a[X.id])}" style="cursor:pointer" data-tip="${esc(tipRows(name, [['Start', dstr(a[X.cs]) + (a[X.as] ? ' A' : '')], ['Finish', dstr(a[X.cf]) + (a[X.af] ? ' A' : '')], ['Baseline finish', dstr(a[X.bf])], ['Total float', a[X.tf] == null ? '-' : fmt(a[X.tf], 1) + ' d'], ['Finish variance', a[X.fvar] == null ? '-' : sgn(a[X.fvar]) + ' wd']]))}">
+      <rect x="0" y="${y - rh / 2}" width="${Wd}" height="${rh}" fill="transparent"/><text x="${L - 12}" y="${y + 4}" text-anchor="end" style="fill:var(--text)">${esc(name.length > fit ? name.slice(0, fit - 1) + '\u2026' : name)}</text>${bar}</g>`;
+  });
+  const tfs = ks.map(k => A[k][X.tf]).filter(v => v != null), first = A[ks[0]], last = ks.reduce((m, k) => (A[k][X.cf] ?? -1e9) > (A[m][X.cf] ?? -1e9) ? k : m, ks[0]);
+  const drivers = k => PRED[k].filter(l => l[4] && row.has(l[0])).map(l => `<span class="aid">${esc(A[l[0]][X.id])}</span> ${RT[l[2]]}${l[3] ? ' ' + sgn(l[3]) + 'd' : ''}`).join(', ');
+  return `<section class="sec"><div class="head"><h2>Critical path</h2>${pick}</div>
+      <p class="lede" style="font-size:16px">${ks.length} activities${ks.length < every.length ? ` (${every.length} on the path, the filters keep ${ks.length})` : ''}, from <strong>${dstr(first[X.cs])}</strong> to <strong>${dstr(A[last][X.cf])}</strong>${A[last][X.fvar] != null ? `, finishing ${A[last][X.fvar] > 0 ? `<strong>${fmt(A[last][X.fvar], 0)} working days later</strong> than` : A[last][X.fvar] < 0 ? `${fmt(-A[last][X.fvar], 0)} working days earlier than` : 'on'} its baseline` : ''}.
+      ${tfs.length ? (Math.min(...tfs) === Math.max(...tfs) ? `Total float ${fmt(tfs[0], 1)} days.` : `Total float from ${fmt(Math.min(...tfs), 1)} to ${fmt(Math.max(...tfs), 1)} days.`) : ''}</p>
+      <div class="legend" style="margin-bottom:8px"><span><i style="border-color:var(--bad);border-top-width:8px"></i>Critical</span><span><i style="border-color:var(--warn);border-top-width:8px"></i>Near critical</span><span><i style="border-color:var(--accent);border-top-width:8px"></i>Other</span><span><i style="border-color:var(--good);border-top-width:8px"></i>Completed</span><span><i style="border-color:var(--pv);border-top-width:4px"></i>Baseline</span><span><i style="border-color:var(--muted)"></i>Driving link</span></div>
+      <svg class="chart" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Activities of the path on a time scale, with their baseline and driving links">${g}</svg>
+      ${ks.length > shown.length ? `<button class="more" type="button" id="pathall">Show all ${ks.length} activities</button>` : ''}</section>
+    <section class="sec"><div class="head"><h2>Path activities</h2><span class="aside">${S.path.startsWith('fp') ? 'P6 float path order' : 'by start'}</span></div>
+    <div class="tablewrap"><table><thead><tr><th class="r">#</th><th>Activity</th><th class="r">Start</th><th class="r">Finish</th><th class="r">Rem. dur.</th><th class="r">Float</th><th class="r">Finish var</th><th>Driven by (on this path)</th></tr></thead><tbody>
+    ${ks.map((k, i) => { const a = A[k]; return `<tr class="click" data-act="${esc(a[X.id])}" tabindex="0"><td class="r">${S.path.startsWith('fp') && a[X.fo] != null ? a[X.fo] : i + 1}</td><td><span class="aid">${esc(a[X.id])}</span> - ${esc(a[X.name])}</td><td class="r">${dstr(a[X.cs])}${a[X.as] ? ' A' : ''}</td><td class="r">${dstr(a[X.cf])}${a[X.af] ? ' A' : ''}</td><td class="r">${a[X.rd] == null ? '-' : fmt(a[X.rd], 1) + 'd'}</td><td class="r" style="color:${a[X.tf] != null && a[X.tf] <= 0 ? 'var(--bad)' : ''}">${a[X.tf] == null ? '-' : fmt(a[X.tf], 1) + 'd'}</td><td class="r">${pill(a[X.fvar])}</td><td>${drivers(k) || '<span class="note">-</span>'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="note">Float paths and the longest path as P6 stored them at the last F9. A link drives when it leaves no gap between the predecessor's date plus lag and the successor's date on the early dates, as p6_driving_path. Lags in working days.</p></section>`;
+}
+
+// ---------------------------------------------------------------- CSV of the activities list
+function iso(d) { return d == null ? '' : new Date(Math.round(d * 1440) * 6e4).toISOString().slice(0, 16).replace('T', ' '); }
+function csvCell(v, text) {
+  if (v == null) return '';
+  let s = String(v);
+  if (text && /^[=+\-@\t\r]/.test(s)) s = "'" + s;  // spreadsheet formula guard
+  return /[",;\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function downloadCsv() {
+  const head = ['Activity ID', 'Activity Name', 'WBS', ...D.codes.map(c => c.name), 'Status', 'Type', 'Baseline start', 'Baseline finish', 'Start', 'Finish',
+    'Actual start', 'Actual finish', 'Start variance (wd)', 'Finish variance (wd)', 'Total float (d)', 'Original duration (d)', 'Remaining duration (d)',
+    'Weight', 'Earned', 'Planned at data date', 'Performance % complete', 'Longest path', 'Float path'];
+  const lines = [head.map(h => csvCell(h, true)).join(',')];
+  for (const a of actRows()) {
+    lines.push([[a[X.id], 1], [a[X.name], 1], [W[a[X.wbs]][1], 1], ...D.codes.map((c, j) => [c.values[a[X.codes][j]], 1]), [STATUS[a[X.status]]], [TYPE[a[X.type]]],
+      [iso(a[X.bs])], [iso(a[X.bf])], [iso(a[X.cs])], [iso(a[X.cf])], [a[X.as] ? 'Y' : 'N'], [a[X.af] ? 'Y' : 'N'], [a[X.svar]], [a[X.fvar]], [a[X.tf]], [a[X.od]], [a[X.rd]],
+      [a[X.w]], [a[X.ev]], [a[X.pv]], [a[X.pct]], [a[X.drv] ? 'Y' : 'N'], [a[X.fp]]].map(([v, t]) => csvCell(v, t)).join(','));
+  }
+  const url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a'); link.href = url; link.download = `${P.id.replace(/[\\/:*?"<>|]+/g, '_')} activities.csv`;
+  document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---------------------------------------------------------------- state in the URL (#v=...&wbs1=0.2&q=...), to share a filtered view
+function writeHash() {
+  const p = new URLSearchParams();
+  if (S.view !== 'overview') p.set('v', S.view);
+  DIMS.forEach(d => { if (S.f[d.key].size) p.set(d.key, [...S.f[d.key]].sort((x, y) => x - y).join('.')); });
+  if (S.q) p.set('q', S.q);
+  if (S.group !== DEF_GROUP) p.set('g', S.group);
+  if (S.acts.mode !== 'all') p.set('m', S.acts.mode);
+  if (S.path !== DEF_PATH) p.set('p', S.path);
+  const h = p.toString();
+  if (h === location.hash.slice(1)) return;
+  try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { /* not allowed here */ }
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const v = p.get('v'), tab = v && document.querySelector(`.tab[data-view="${CSS.escape(v)}"]`);
+  S.view = tab && !tab.hidden ? v : 'overview';
+  DIMS.forEach(d => { S.f[d.key] = new Set((p.get(d.key) || '').split('.').filter(x => x !== '').map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < d.values.length)); });
+  S.q = (p.get('q') || '').toLowerCase();
+  S.group = DIM[p.get('g')] ? p.get('g') : DEF_GROUP;
+  S.acts.mode = ['all', 'open', 'late', 'crit', 'ms', 'drv'].includes(p.get('m')) ? p.get('m') : 'all';
+  S.path = PATHS.some(x => x[0] === p.get('p')) ? p.get('p') : DEF_PATH;
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === S.view)));
+}
+
 // ---------------------------------------------------------------- drawer
 let LAST_FOCUS = null;
 function openDrawer(id) {
-  const k = A.findIndex(a => a[X.id] === id); if (k < 0) return;
+  const k = KOF.get(id); if (k == null) return;
   const a = A[k], dl = rows => `<dl>${rows.map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join('')}</dl>`;
   const path = []; for (let i = a[X.wbs]; i > 0; i = W[i][3]) path.unshift(W[i][1]);
-  LAST_FOCUS = document.activeElement;
+  if (!$('drawer').classList.contains('open')) LAST_FOCUS = document.activeElement;
+  const links = (ls, end) => ls.length ? '<ul class="links">' + ls.slice().sort((p, q) => q[4] - p[4] || (A[p[end]][X.cs] ?? 0) - (A[q[end]][X.cs] ?? 0)).map(l => { const o = A[l[end]];
+    return `<li><button type="button" class="lnk" data-go="${esc(o[X.id])}"><span class="aid">${esc(o[X.id])}</span> - ${esc(o[X.name])}</button><span class="rel">${RT[l[2]]}${l[3] ? ' ' + sgn(l[3]) + 'd' : ''}${l[4] ? ' <b>driving</b>' : ''}</span></li>`; }).join('') + '</ul>' : '<p class="note">None in this project.</p>';
+  const c = D.cost && D.cost.acts[k], ra = D.assign && D.assign[k];
+  const extra = (c ? `<h3>Cost</h3>${dl([['Budget (BAC)', money(c[CF.bac])], ['Earned value', money(c[CF.ev])], ['Actual cost', money(c[CF.ac])], ['Planned value', money(c[CF.pv])], ['Remaining cost', money(c[CF.rem])], ['CPI', c[CF.ac] ? fmt(c[CF.ev] / c[CF.ac], 2) : '-']])}` : '')
+    + (ra ? `<h3>Resources</h3><table class="mini"><thead><tr><th>Resource</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">Remaining</th></tr></thead><tbody>${ra.map(r => `<tr><td><span class="aid">${esc(D.rsrc[r[0]][0])}</span></td><td class="r">${qty(r[1])}</td><td class="r">${qty(r[2])}</td><td class="r">${qty(r[3])}</td></tr>`).join('')}</tbody></table>` : '')
+    + `<h3>Predecessors</h3>${links(PRED[k], 0)}<h3>Successors</h3>${links(SUCC[k], 1)}`;
   $('dr-body').innerHTML = `<div class="kicker">${TYPE[a[X.type]] || 'Activity'}</div><h2 id="dr-title">${esc(label(a))}</h2>
     <h3>Where</h3>${dl([['WBS', esc(path.join(' > ') || W[0][1])], ...D.codes.map((c, j) => [esc(c.name), esc(c.values[a[X.codes][j]])])])}
     <h3>Progress</h3>${dl([['Status', STATUS[a[X.status]]], ['Performance % complete', pct(a[X.pct], 1)], ['Weight', `${qty(a[X.w])} (${pct(100 * a[X.w] / (D.totals.budget || 1), 3)} of project)`], ['Earned', qty(a[X.ev])], ['Planned at the data date', qty(a[X.pv])]])}
     <h3>Dates</h3>${dl([['Baseline start', dstr(a[X.bs])], ['Baseline finish', dstr(a[X.bf])], ['Start', dstr(a[X.cs]) + (a[X.as] ? ' A' : '')], ['Finish', dstr(a[X.cf]) + (a[X.af] ? ' A' : '')], ['Start variance', pill(a[X.svar])], ['Finish variance', pill(a[X.fvar])]])}
-    <h3>Schedule</h3>${dl([['Original duration', a[X.od] == null ? '-' : fmt(a[X.od], 1) + ' d'], ['Remaining duration', a[X.rd] == null ? '-' : fmt(a[X.rd], 1) + ' d'], ['Total float', a[X.tf] == null ? '-' : fmt(a[X.tf], 1) + ' d'], ['Criticality', CRIT[a[X.crit]]], ['Longest path', a[X.drv] ? 'Yes' : 'No'], ['Float path', a[X.fp] ?? '-']])}`;
+    <h3>Schedule</h3>${dl([['Original duration', a[X.od] == null ? '-' : fmt(a[X.od], 1) + ' d'], ['Remaining duration', a[X.rd] == null ? '-' : fmt(a[X.rd], 1) + ' d'], ['Total float', a[X.tf] == null ? '-' : fmt(a[X.tf], 1) + ' d'], ['Criticality', CRIT[a[X.crit]]], ['Longest path', a[X.drv] ? 'Yes' : 'No'], ['Float path', a[X.fp] ?? '-']])}${extra}`;
+  $('dr-body').querySelectorAll('[data-go]').forEach(b => b.onclick = () => openDrawer(b.dataset.go));
+  $('drawer').scrollTop = 0;
   const dr = $('drawer'); dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); $('dr-close').focus();
 }
 function closeDrawer() { const dr = $('drawer'); if (!dr.classList.contains('open')) return; dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); if (LAST_FOCUS) LAST_FOCUS.focus(); }
 $('dr-close').onclick = closeDrawer;
 
 // ---------------------------------------------------------------- render
-const VIEWS = {overview: vOverview, progress: vProgress, wbs: vWbs, breakdown: vBreakdown, activities: vActivities, milestones: vMilestones};
+const VIEWS = {overview: vOverview, progress: vProgress, cost: vCost, resources: vResources, path: vPath, wbs: vWbs, breakdown: vBreakdown, activities: vActivities, milestones: vMilestones};
 function update(keepPop) {
   refilter(); if (!keepPop) closePop(); renderFilters(); renderView();
   if (keepPop && POP) { const b = document.querySelector(`.fbtn[data-dim="${POP.dataset.dim}"]`); if (b) b.setAttribute('aria-expanded', 'true'); }
@@ -419,6 +693,10 @@ function renderView() {
   v.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.acts.mode = b.dataset.mode; S.acts.limit = 100; renderView(); });
   v.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { const c = b.dataset.sort; if (S.acts.sort === c) S.acts.dir = -S.acts.dir; else { S.acts.sort = c; S.acts.dir = ['id', 'wbs', 'status'].includes(c) ? 1 : -1; } renderView(); });
   if ($('more')) $('more').onclick = () => { S.acts.limit += 200; renderView(); };
+  if ($('csv')) $('csv').onclick = downloadCsv;
+  if ($('pathall')) $('pathall').onclick = () => { S.pathAll = true; renderView(); };
+  v.querySelectorAll('[data-path]').forEach(b => b.onclick = () => { S.path = b.dataset.path; S.pathAll = false; renderView(); });
+  writeHash();
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
@@ -426,7 +704,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 });
 document.querySelector('.tabs').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const tabs = [...document.querySelectorAll('.tab:not([hidden])')], i = tabs.indexOf(document.activeElement); if (i < 0) return;
   const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
 });
 
@@ -444,5 +722,10 @@ else { flag.textContent = P.slip_wd > 0 ? `Finish +${fmt(P.slip_wd, 0)} working 
 $('foot').innerHTML = `<div>Weights: ${esc(D.meta.weight.label)}, ${qty(D.totals.budget)} in all. Earned = weight x performance % complete under each WBS earned value technique; planned = the baseline's weight at the data date, as p6_project_summary. Variances and float in working days.</div>`
   + D.meta.notes.map(n => `<div>${esc(n)}</div>`).join('')
   + `<div>Source: ${esc(D.meta.source)} · built ${esc(D.meta.built)} with ${esc(D.meta.generator)} on MCP for Primavera P6 ${esc(D.meta.p6mcp)}.</div>`;
+if (D.cost) $('foot').insertAdjacentHTML('beforeend', `<div>Cost${CUR ? ' in ' + esc(CUR.trim()) : ''}: assignments of every resource type plus expenses; EAC = ${esc(D.cost.formula)}, the project's estimate to complete technique.</div>`);
 document.title = `${P.id} · performance dashboard`;
-themeLabel(); update();
+$('tab-cost').hidden = !D.cost;
+$('tab-resources').hidden = !(D.labor || D.rsrc.length);
+$('tab-path').hidden = !(LINKS.length || FPS.length || A.some(a => a[X.drv] || a[X.crit] === 0));
+addEventListener('hashchange', () => { readHash(); update(); });
+readHash(); themeLabel(); update();

@@ -175,11 +175,20 @@ tr.act td{color:var(--muted);font-size:12px}
 .drawer dt{color:var(--muted)}
 .drawer dd{text-align:right;font-family:var(--font-mono)}
 .drawer .close{position:absolute;top:18px;right:20px}
+.drawer .links{list-style:none;margin:0;padding:0}
+.drawer .links li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.drawer .lnk{background:none;border:0;padding:0;text-align:left;color:var(--text);cursor:pointer;font:inherit}
+.drawer .lnk:hover{text-decoration:underline}
+.drawer .rel{font-family:var(--font-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.drawer .rel b{color:var(--bad);font-weight:600}
+table.mini{font-size:13px}
+table.mini th,table.mini td{padding:4px 6px}
 
 /* footer */
 .foot{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:4px}
 .empty{padding:28px 0;color:var(--muted);font-style:italic;font-family:var(--font-serif)}
 
+@page{size:A3 landscape;margin:12mm}
 @media print{
   html,body{background:#fff}
   .page{box-shadow:none;margin:0;padding:0;max-width:none}

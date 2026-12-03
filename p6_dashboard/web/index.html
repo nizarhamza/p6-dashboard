@@ -31,6 +31,9 @@ try { const t = localStorage.getItem('p6dash-theme'); if (t === 'light' || t ===
   <nav class="tabs" role="tablist" aria-label="Views">
     <button class="tab" role="tab" data-view="overview" aria-selected="true">Overview</button>
     <button class="tab" role="tab" data-view="progress" aria-selected="false">Progress &amp; SPI</button>
+    <button class="tab" role="tab" data-view="cost" id="tab-cost" aria-selected="false" hidden>Cost</button>
+    <button class="tab" role="tab" data-view="resources" id="tab-resources" aria-selected="false" hidden>Resources</button>
+    <button class="tab" role="tab" data-view="path" id="tab-path" aria-selected="false" hidden>Critical path</button>
     <button class="tab" role="tab" data-view="wbs" aria-selected="false">WBS</button>
     <button class="tab" role="tab" data-view="breakdown" aria-selected="false">Breakdown</button>
     <button class="tab" role="tab" data-view="activities" aria-selected="false">Activities</button>

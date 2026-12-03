@@ -1,8 +1,12 @@
 """The single-file HTML page: placeholders filled, data embedded safely, the build command."""
 
+import base64
+import gzip
 import json
 import os
 import re
+import shutil
+import subprocess
 
 import pytest
 
@@ -23,7 +27,10 @@ def data():
 def _embedded(page: str) -> dict:
     m = re.search(r"<script>window\.P6DASH = (.*?);</script>", page, re.S)
     assert m, "data script missing"
-    return json.loads(m.group(1).replace("<\\/", "</").replace("<\\!--", "<!--"))
+    value = json.loads(m.group(1).replace("<\\/", "</").replace("<\\!--", "<!--"))
+    if isinstance(value, str):  # gzip + base64
+        value = json.loads(gzip.decompress(base64.b64decode(value)).decode("utf-8"))
+    return value
 
 
 def test_page_is_complete(data):
@@ -67,3 +74,25 @@ def test_build_default_name(tmp_path, monkeypatch):
 def test_build_unknown_project(capsys):
     assert cli.main(["build", "--xer", *XER, "--project", "NOPE"]) == 2
     assert "NOPE" in capsys.readouterr().err
+
+
+def test_compressed_embedding(data):
+    page = render.render(data, compress=True)
+    assert re.search(r'window\.P6DASH = "[A-Za-z0-9+/=]+";', page)
+    assert _embedded(page) == data
+    assert len(page) < len(render.render(data, compress=False))
+
+
+def test_large_datasets_are_compressed(data, monkeypatch):
+    monkeypatch.setattr(render, "COMPRESS_OVER", 1000)
+    assert re.search(r'window\.P6DASH = "[A-Za-z0-9+/=]+";', render.render(data))
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_page_script_parses(data, tmp_path):
+    page = render.render(data)
+    app = page[page.rindex("<script>") + len("<script>"):page.rindex("</script>")]
+    f = tmp_path / "app.js"
+    f.write_text(app, encoding="utf-8")
+    r = subprocess.run([shutil.which("node"), "--check", str(f)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
