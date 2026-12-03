@@ -3,9 +3,9 @@
 Interactive, self-contained HTML performance dashboards of Primavera P6 projects, built on
 [MCP for Primavera P6](https://github.com/nizarhamza/p6-mcp).
 
-Status: early development (v0.1 in progress). One command writes one HTML file that opens offline in any
-browser without a network (fonts embedded: IBM Plex and Source Serif 4, SIL Open Font License, see
-`p6_dashboard/web/fonts/README.txt`) and can be mailed or printed (A3 landscape). Views: overview, progress and SPI, cost
+Status: early development (v0.1 in progress). One command writes one HTML file that opens in any browser,
+offline too (fonts embedded: IBM Plex and Source Serif 4, SIL Open Font License, see
+`p6_dashboard/web/fonts/README.txt`), and can be mailed or printed (A3 landscape). Views: overview, progress and SPI, cost
 (earned value, CPI, EAC, when the project has costs), resources (labor histogram against the baseline, units by
 resource), critical path (P6 float paths or the longest path, with the driving links), WBS, breakdown by any
 activity code, activities (sortable, CSV download), milestones. Filters on WBS levels, activity codes, status,
