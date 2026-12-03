@@ -1,4 +1,4 @@
-"""The MCP for Primavera P6 readers p6_dashboard relies on still exist with the expected call shape, and no tracked
+"""The MCP for Primavera P6 functions p6-dashboard calls still exist with the expected call shape, and no tracked
 file names a private project (the list stays outside the repository)."""
 
 import inspect
@@ -6,38 +6,33 @@ import os
 import subprocess
 
 import pytest
-
-from p6_dashboard.sources import P6
+from p6mcp import config, pmdb, xerstore
+from p6mcp.core.htmldash import extract, render
+from p6mcp.eppm import store as eppm_store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED = {
-    "alive": ["con", "table", "alias"], "cols": ["con", "table"], "db_dt": ["v"], "days": ["hours", "hpd"],
-    "act_from": ["con"], "project_id": ["con", "project"], "baseline_pid": ["con", "pid", "baseline"],
-    "project_hpd": ["con", "pid"], "wbs_tree": ["con", "pid", "sep"], "name_sep": ["con", "pid"],
-    "calendars": ["con", "only"], "measure_rows": ["con", "pid", "measure", "resource", "every_type", "role"],
-    "curve_items": ["rows", "dd", "ev", "sp"], "ev_map": ["con", "pid"], "ev_pct": ["r", "ev"],
-    "cum": ["items", "edges"], "value_at": ["items", "t"], "period_edges": ["lo", "hi", "period", "week_day"],
-    "etc_setting": ["con", "pid"], "expense_rows": ["con", "pid"],
+    extract.build_dataset: ["con", "project", "baseline", "weight", "codes", "near_days", "source", "source_kind",
+                            "renames", "generator"],
+    extract.list_projects: ["con"],
+    render.write: ["data", "path", "compress"],
+    xerstore.build: ["paths", "dest"],
+    pmdb.store_path: ["profile_name"],
+    eppm_store.store_path: ["profile_name"],
 }
 
 
-@pytest.mark.parametrize("name", sorted(EXPECTED))
-def test_reader_signature(name):
-    params = list(inspect.signature(getattr(P6, name)).parameters)
-    assert params[:len(EXPECTED[name])] == EXPECTED[name]
+@pytest.mark.parametrize("fn", list(EXPECTED), ids=lambda f: f"{f.__module__}.{f.__name__}")
+def test_product_signature(fn):
+    params = list(inspect.signature(fn).parameters)
+    assert params[:len(EXPECTED[fn])] == EXPECTED[fn]
 
 
-def test_spread_class():
-    sp = inspect.signature(P6.Spread.__init__)
-    assert list(sp.parameters)[1:4] == ["con", "pids", "measure"]
-
-
-def test_network_and_cost_helpers():
-    assert list(inspect.signature(P6.Net.__init__).parameters)[1:3] == ["con", "pid"]
-    for name in ("gap", "lag_hpd"):
-        assert callable(getattr(P6.Net, name))
-    assert 0 < P6.gap_tol_h < 1
-    assert {"remaining_cost", "pf_1", "pf_cpi", "pf_cpi_spi", "pf_custom"} <= set(P6.etc_formulas)
+def test_product_names():
+    assert issubclass(extract.ExtractError, ValueError) and extract.NEAR_CRITICAL_DAYS > 0
+    assert issubclass(xerstore.XerStoreError, Exception)
+    fields = set(inspect.signature(config.Settings).parameters)  # what open_configured reads from config.load()
+    assert {"db_path", "db_problem", "xer_files", "eppm", "pmdb"} <= fields
 
 
 def test_no_private_names():

@@ -1,8 +1,8 @@
 # Releasing
 
 1. On a branch, set `__version__` in `p6_dashboard/__init__.py` to `X.Y.Z` and give the `CHANGELOG.md` section
-   its date. If MCP for Primavera P6 has a newer release, move the `p6mcp` pin in `pyproject.toml` to its tag and
-   run the tests against it in a clean virtual environment.
+   its date. Pin `p6mcp` in `pyproject.toml` to a release tag of MCP for Primavera P6 (never a branch; a commit only
+   between releases, during development) and run the tests against it in a clean virtual environment.
 2. Run the checks:
    - `ruff check .` and `python -m pytest -q` with `P6DASH_FORBIDDEN` set to the private list of real project and
      client names (the test then fails on any of them in a tracked file).

@@ -5,7 +5,9 @@
 First release: one command writes one self-contained HTML performance dashboard of a Primavera P6 project.
 
 - Sources: XER files (an update and its baseline), a P6 Professional standalone database, or the database MCP for
-  Primavera P6 is set to use. Every figure comes from MCP for Primavera P6 4.2.0's readers.
+  Primavera P6 is set to use. The dataset and the page are MCP for Primavera P6's own dashboard module
+  (`p6mcp.core.htmldash`, the module behind its `p6_export_html_dashboard` tool): p6-dashboard opens the source,
+  reads it in one snapshot and calls that module.
 - Views: overview, progress and SPI, cost (BAC, PV, EV, AC, CPI, EAC by the project's estimate to complete
   technique, VAC), resources (labor per month against the baseline, units by resource), critical path (P6 float
   paths or the longest path, driving links), WBS tree, breakdown by any activity code, activities (sortable, CSV

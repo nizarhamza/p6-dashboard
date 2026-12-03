@@ -4,8 +4,8 @@ Interactive, self-contained HTML performance dashboards of Primavera P6 projects
 [MCP for Primavera P6](https://github.com/nizarhamza/p6-mcp).
 
 Status: early development (v0.1 in progress). One command writes one HTML file that opens in any browser,
-offline too (fonts embedded: IBM Plex and Source Serif 4, SIL Open Font License, see
-`p6_dashboard/web/fonts/README.txt`), and can be mailed or printed (A3 landscape). Views: overview, progress and SPI, cost
+offline too (fonts embedded: IBM Plex and Source Serif 4, SIL Open Font License, shipped with MCP for Primavera
+P6), and can be mailed or printed (A3 landscape). Views: overview, progress and SPI, cost
 (earned value, CPI, EAC, when the project has costs), resources (labor histogram against the baseline, units by
 resource), critical path (P6 float paths or the longest path, with the driving links), WBS, breakdown by any
 activity code, activities (sortable, CSV download), milestones. Filters on WBS levels, activity codes, status,
@@ -23,6 +23,15 @@ The dark theme follows the system setting or the button in the header:
 [overview in the dark theme](docs/screenshots/overview-dark.png). All screenshots show the synthetic demo project
 of `tests/fixtures`.
 
+## How it relates to MCP for Primavera P6
+
+The dashboard itself (the data it reads and the page) is part of MCP for Primavera P6 since its module
+`p6mcp.core.htmldash`: in Claude Desktop or another MCP client, ask for it and the product's tool
+`p6_export_html_dashboard` writes the same page. p6-dashboard is the command line for it, without an AI client:
+it opens the source (XER files, a database file or the database the product is set to use) and calls that module.
+Until the product release that ships the module (4.3.0), p6-dashboard installs the product from the commit that
+added it.
+
 ## What it reads
 
 Every source MCP for Primavera P6 reads: a P6 Professional standalone database, the product's local copy of a
@@ -32,8 +41,8 @@ spread over working time as `p6_progress_curve`, variances and float in working 
 
 ## Try it
 
-Python 3.10 or later (CI runs 3.12 and 3.13 on Windows) and Git: MCP for Primavera P6 is installed from its
-release tag on GitHub.
+Python 3.10 or later (CI runs 3.12 and 3.13 on Windows) and Git: MCP for Primavera P6 is installed from GitHub
+at the version `pyproject.toml` pins.
 
 ```powershell
 python -m venv .venv

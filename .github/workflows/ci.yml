@@ -36,7 +36,8 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Tests
-        # the private name check (P6DASH_FORBIDDEN) runs on the maintainer's PC only; node checks the page script
+        # the private name check (P6DASH_FORBIDDEN) runs on the maintainer's PC only; the page's own tests are
+        # the product's (tests/test_html_dashboard.py)
         run: python -m pytest -q -p no:cacheprovider
       - name: Demo dashboard
         run: p6-dashboard build --xer tests/fixtures/demo_update.xer tests/fixtures/demo_baseline.xer --project DEMO-SS225 --out DEMO-SS225.dashboard.html

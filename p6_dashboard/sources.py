@@ -1,11 +1,7 @@
-"""Where the P6 data comes from: the only module that imports MCP for Primavera P6 (p6mcp).
-
-Every source ends up as a read-only SQLite connection with P6's table names, the form every p6mcp reader
-works on: a P6 Professional standalone database, the product's local copy of a SQL Server or Oracle database
-(pmdb) or of a P6 EPPM server (working copy), or XER files loaded into a temporary store (p6mcp.xerstore).
-
-The product's readers used by p6_dashboard.extract are re-exported here (`P6`), so a change in the product
-breaks this file only, caught by tests/test_contract.py.
+"""Where the P6 data comes from: every source ends up as a read-only SQLite connection with P6's table names, the
+form the dashboard module of MCP for Primavera P6 (p6mcp.core.htmldash) reads: a P6 Professional standalone
+database, the product's local copy of a SQL Server or Oracle database (pmdb) or of a P6 EPPM server (working
+copy), or XER files loaded into a temporary store (p6mcp.xerstore).
 """
 
 from __future__ import annotations
@@ -16,31 +12,13 @@ import sqlite3
 import tempfile
 import urllib.parse
 from dataclasses import dataclass, field
-from types import SimpleNamespace
 from typing import Optional, Sequence
 
-from p6mcp import __version__ as P6MCP_VERSION  # noqa: F401  (shown in the dashboard footer)
 from p6mcp import config as _config
 from p6mcp import pmdb as _pmdb
 from p6mcp import xerstore as _xerstore
-from p6mcp.core import calendar as _calendar
-from p6mcp.core import db as _db
-from p6mcp.core import engine as _engine
-from p6mcp.core import reporting as _reporting
 from p6mcp.core import state as _state
-from p6mcp.core import wbs_codes as _wbs
 from p6mcp.eppm import store as _eppm_store
-
-# The product readers extract.py relies on (private helpers of p6mcp, pinned by the dependency's tag).
-P6 = SimpleNamespace(
-    alive=_db._alive, cols=_db._cols, db_dt=_db._db_dt, days=_db._days, act_from=_db._act_from,
-    project_id=_db._project_id, baseline_pid=_db._baseline_pid, project_hpd=_db._project_hpd,
-    wbs_tree=_wbs._wbs_tree, name_sep=_wbs._name_sep, calendars=_calendar._calendars,
-    measure_rows=_reporting._measure_rows, Spread=_reporting._Spread, curve_items=_reporting._curve_items,
-    ev_map=_reporting._ev_map, ev_pct=_reporting._ev_pct, cum=_reporting._cum, value_at=_reporting._value_at,
-    period_edges=_reporting._period_edges, etc_setting=_reporting._etc_setting, expense_rows=_reporting._expense_rows,
-    etc_formulas=_reporting.ETC_FORMULAS, Net=_engine._Net, gap_tol_h=_engine.GAP_TOL_H,
-)
 
 
 class SourceError(RuntimeError):

@@ -16,9 +16,10 @@ import json
 import re
 import sys
 
+from p6mcp.core.htmldash.extract import NEAR_CRITICAL_DAYS, ExtractError, build_dataset, list_projects
+from p6mcp.core.htmldash.render import write
+
 from p6_dashboard import __version__
-from p6_dashboard.extract import NEAR_CRITICAL_DAYS, ExtractError, build_dataset, list_projects
-from p6_dashboard.render import write
 from p6_dashboard.sources import SourceError, open_configured, open_sqlite, open_xer
 
 
@@ -61,12 +62,18 @@ def main(argv=None) -> int:
     try:
         with _source(args) as src:
             if args.cmd == "list":
-                for p in list_projects(src):
+                for p in list_projects(src.con):
                     print(f"{p['project']:<40} data date {p['data_date'] or '-':<20} finish {p['finish'] or '-':<20}"
                           + ("  baseline" if p["is_baseline"] else ""))
                 return 0
             codes = [c.strip() for c in args.codes.split(",") if c.strip()] if args.codes else None
-            data = build_dataset(src, args.project, args.baseline, args.weight, codes, args.near_days)
+            src.con.execute("BEGIN")  # every figure from one snapshot, even while P6 writes to the database
+            try:
+                data = build_dataset(src.con, args.project, args.baseline, args.weight, codes, args.near_days,
+                                     source=src.label, source_kind=src.kind, renames=src.projects,
+                                     generator=f"p6-dashboard {__version__}")
+            finally:
+                src.con.rollback()
         if args.cmd == "build":
             out = args.out or _safe_name(data["project"]["id"]) + ".dashboard.html"
             size = write(data, out)
