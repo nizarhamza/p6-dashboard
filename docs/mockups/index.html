@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p6-dashboard visual directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* ---------- shared structure ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.switcher{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:#111;color:#eee;font:500 12px/1 'IBM Plex Sans',sans-serif;flex-wrap:wrap}
+.switcher button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid #444;background:#1d1d1d;color:#eee;cursor:pointer}
+.switcher button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.switcher .hint{color:#bbb;margin-left:8px}
+.shell{max-width:1480px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top h1{font-size:22px;line-height:1.2}
+.top .ids{margin-top:4px}
+.top .dd{text-align:right}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:12px;border-radius:999px;cursor:pointer;user-select:none}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi .label{font-size:12px}
+.kpi .value{font-size:30px;font-weight:700;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .value.date{font-size:clamp(20px,1.7vw,28px)}
+.kpi .sub{font-size:12px;margin-top:4px}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.panel h2{font-size:14px}
+.panel .ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.legend{display:flex;gap:14px;font-size:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg{display:block;width:100%;height:auto}
+.wbsrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:10px 0}
+.wbsrow .name{font-size:13px}
+.wbsrow .nums{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/3;position:relative;height:8px;border-radius:4px;overflow:hidden}
+.bar .ev{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar .pv{position:absolute;top:-2px;bottom:-2px;width:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;font-weight:600;padding:6px 8px}
+td{padding:7px 8px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ms{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px;padding:7px 0}
+.dot{width:10px;height:10px;border-radius:50%}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.main,.bottom{grid-template-columns:1fr}}
+@media(max-width:640px){.shell{padding:12px 16px}.kpis{grid-template-columns:repeat(2,1fr)}.top .dd{text-align:left}}
+
+/* ---------- A: control room (refined dark) ---------- */
+[data-dir=a]{--bg:#0a0f16;--panel:#111824;--panel2:#16202f;--line:#223047;--text:#e8eef6;--muted:#9fb0c4;--accent:#4cc2ff;--pv:#f2c14e;--fc:#b48cff;--good:#3ddc97;--warn:#f2c14e;--bad:#ff6b6b}
+[data-dir=a] body{background:radial-gradient(1200px 500px at 70% -10%,#13233a 0,transparent 60%),var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif}
+[data-dir=a] .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;margin-top:16px}
+[data-dir=a] .rail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start;position:sticky;top:60px}
+[data-dir=a] .rail h2{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 8px}
+[data-dir=a] .rail h2:first-child{margin-top:0}
+[data-dir=a] .filters{flex-direction:column;align-items:stretch}
+[data-dir=a] .chip{justify-content:space-between;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+[data-dir=a] .chip.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+[data-dir=a] .chip .n{color:var(--muted);font-family:'IBM Plex Mono',monospace}
+[data-dir=a] .content{display:grid;gap:16px}
+[data-dir=a] .top h1{font-weight:700;letter-spacing:-.01em}
+[data-dir=a] .ids,[data-dir=a] .dd .k{color:var(--muted);font:500 12px 'IBM Plex Mono',monospace}
+[data-dir=a] .dd .v{font:600 18px 'IBM Plex Mono',monospace}
+[data-dir=a] .kpi,[data-dir=a] .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px}
+[data-dir=a] .kpi .label{color:var(--muted);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+[data-dir=a] .kpi .value{font-family:'IBM Plex Mono',monospace;font-weight:600}
+[data-dir=a] .kpi .sub{color:var(--muted)}
+[data-dir=a] .panel h2{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--muted)}
+[data-dir=a] .legend{color:var(--muted)}
+[data-dir=a] .bar{background:#0c1420}
+[data-dir=a] .bar .ev{background:linear-gradient(90deg,#1b78c9,var(--accent))}
+[data-dir=a] .bar .pv{background:var(--pv)}
+[data-dir=a] .wbsrow .nums,[data-dir=a] td.num{font-family:'IBM Plex Mono',monospace}
+[data-dir=a] .wbsrow .nums{color:var(--muted)}
+[data-dir=a] th{color:var(--muted);border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+[data-dir=a] td{border-bottom:1px solid #1a2536}
+[data-dir=a] .id{color:var(--accent);font-family:'IBM Plex Mono',monospace}
+[data-dir=a] .pill.bad{background:rgba(255,107,107,.16);color:#ff8a8a}
+[data-dir=a] .pill.warn{background:rgba(242,193,78,.16);color:var(--warn)}
+[data-dir=a] .pill.good{background:rgba(61,220,151,.14);color:var(--good)}
+[data-dir=a] .ms{border-bottom:1px solid #1a2536}
+[data-dir=a] .ms .when{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:12px}
+[data-dir=a] .status{background:rgba(255,107,107,.14);color:#ff8a8a;border:1px solid rgba(255,107,107,.35)}
+
+/* ---------- B: P6 MCP brand (light, with dark) ---------- */
+[data-dir=b]{--bg:#f6f8fb;--panel:#fff;--line:#e3e8ef;--line2:#c9d2de;--text:#0a1a33;--muted:#4f5d73;--brand:#1f6feb;--brand-soft:#ebf2fe;--pv:#b7791f;--fc:#7c3aed;--good:#13703a;--warn:#9a5b00;--bad:#c2271d}
+[data-dir=b][data-theme=dark]{--bg:#000;--panel:#0e0e0e;--line:#262626;--line2:#383838;--text:#f2f5f9;--muted:#a3adbb;--brand:#58a6ff;--brand-soft:rgba(88,166,255,.12);--pv:#f2c14e;--fc:#b48cff;--good:#4ade80;--warn:#f2c14e;--bad:#f87171}
+[data-dir=b] body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif}
+[data-dir=b] .hero{background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/18px 18px;border-bottom:1px solid var(--line);margin:-20px -20px 16px;padding:24px 20px 16px}
+[data-dir=b] .layout{display:block}
+[data-dir=b] .rail{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+[data-dir=b] .rail h2{font-size:12px;font-weight:600;color:var(--muted)}
+[data-dir=b] .chip{background:var(--panel);border:1px solid var(--line2);color:var(--text)}
+[data-dir=b] .chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--text)}
+[data-dir=b] .chip .n{color:var(--muted);font-family:'JetBrains Mono',monospace}
+[data-dir=b] .content{display:grid;gap:14px}
+[data-dir=b] .top h1{font-weight:700;letter-spacing:-.015em;font-size:24px}
+[data-dir=b] .ids{color:var(--muted);font:500 13px 'JetBrains Mono',monospace}
+[data-dir=b] .dd .k{color:var(--muted);font-size:12px}
+[data-dir=b] .dd .v{font:600 18px 'JetBrains Mono',monospace}
+[data-dir=b] .kpi,[data-dir=b] .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(10,26,51,.06),0 1px 1px rgba(10,26,51,.03)}
+[data-dir=b] .kpi .label{color:var(--muted);font-weight:500}
+[data-dir=b] .kpi .value{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.02em}
+[data-dir=b] .kpi .sub{color:var(--muted)}
+[data-dir=b] .legend{color:var(--muted)}
+[data-dir=b] .bar{background:var(--line)}
+[data-dir=b] .bar .ev{background:var(--brand)}
+[data-dir=b] .bar .pv{background:var(--pv)}
+[data-dir=b] .wbsrow .nums{color:var(--muted);font-family:'JetBrains Mono',monospace}
+[data-dir=b] th{color:var(--muted);border-bottom:1px solid var(--line2)}
+[data-dir=b] td{border-bottom:1px solid var(--line)}
+[data-dir=b] td.num{font-family:'JetBrains Mono',monospace}
+[data-dir=b] .id{color:var(--brand);font-family:'JetBrains Mono',monospace;font-weight:600}
+[data-dir=b] .pill.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+[data-dir=b] .pill.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+[data-dir=b] .pill.good{background:color-mix(in srgb,var(--good) 13%,transparent);color:var(--good)}
+[data-dir=b] .ms{border-bottom:1px solid var(--line)}
+[data-dir=b] .ms .when{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:12px}
+[data-dir=b] .status{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+[data-dir=b] .themebtn{display:inline-flex}
+
+/* ---------- C: report (editorial, print first) ---------- */
+[data-dir=c]{--bg:#f7f5ef;--paper:#fffdf8;--line:#d9d4c7;--rule:#1c1b19;--text:#1c1b19;--muted:#5d594f;--accent:#1d4e89;--pv:#9a6a00;--fc:#6b4fa0;--good:#2f6b3a;--warn:#8a5a00;--bad:#a4282c}
+[data-dir=c] body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif}
+[data-dir=c] .shell{background:var(--paper);box-shadow:0 0 0 1px var(--line);margin:20px auto;padding:36px 44px}
+[data-dir=c] .layout{display:block}
+[data-dir=c] .top{border-bottom:2px solid var(--rule);padding-bottom:14px}
+[data-dir=c] .top h1{font-family:'Source Serif 4',serif;font-weight:700;font-size:32px;letter-spacing:-.01em}
+[data-dir=c] .ids{color:var(--muted);font-size:13px}
+[data-dir=c] .dd .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+[data-dir=c] .dd .v{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600}
+[data-dir=c] .rail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+[data-dir=c] .rail h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+[data-dir=c] .chip{border-radius:2px;border:1px solid var(--line);background:transparent;color:var(--text)}
+[data-dir=c] .chip.on{border-color:var(--rule);background:var(--text);color:var(--paper)}
+[data-dir=c] .chip.on .n{color:#e9e4d8}
+[data-dir=c] .chip .n{color:var(--muted)}
+[data-dir=c] .content{display:grid;gap:28px}
+[data-dir=c] .kpis{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-dir=c] .kpi{padding:14px 16px;border-left:1px solid var(--line)}
+[data-dir=c] .kpi:first-child{border-left:0;padding-left:0}
+[data-dir=c] .kpi .label{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+[data-dir=c] .kpi .value{font-family:'Source Serif 4',serif;font-size:38px;font-weight:600}
+[data-dir=c] .kpi .sub{color:var(--muted)}
+[data-dir=c] .main,[data-dir=c] .bottom{gap:36px}
+[data-dir=c] .panel h2{font-family:'Source Serif 4',serif;font-size:20px;font-weight:600}
+[data-dir=c] .panel .ptitle{border-bottom:1px solid var(--rule);padding-bottom:6px}
+[data-dir=c] .legend{color:var(--muted)}
+[data-dir=c] .bar{background:#ebe6da;border-radius:0;height:7px}
+[data-dir=c] .bar .ev{background:var(--accent);border-radius:0}
+[data-dir=c] .bar .pv{background:var(--pv)}
+[data-dir=c] .wbsrow .nums{color:var(--muted);font-family:'IBM Plex Mono',monospace}
+[data-dir=c] th{color:var(--muted);border-bottom:1px solid var(--rule);text-transform:uppercase;letter-spacing:.06em;padding-left:0}
+[data-dir=c] td{border-bottom:1px solid var(--line);padding-left:0}
+[data-dir=c] td.num{font-family:'IBM Plex Mono',monospace}
+[data-dir=c] .id{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:600}
+[data-dir=c] .pill{border-radius:2px;font-family:'IBM Plex Mono',monospace;font-weight:600}
+[data-dir=c] .pill.bad{color:var(--bad);background:#f4e3e0}
+[data-dir=c] .pill.warn{color:var(--warn);background:#f4ead2}
+[data-dir=c] .pill.good{color:var(--good);background:#e3eedf}
+[data-dir=c] .ms{border-bottom:1px solid var(--line)}
+[data-dir=c] .ms .when{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:12px}
+[data-dir=c] .status{background:transparent;color:var(--bad);border:1px solid var(--bad);border-radius:2px}
+[data-dir=c] .note{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.55;color:var(--text);max-width:70ch}
+.note{display:none}[data-dir=c] .note{display:block}
+.themebtn{display:none}
+@media print{.switcher{display:none}[data-dir=c] .shell{box-shadow:none;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="switcher" role="toolbar" aria-label="Visual direction">
+  <button data-set="a" aria-pressed="true">A. Control room (dark)</button>
+  <button data-set="b" aria-pressed="false">B. P6 MCP brand (light + dark)</button>
+  <button data-set="c" aria-pressed="false">C. Report (print first)</button>
+  <button class="themebtn" id="theme" aria-pressed="false">Dark theme</button>
+  <span class="hint">Same synthetic data (DEMO-SS225), executive view only</span>
+</div>
+<div class="shell" id="app"></div>
+<script>
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dstr = d => { if (d == null) return 'n/a'; const t = new Date(Math.floor(d) * 864e5); return `${String(t.getUTCDate()).padStart(2,'0')}-${MON[t.getUTCMonth()]}-${String(t.getUTCFullYear()).slice(2)}`; };
+const mstr = d => { const t = new Date(d * 864e5); return MON[t.getUTCMonth()] + ' ' + String(t.getUTCFullYear()).slice(2); };
+const pct = (v, n = 1) => v.toFixed(n) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let D;
+
+function series(k) {
+  const n = D.months.length, out = new Array(n).fill(0);
+  for (const c of D.curves) { const s = c[k]; if (!s) continue; for (let i = 1; i < s.length; i++) out[s[0] + i - 1] += s[i]; }
+  for (let i = 1; i < n; i++) out[i] += out[i - 1];
+  return out;
+}
+
+function sCurve() {
+  const dir = document.documentElement.dataset.dir, T = D.totals, M = D.months, dd = D.project.dd;
+  const pl = series(0).map(v => 100 * v / T.bl_budget), ev = series(1).map(v => 100 * v / T.budget), fc = series(2).map(v => 100 * (T.earned + v) / T.budget);
+  const W = 880, H = 330, L = 44, R = 16, Tp = 14, B = 34, x0 = M[0], x1 = M[M.length - 1];
+  const xs = t => L + (t - x0) / (x1 - x0) * (W - L - R), ys = v => Tp + (1 - v / 100) * (H - Tp - B);
+  const pts = (arr, from, to) => arr.map((v, i) => [M[i], v]).filter(p => p[0] >= from && p[0] <= to);
+  const plP = pts(pl, x0, x1), evP = [...pts(ev, x0, dd), [dd, 100 * T.earned / T.budget]], fcP = [[dd, 100 * T.earned / T.budget], ...pts(fc, dd + 1e-6, x1)];
+  const path = p => p.map((q, i) => (i ? 'L' : 'M') + xs(q[0]).toFixed(1) + ',' + ys(q[1]).toFixed(1)).join('');
+  const area = p => path(p) + `L${xs(p[p.length - 1][0]).toFixed(1)},${ys(0)}L${xs(p[0][0]).toFixed(1)},${ys(0)}Z`;
+  const line = css('--line'), muted = css('--muted'), acc = css(dir === 'b' ? '--brand' : '--accent'), pv = css('--pv'), fcol = css('--fc'), bad = css('--bad');
+  let g = '';
+  for (let v = 0; v <= 100; v += 25) g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="${line}" stroke-width="1"/><text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end" fill="${muted}" font-size="12">${v}%</text>`;
+  M.forEach((t, i) => { if (i % 3 === 0 && i < M.length - 1) g += `<text x="${xs(t + 15)}" y="${H - 10}" text-anchor="middle" fill="${muted}" font-size="12">${mstr(t)}</text>`; });
+  const grad = dir === 'a' ? `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${acc}" stop-opacity=".35"/><stop offset="1" stop-color="${acc}" stop-opacity="0"/></linearGradient></defs><path d="${area(evP)}" fill="url(#ga)"/>`
+    : dir === 'b' ? `<path d="${area(evP)}" fill="${acc}" fill-opacity=".10"/>` : '';
+  const sw = dir === 'c' ? 1.6 : 2.4;
+  const ddx = xs(dd);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative progress: baseline, earned and forecast">${g}${grad}
+    <path d="${path(plP)}" fill="none" stroke="${pv}" stroke-width="${sw}" ${dir === 'c' ? 'stroke-dasharray="5 4"' : ''}/>
+    <path d="${path(fcP)}" fill="none" stroke="${fcol}" stroke-width="${sw}" stroke-dasharray="${dir === 'c' ? '1.5 3' : '6 5'}"/>
+    <path d="${path(evP)}" fill="none" stroke="${acc}" stroke-width="${sw + .6}"/>
+    <line x1="${ddx}" x2="${ddx}" y1="${Tp}" y2="${H - B}" stroke="${bad}" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="${ddx + 6}" y="${Tp + 12}" fill="${bad}" font-size="12">Data date ${dstr(dd)}</text>
+    <circle cx="${ddx}" cy="${ys(100 * T.earned / T.budget)}" r="4.5" fill="${acc}"/><circle cx="${ddx}" cy="${ys(100 * T.pv / T.bl_budget)}" r="4.5" fill="${pv}"/>
+  </svg>`;
+}
+
+function render() {
+  const dir = document.documentElement.dataset.dir, P = D.project, T = D.totals, X = {}; D.fields.forEach((f, i) => X[f] = i);
+  const planned = 100 * T.pv / T.bl_budget, earned = 100 * T.earned / T.budget, spi = T.earned / T.pv;
+  const open = D.acts.filter(a => a[X.status] !== 2), done = D.acts.length - open.length;
+  const crit = open.filter(a => a[X.crit] === 0).length;
+  const top = new Map(); D.wbs.forEach((w, i) => { if (w[2] === 1) top.set(i, {name: w[1], w: 0, ev: 0, pv: 0, blw: 0}); });
+  const lvl1 = i => { while (i > 0 && D.wbs[i][2] > 1) i = D.wbs[i][3]; return i; };
+  D.acts.forEach(a => { const g = top.get(lvl1(a[X.wbs])); if (g) { g.w += a[X.w]; g.ev += a[X.ev]; g.pv += a[X.pv]; g.blw += a[X.blw]; } });
+  const groups = [...top.values()].filter(g => g.w > 0);
+  const delays = open.filter(a => a[X.fvar] != null).sort((p, q) => q[X.fvar] - p[X.fvar]).slice(0, 6);
+  const ms = D.acts.filter(a => a[X.type] === 1 || a[X.type] === 2).sort((p, q) => (p[X.bf] ?? 0) - (q[X.bf] ?? 0));
+  const tone = v => v > 10 ? 'bad' : v > 0 ? 'warn' : 'good';
+  const codes = D.codes[0];
+  const chips = codes.values.slice(0, 5).map((v, i) => `<span class="chip ${i === 0 ? 'on' : ''}">${esc(v)} <span class="n">${D.acts.filter(a => a[X.codes][0] === i).length}</span></span>`).join('');
+  const kpi = (label, value, sub, color) => `<div class="kpi"><div class="label">${label}</div><div class="value${/^\d\d-[A-Z]/.test(value) ? ' date' : ''}" style="${color ? 'color:' + color : ''}">${value}</div><div class="sub">${sub}</div></div>`;
+  const spiCol = spi >= 1 ? css('--good') : spi >= .9 ? css('--warn') : css('--bad');
+  document.getElementById('app').innerHTML = `
+  <div class="${dir === 'b' ? 'hero' : ''}">
+    <header class="top">
+      <div><h1>${esc(P.name)}</h1><div class="ids">${esc(P.id)} against ${esc(D.baseline.id)} · weights: ${esc(D.meta.weight.label.toLowerCase())}</div></div>
+      <div class="dd"><div class="k">Data date</div><div class="v">${dstr(P.dd)}</div>
+        <div style="margin-top:6px"><span class="pill status">Finish +${P.slip_wd} working days</span></div></div>
+    </header>
+    ${dir !== 'a' ? `<nav class="rail" aria-label="Filters"><h2>${esc(codes.name)}</h2><div class="filters">${chips}</div><h2>Status</h2><div class="filters"><span class="chip">Open <span class="n">${open.length}</span></span><span class="chip">Critical <span class="n">${crit}</span></span></div></nav>` : ''}
+  </div>
+  <div class="layout">
+    ${dir === 'a' ? `<nav class="rail" aria-label="Filters"><h2>${esc(codes.name)}</h2><div class="filters">${chips}</div><h2>Status</h2><div class="filters"><span class="chip">Open <span class="n">${open.length}</span></span><span class="chip">Critical <span class="n">${crit}</span></span></div></nav>` : ''}
+    <main class="content">
+      ${dir === 'c' ? `<p class="note">At the data date the project has earned ${pct(earned)} of its weight against ${pct(planned)} planned by the baseline (SPI ${spi.toFixed(2)}). The forecast finish of ${dstr(P.finish)} is ${P.slip_wd} working days later than the baseline finish of ${dstr(P.bl_finish)}; ${crit} open activities have no float left.</p>` : ''}
+      <section class="kpis" aria-label="Key figures">
+        ${kpi('Planned', pct(planned), 'baseline at the data date', css('--pv'))}
+        ${kpi('Earned', pct(earned), 'performance % complete', css(dir === 'b' ? '--brand' : '--accent'))}
+        ${kpi('SPI', spi.toFixed(2), 'earned / planned', spiCol)}
+        ${kpi('Forecast finish', dstr(P.finish), `baseline ${dstr(P.bl_finish)}`)}
+        ${kpi('Critical open', crit, `of ${open.length} open activities`, crit ? css('--bad') : '')}
+        ${kpi('Completed', done, `of ${D.acts.length} activities`)}
+      </section>
+      <div class="main">
+        <section class="panel"><div class="ptitle"><h2>Cumulative progress</h2>
+          <div class="legend"><span><i style="background:${css('--pv')}"></i>Baseline</span><span><i style="background:${css(dir === 'b' ? '--brand' : '--accent')}"></i>Earned</span><span><i style="background:${css('--fc')}"></i>Forecast</span></div></div>${sCurve()}</section>
+        <section class="panel"><div class="ptitle"><h2>Progress by WBS</h2><span class="legend">earned / planned</span></div>
+          ${groups.map(g => { const e = 100 * g.ev / g.w, p = 100 * g.pv / (g.blw || 1); return `<div class="wbsrow"><span class="name">${esc(g.name)}</span><span class="nums">${pct(e, 0)} / ${pct(p, 0)}</span><span class="bar"><span class="ev" style="width:${e}%"></span><span class="pv" style="left:calc(${Math.min(100, p)}% - 1px)"></span></span></div>`; }).join('')}
+        </section>
+      </div>
+      <div class="bottom">
+        <section class="panel"><div class="ptitle"><h2>Largest finish delays</h2><span class="legend">open activities, working days</span></div>
+          <table><thead><tr><th>Activity</th><th class="num">Finish</th><th class="num">Variance</th><th class="num">Float</th></tr></thead><tbody>
+          ${delays.map(a => `<tr><td><span class="id">${esc(a[X.id])}</span> - ${esc(a[X.name])}</td><td class="num">${dstr(a[X.cf])}</td><td class="num"><span class="pill ${tone(a[X.fvar])}">+${a[X.fvar]}d</span></td><td class="num">${a[X.tf] ?? '-'}d</td></tr>`).join('')}
+          </tbody></table></section>
+        <section class="panel"><div class="ptitle"><h2>Milestones</h2><span class="legend">baseline → actual or forecast</span></div>
+          ${ms.slice(-6).map(a => { const v = a[X.fvar] ?? 0, c = a[X.af] ? css('--good') : v > 0 ? css('--bad') : css(dir === 'b' ? '--brand' : '--accent');
+            return `<div class="ms"><span class="dot" style="background:${c}"></span><span><span class="id">${esc(a[X.id])}</span> - ${esc(a[X.name])}<br><span class="when">${dstr(a[X.bf])} → ${dstr(a[X.cf])}${a[X.af] ? ' A' : ''}</span></span><span class="pill ${a[X.af] ? 'good' : tone(v)}">${v > 0 ? '+' : ''}${v}d</span></div>`; }).join('')}
+        </section>
+      </div>
+    </main>
+  </div>`;
+}
+
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+  document.documentElement.dataset.dir = b.dataset.set;
+  document.querySelectorAll('[data-set]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+document.getElementById('theme').onclick = e => {
+  const on = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = on ? 'dark' : 'light';
+  e.target.setAttribute('aria-pressed', String(on)); e.target.textContent = on ? 'Light theme' : 'Dark theme'; render();
+};
+fetch('demo.json').then(r => r.json()).then(d => { D = d; render(); });
+</script>
+</body>
+</html>
