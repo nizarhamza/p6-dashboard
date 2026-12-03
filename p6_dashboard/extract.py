@@ -1,0 +1,324 @@
+"""The dashboard dataset of one P6 project: activities, WBS, activity codes, milestones and the monthly curves,
+read with MCP for Primavera P6's readers (p6_dashboard.sources.P6) so every figure matches the product's tools.
+
+Weights: the budgeted quantity of each activity in one measure (`units`: labor and nonlabor units, `cost`:
+budgeted cost, or the units of one resource). Earned = budget x performance % complete under the WBS earned
+value technique (p6_progress_curve's definition). Planned = the baseline's budget spread over the baseline's
+planned dates, on the working time of each assignment's calendar and resource curve, as p6_progress_curve; the
+planned value at the data date is linear over calendar time, as p6_project_summary.
+
+Dates are day numbers (days since 1970-01-01, fractions kept); durations, float and variances are working days
+of each activity's calendar (the project calendar for project and WBS figures).
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from collections import defaultdict
+from datetime import datetime
+from typing import Any, Optional, Sequence
+
+from p6_dashboard import __version__
+from p6_dashboard.sources import P6, P6MCP_VERSION, Source
+
+SCHEMA = 1
+EPOCH = datetime(1970, 1, 1)
+NEAR_CRITICAL_DAYS = 10.0
+UNCODED = "(Not coded)"
+TYPES = {"TT_Task": 0, "TT_Mile": 1, "TT_FinMile": 2, "TT_LOE": 3, "TT_WBS": 4, "TT_Rsrc": 5}
+STATUS = {"TK_NotStart": 0, "TK_Active": 1, "TK_Complete": 2}
+FIELDS = ["id", "name", "type", "status", "wbs", "codes", "crit", "w", "blw", "ev", "pv", "pct", "bs", "bf", "cs", "cf",
+          "as", "af", "tf", "fvar", "svar", "od", "rd", "drv", "fp"]
+
+
+class ExtractError(ValueError):
+    """The project cannot be read as asked (message for the user)."""
+
+
+def day(d: Optional[datetime]) -> Optional[float]:
+    return None if d is None else round((d - EPOCH).total_seconds() / 86400, 4)
+
+
+def _r(v: float) -> float:
+    return round(v, 4) if abs(v) < 1000 else round(v, 2)
+
+
+def _sparse(cum: Sequence[float]) -> Optional[list]:
+    """Cumulative values at the month edges -> [first index, increment, ...] without the zero ends (None if all 0)."""
+    inc = [cum[0]] + [cum[k] - cum[k - 1] for k in range(1, len(cum))]
+    nz = [k for k, v in enumerate(inc) if abs(v) > 1e-9]
+    if not nz:
+        return None
+    return [nz[0]] + [_r(v) for v in inc[nz[0]:nz[-1] + 1]]
+
+
+def _scaled(items: Sequence[tuple], total: float) -> list[tuple]:
+    """Spread items rescaled so they add up to total (their shape kept)."""
+    have = sum(it[0] for it in items)
+    if not items or have <= 0:
+        return []
+    f = total / have
+    return [(it[0] * f, *it[1:]) for it in items]
+
+
+def resolve_project(src: Source, project: str) -> str:
+    """Project ID as stored (an XER store may have renamed a duplicate: its manifest maps the XER name)."""
+    return src.projects.get(project, project)
+
+
+def list_projects(src: Source) -> list[dict]:
+    """Projects of the source (baselines included), for the CLI's list command."""
+    con = src.con
+    cols = P6.cols(con, "PROJECT")
+    flag = "COALESCE(project_flag, 'Y')" if "project_flag" in cols else "'Y'"
+    rows = con.execute(f"SELECT proj_id, proj_short_name, last_recalc_date, scd_end_date, {flag} AS flag, "
+                       + ("orig_proj_id" if "orig_proj_id" in cols else "NULL") + " AS orig FROM PROJECT WHERE 1=1"
+                       + P6.alive(con, "PROJECT") + " ORDER BY proj_short_name").fetchall()
+    return [{"project": r["proj_short_name"], "data_date": r["last_recalc_date"], "finish": r["scd_end_date"],
+             "is_baseline": r["orig"] is not None or r["flag"] == "N"} for r in rows]
+
+
+def _weight_measure(con, pid: int, weight: str) -> tuple[str, Optional[str], str]:
+    """(measure, resource, label) of the weight option: 'auto' (units when the project has budgeted units, else
+    cost), 'units', 'cost' or 'resource:<Resource ID>'."""
+    if weight.startswith("resource:"):
+        res = weight.split(":", 1)[1].strip()
+        if not con.execute("SELECT 1 FROM RSRC WHERE rsrc_short_name = ?" + P6.alive(con, "RSRC"), (res,)).fetchone():
+            raise ExtractError(f"Resource not found: {res}")
+        return "units", res, f"Units of resource {res}"
+    if weight in ("units", "cost"):
+        return weight, None, "Budgeted units (labor and nonlabor)" if weight == "units" else "Budgeted cost"
+    if weight != "auto":
+        raise ExtractError(f"weight: {weight!r} is not auto, units, cost or resource:<Resource ID>")
+    units = sum(float(r["target"]) for r in P6.measure_rows(con, pid, "units"))
+    if units > 0:
+        return "units", None, "Budgeted units (labor and nonlabor)"
+    cost = sum(float(r["target"]) for r in P6.measure_rows(con, pid, "cost"))
+    if cost > 0:
+        return "cost", None, "Budgeted cost"
+    raise ExtractError("The project has no budgeted units or cost to weight its activities: pass weight= "
+                       "resource:<Resource ID>, or add resource assignments in P6.")
+
+
+def _rows_by_task(con, rows: Sequence[sqlite3.Row]) -> dict[int, list]:
+    if not rows:
+        return {}
+    ids = [r["taskrsrc_id"] for r in rows]
+    owner: dict[int, int] = {}
+    for k in range(0, len(ids), 900):
+        part = ids[k:k + 900]
+        owner.update(con.execute(f"SELECT taskrsrc_id, task_id FROM TASKRSRC WHERE taskrsrc_id IN "
+                                 f"({', '.join('?' * len(part))})", part).fetchall())
+    out: dict[int, list] = defaultdict(list)
+    for r in rows:
+        out[owner[r["taskrsrc_id"]]].append(r)
+    return out
+
+
+def _codes(con, pid: int, task_ids: Sequence[int], only: Optional[Sequence[str]]) -> tuple[list[dict], dict]:
+    """Activity code types assigned in the project (only= names, in that order; else every type with an
+    assignment, most assigned first): [{name, values}], {task_id: {type index: value index}}."""
+    need = {"TASKACTV": {"task_id", "actv_code_type_id", "actv_code_id"},
+            "ACTVCODE": {"actv_code_id", "short_name", "actv_code_name"},
+            "ACTVTYPE": {"actv_code_type_id", "actv_code_type"}}
+    if any(not cols <= P6.cols(con, t) for t, cols in need.items()):
+        if only:
+            raise ExtractError("The source holds no activity codes.")
+        return [], {}
+    sql = ("SELECT ta.task_id, ty.actv_code_type, c.short_name, c.actv_code_name FROM TASKACTV ta "
+           "JOIN ACTVCODE c ON c.actv_code_id = ta.actv_code_id" + P6.alive(con, "ACTVCODE", "c")
+           + " JOIN ACTVTYPE ty ON ty.actv_code_type_id = ta.actv_code_type_id" + P6.alive(con, "ACTVTYPE", "ty")
+           + " JOIN TASK t ON t.task_id = ta.task_id WHERE t.proj_id = ?" + P6.alive(con, "TASKACTV", "ta")
+           + " ORDER BY ty.actv_code_type, c.short_name")
+    by_type: dict[str, dict[int, str]] = defaultdict(dict)
+    for r in con.execute(sql, (pid,)):
+        label = f"{r['short_name']} - {r['actv_code_name']}" if r["actv_code_name"] else r["short_name"]
+        by_type[r["actv_code_type"]][r["task_id"]] = label
+    if only:
+        missing = [n for n in only if n not in by_type]
+        if missing:
+            raise ExtractError(f"Activity code types not assigned in this project: {', '.join(missing)}")
+        names = list(only)
+    else:
+        names = sorted(by_type, key=lambda n: (-len(by_type[n]), n))
+    types, of_task = [], defaultdict(dict)
+    for k, n in enumerate(names):
+        vals = sorted(set(by_type[n].values())) + [UNCODED]
+        idx = {v: i for i, v in enumerate(vals)}
+        types.append({"name": n, "values": vals})
+        for t in task_ids:
+            of_task[t][k] = idx[by_type[n].get(t, UNCODED)]
+    return types, of_task
+
+
+def build_dataset(src: Source, project: str, baseline: Optional[str] = None, weight: str = "auto",
+                  codes: Optional[Sequence[str]] = None, near_days: float = NEAR_CRITICAL_DAYS) -> dict[str, Any]:
+    """The dataset of project (Project ID) against baseline (a Project ID; default: the project baseline set in
+    P6, none when there is none)."""
+    con = src.con
+    project = resolve_project(src, project)
+    try:
+        pid = P6.project_id(con, project)
+        bid = P6.baseline_pid(con, pid, resolve_project(src, baseline) if baseline else None)
+    except ValueError as e:
+        raise ExtractError(str(e)) from None
+    notes: list[str] = []
+    if bid is None:
+        notes.append("No baseline: planned values use the project's own planned dates.")
+    prj = dict(con.execute("SELECT * FROM PROJECT WHERE proj_id = ?", (pid,)).fetchone())
+    bprj = dict(con.execute("SELECT * FROM PROJECT WHERE proj_id = ?", (bid,)).fetchone()) if bid is not None else None
+    dd = P6.db_dt(prj.get("last_recalc_date"))
+    if dd is None:
+        raise ExtractError(f"{project} has no data date: schedule it in P6 (F9) first.")
+    cals = P6.calendars(con)
+    pcal = cals.get(prj.get("clndr_id"))
+    hpd = P6.project_hpd(con, pid)
+
+    def wd(cal, a: Optional[datetime], b: Optional[datetime]) -> Optional[float]:
+        if a is None or b is None:
+            return None
+        if cal is None or cal.error:
+            return round((b - a).total_seconds() / 86400, 1)
+        return round(cal.work_days(a, b), 1) + 0.0
+
+    measure, resource, wlabel = _weight_measure(con, pid, weight)
+    sp = P6.Spread(con, [pid] + ([bid] if bid is not None else []), measure)
+    ev_map = P6.ev_map(con, pid)
+    cur_rows = _rows_by_task(con, P6.measure_rows(con, pid, measure, resource))
+    bl_rows: dict[str, list] = {}
+    if bid is not None:
+        code_of = dict(con.execute("SELECT task_id, task_code FROM TASK WHERE proj_id = ?" + P6.alive(con, "TASK"),
+                                   (bid,)).fetchall())
+        for tid, rows in _rows_by_task(con, P6.measure_rows(con, bid, measure, resource)).items():
+            bl_rows.setdefault(code_of.get(tid), []).extend(rows)
+
+    # baseline dates by Activity ID (actual else early: the baseline as it was scheduled, as the product's dashboard)
+    bl_dates: dict[str, tuple] = {}
+    if bid is not None:
+        for r in con.execute("SELECT task_code, COALESCE(act_start_date, early_start_date) AS s, "
+                             "COALESCE(act_end_date, early_end_date) AS f FROM TASK WHERE proj_id = ?"
+                             + P6.alive(con, "TASK") + " ORDER BY task_id DESC", (bid,)):
+            bl_dates[r["task_code"]] = (P6.db_dt(r["s"]), P6.db_dt(r["f"]))
+
+    tasks = [dict(r) for r in con.execute(P6.act_from(con) + " ORDER BY COALESCE(t.act_start_date, "
+                                          "t.early_start_date), t.task_code, t.task_id", (pid,))]
+    if not tasks:
+        raise ExtractError(f"{project} has no activities.")
+    nodes = P6.wbs_tree(con, pid, P6.name_sep(con, pid))
+    if not nodes:
+        raise ExtractError(f"{project} has no project WBS node.")
+    widx = {n["wbs_id"]: i for i, n in enumerate(nodes)}
+    wbs = [[n["wbs_short_name"], n["wbs_name"], n["depth"],
+            widx.get(n["parent_wbs_id"], -1) if n["depth"] else -1] for n in nodes]
+    code_types, code_of_task = _codes(con, pid, [t["task_id"] for t in tasks], codes)
+
+    # month edges over every date of both projects
+    lo, hi = dd, dd
+    for t in tasks:
+        for k in ("act_start_date", "early_start_date", "target_start_date", "act_end_date", "early_end_date",
+                  "target_end_date"):
+            v = P6.db_dt(t.get(k))
+            if v:
+                lo, hi = min(lo, v), max(hi, v)
+    for s, f in bl_dates.values():
+        lo, hi = min(lo, s or lo), max(hi, f or hi)
+    for rows in bl_rows.values():
+        for r in rows:
+            for k in ("target_start_date", "target_end_date"):
+                v = P6.db_dt(r[k])
+                if v:
+                    lo, hi = min(lo, v), max(hi, v)
+    edges = P6.period_edges(lo, hi, "month")
+
+    acts, curves = [], []
+    totals = {"budget": 0.0, "bl_budget": 0.0, "earned": 0.0, "actual": 0.0, "pv": 0.0}
+    for t in tasks:
+        tid, code = t["task_id"], t["task_code"]
+        st = STATUS.get(t["status_code"], 0)
+        cal = cals.get(t["clndr_id"])
+        cur = P6.curve_items(cur_rows.get(tid, []), dd, ev_map, sp)
+        if bid is not None:
+            bl = P6.curve_items(bl_rows.get(code, []), dd, None, sp)
+        else:
+            bl = cur
+        budget, earned, blw = cur["budget"], cur["earned"], bl["budget"]
+        pv_dd = P6.value_at(bl["planned"], dd) if bl["planned"] else 0.0
+        totals["budget"] += budget
+        totals["bl_budget"] += blw
+        totals["earned"] += earned
+        totals["actual"] += cur["actual_qty"]
+        totals["pv"] += pv_dd
+        # earned spread: the actual curve's shape scaled to the earned quantity (linear from the actual start to
+        # the data date when there is earned value but no actual quantity); forecast: the rest of the budget on
+        # the remaining curve's shape (linear over the remaining dates without one)
+        s_cur = P6.db_dt(t["act_start_date"] or t["early_start_date"])
+        f_cur = P6.db_dt(t["act_end_date"] or t["early_end_date"])
+        earned_items = _scaled(cur["actual"], earned)
+        if earned > 0 and not earned_items and s_cur:
+            earned_items = [(earned, min(s_cur, dd), min(f_cur or dd, dd))]
+        rest = max(0.0, budget - earned)
+        fc_items = _scaled(cur["remaining"], rest)
+        if rest > 0 and not fc_items:
+            s = max(dd, P6.db_dt(t["restart_date"]) or s_cur or dd)
+            fc_items = [(rest, s, max(s, P6.db_dt(t["reend_date"]) or f_cur or s))]
+        curves.append([
+            _sparse(P6.cum(bl["planned"], edges)) if bl["planned"] else None,
+            _sparse(P6.cum(earned_items, edges)) if earned_items else None,
+            _sparse(P6.cum(fc_items, edges)) if fc_items else None,
+        ])
+        bs, bf = bl_dates.get(code, (None, None)) if bid is not None else (
+            P6.db_dt(t["target_start_date"]), P6.db_dt(t["target_end_date"]))
+        tf = P6.days(t["total_float_hr_cnt"], t["hpd"]) if st != 2 else None
+        crit = 3 if st == 2 else 0 if tf is not None and tf <= 0 else 1 if tf is not None and tf <= near_days else 2
+        pct = P6.ev_pct({**_ev_row(t), "wbs_id": t["wbs_id"]}, ev_map)
+        acts.append([
+            code, t["task_name"], TYPES.get(t["task_type"], 0), st, widx.get(t["wbs_id"], 0),
+            [code_of_task[tid].get(k, len(c["values"]) - 1) for k, c in enumerate(code_types)], crit,
+            _r(budget), _r(blw), _r(earned), _r(pv_dd), round(pct, 2),
+            day(bs), day(bf), day(s_cur), day(f_cur), 1 if t["act_start_date"] else 0, 1 if t["act_end_date"] else 0,
+            tf, wd(cal, bf, f_cur), wd(cal, bs, s_cur),
+            P6.days(t["target_drtn_hr_cnt"], t["hpd"]), P6.days(t["remain_drtn_hr_cnt"], t["hpd"]),
+            1 if t.get("driving_path_flag") == "Y" else 0, t.get("float_path"),
+        ])
+
+    finish = P6.db_dt(prj.get("scd_end_date")) or max((P6.db_dt(t["early_end_date"]) for t in tasks
+                                                      if t["early_end_date"]), default=None)
+    bl_finish = max((f for _, f in bl_dates.values() if f), default=None) if bid is not None else None
+    must = P6.db_dt(prj.get("plan_end_date"))
+    if sp.counts.get("calendar_time"):
+        notes.append(f"{sp.counts['calendar_time']} spans without working time on their calendar are spread over "
+                     "calendar time.")
+    if ev_map.get("unknown"):
+        notes.append("Unknown earned value techniques read as activity percent complete: "
+                     + ", ".join(ev_map["unknown"]))
+    root = nodes[0]
+    return {
+        "schema": SCHEMA,
+        "meta": {"generator": f"p6-dashboard {__version__}", "p6mcp": P6MCP_VERSION,
+                 "built": datetime.now().strftime("%Y-%m-%d %H:%M"), "source": src.label, "source_kind": src.kind,
+                 "weight": {"measure": measure, "resource": resource, "label": wlabel},
+                 "near_days": near_days, "notes": notes},
+        "project": {"id": project, "name": root["wbs_name"], "dd": day(dd), "start": day(lo),
+                    "finish": day(finish), "must_finish": day(must), "bl_finish": day(bl_finish),
+                    "slip_wd": wd(pcal, bl_finish, finish), "must_wd": wd(pcal, must, finish),
+                    "calendar": pcal.name if pcal else None, "hpd": hpd},
+        "baseline": None if bprj is None else {"id": bprj["proj_short_name"],
+                                               "dd": day(P6.db_dt(bprj.get("last_recalc_date")))},
+        "totals": {k: _r(v) for k, v in totals.items()},
+        "months": [day(e) for e in edges],
+        "wbs": wbs,
+        "codes": code_types,
+        "fields": FIELDS,
+        "acts": acts,
+        "curves": curves,
+    }
+
+
+def _ev_row(t: dict) -> dict:
+    """The fields of an activity that P6.ev_pct reads (as a _measure_rows row), for its own % complete."""
+    act = sum(float(t.get(f"act_{u}_qty") or 0) for u in ("work", "equip"))
+    rem = sum(float(t.get(f"remain_{u}_qty") or 0) for u in ("work", "equip"))
+    return {"pct_type": t.get("complete_pct_type"), "status_code": t["status_code"],
+            "phys_complete_pct": t.get("phys_complete_pct"), "target_drtn_hr_cnt": t.get("target_drtn_hr_cnt"),
+            "remain_drtn_hr_cnt": t.get("remain_drtn_hr_cnt"), "task_act": act, "task_remain": rem,
+            "has_curve": False}

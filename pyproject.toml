@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p6-dashboard"
+dynamic = ["version"]
+description = "Interactive, self-contained HTML performance dashboards of Primavera P6 projects, built on MCP for Primavera P6"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    # every P6 read goes through the product's readers (p6_dashboard/sources.py is the only module importing it)
+    "p6mcp @ git+https://github.com/nizarhamza/p6-mcp@v4.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+p6-dashboard = "p6_dashboard.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "p6_dashboard.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["p6_dashboard*"]
+
+[tool.setuptools.package-data]
+p6_dashboard = ["web/*", "web/fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]

@@ -1,0 +1,1296 @@
+ERMHDR	24.12	2026-10-27	Project	ADMIN	ADMIN	dbxDatabaseNoName	Project Management	USD
+%T	OBS
+%F	obs_id	parent_obs_id	guid	seq_num	obs_name	obs_descr
+%R	540			0	Enterprise	<html>  <head>      </head>  <body bgcolor=""#ffffff"">    Enterprise  </body></html>
+%T	FINTMPL
+%F	fintmpl_id	fintmpl_name	default_flag
+%R	1	Calendar	Y
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	acct_id	orig_proj_id	source_proj_id	base_type_id	clndr_id	sum_base_proj_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	last_checksum	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	plan_end_date	scd_end_date	add_date	last_tasksum_date	fcst_start_date	def_duration_type	task_code_prefix	guid	def_qty_type	add_by_name	web_local_root_path	proj_url	def_rate_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	task_code_prefix_flag	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	last_fin_dates_id	fintmpl_id	last_baseline_update_date	cr_external_key	apply_actuals_date	location_id	last_schedule_date	loaded_scope_level	export_flag	new_fin_dates_id	baselines_to_export	baseline_names_to_export	next_data_date	close_period_flag	sum_refresh_date	trsrcsum_loaded	sumtask_loaded
+%R	1	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Phys	DEMO-SS225_BL					1		1000	10	10	0	500		0	0.0000	2026-02-02 08:00	2026-02-02 08:00	2027-08-16 17:00	2027-08-16 17:00	2026-02-02 08:00			DT_FixedDUR2	A		QT_Hour	ADMIN			COST_PER_QTY	N	Y	TT_Task	Y	CT_TotFloat	Y	Y	Y	Y	N	N	SL_Taskrsrc		1					2026-02-02 09:00	7	Y								
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	1	N	DEMO 5-Day Workweek 8h	1		2026-01-15 00:00	CA_Project	8	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()())))(0||VIEW(ShowTotal|Y)())(0||Exceptions()((0||0(d|46118)())(0||1(d|46143)())(0||2(d|46156)())(0||3(d|46167)())(0||4(d|46217)())(0||5(d|46337)())(0||6(d|46380)())(0||7(d|46381)())(0||8(d|46384)())(0||9(d|46385)())(0||10(d|46386)())(0||11(d|46387)())(0||12(d|46388)())(0||13(d|46475)())(0||14(d|46513)())(0||15(d|46524)())(0||16(d|46582)())(0||17(d|46702)())))))
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_outer_depend_type	sched_open_critical_flag	sched_lag_early_start_flag	sched_retained_logic	sched_setplantoforecast	sched_float_type	sched_calendar_on_relationship_lag	sched_use_expect_end_flag	sched_progress_override	level_float_thrs_cnt	level_outer_assign_flag	level_outer_assign_priority	level_over_alloc_pct	level_within_float_flag	level_keep_sched_date_flag	level_all_rsrc_flag	sched_use_project_end_date_for_float	enable_multiple_longest_path_calc	limit_multiple_longest_path_calc	max_multiple_longest_path	use_total_float_multiple_longest_paths	key_activity_for_multiple_longest_paths	levelprioritylist
+%R	1	1	SD_Both	N	Y	Y	N	FT_FF	rcal_Predecessor	Y	N	0	N	5	25	N	Y	Y	Y	N	Y	10	N		priority_type,ASC_BY_FIELD/ASC
+%T	PROJWBS
+%F	wbs_id	proj_id	obs_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	phase_id	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	ann_dscnt_rate_pct	dscnt_period_type	indep_remain_work_qty	anticip_start_date	anticip_end_date	ev_compute_type	ev_etc_compute_type	guid	tmpl_guid	plan_open_state
+%R	1	1	540	10	1	Y	N	WS_Open	DEMO-SS225_BL	225/63 kV GIS Substation - Demo Project			6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	2	1	540	20	1	N	N	WS_Open	PM	Project Management		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	3	1	540	30	1	N	N	WS_Open	MS	Key Milestones		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	4	1	540	40	1	N	N	WS_Open	ENG	Engineering		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	5	1	540	50	1	N	N	WS_Open	PRC	Procurement		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	6	1	540	60	1	N	N	WS_Open	CON	Construction		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	7	1	540	70	1	N	N	WS_Open	COM	Testing and Commissioning		1	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	8	1	540	80	1	N	N	WS_Open	CIV	Civil and Structural Design		4	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	9	1	540	90	1	N	N	WS_Open	PRI	Primary Electrical Design		4	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	10	1	540	100	1	N	N	WS_Open	SEC	Protection, Control and SCADA Design		4	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	11	1	540	110	1	N	N	WS_Open	HV	HV Equipment and Structures		5	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	12	1	540	120	1	N	N	WS_Open	MV	MV, LV and Bulk Materials		5	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	13	1	540	130	1	N	N	WS_Open	SEC	Secondary Systems		5	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	14	1	540	140	1	N	N	WS_Open	CIV	Civil Works		6	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	15	1	540	150	1	N	N	WS_Open	EM	Electromechanical Installation		6	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	16	1	540	160	1	N	N	WS_Open	CBL	Cabling		6	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	17	1	540	170	1	N	N	WS_Open	SITE	Site Preparation		14	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	18	1	540	180	1	N	N	WS_Open	FDN	Foundations		14	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	19	1	540	190	1	N	N	WS_Open	BLD	Buildings and Roads		14	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	20	1	540	200	1	N	N	WS_Open	HV	HV Equipment Installation		15	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	21	1	540	210	1	N	N	WS_Open	SEC	MV, LV and Secondary Installation		15	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	22	1	540	220	1	N	N	WS_Open	PRE	Pre-commissioning Tests		7	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	23	1	540	230	1	N	N	WS_Open	ENR	Energization		7	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	24	1	540	240	1	N	N	WS_Open	HO	Handover		7	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	25	1	540	250	1	N	N	WS_Open	GIS225	225 kV GIS		11	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	26	1	540	260	1	N	N	WS_Open	GIS63	63 kV GIS		11	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	27	1	540	270	1	N	N	WS_Open	TR	Power transformers 225/63 kV		11	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	28	1	540	280	1	N	N	WS_Open	HVC	225 kV cables and accessories		11	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	29	1	540	290	1	N	N	WS_Open	STL	Steel structures and gantries		11	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	30	1	540	300	1	N	N	WS_Open	MVS	MV switchgear		12	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	31	1	540	310	1	N	N	WS_Open	AUX	Auxiliary transformers		12	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	32	1	540	320	1	N	N	WS_Open	LVB	LV AC/DC boards, batteries and chargers		12	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	33	1	540	330	1	N	N	WS_Open	PCP	Protection and control panels		13	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	34	1	540	340	1	N	N	WS_Open	SCA	SCADA and telecom equipment		13	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%R	35	1	540	350	1	N	N	WS_Open	BLK	Earthing and bulk electrical materials		12	6	0.88	0	0						EC_Cmp_pct	EE_Rem_hr			
+%T	RSRC
+%F	rsrc_id	parent_rsrc_id	clndr_id	role_id	shift_id	user_id	pobs_id	guid	rsrc_seq_num	email_addr	employee_code	office_phone	other_phone	rsrc_name	rsrc_short_name	rsrc_title_name	def_qty_per_hr	cost_qty_type	ot_factor	active_flag	auto_compute_act_flag	def_cost_qty_link_flag	ot_flag	curr_id	unit_id	rsrc_type	location_id	rsrc_notes	load_tasks_flag	level_flag	last_checksum
+%R	1													DesEng	DesEng		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	2													Engineering	Engineering		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	3													PMs	PMs		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	4													Purchasing	Purchasing		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	5													INSP	INSP		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	6													GenLabor	GenLabor		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	7													Concrete-Sub	Concrete-Sub		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	8													Trades	Trades		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	9													Elec	Elec		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	10													FieldEng	FieldEng		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	11													FieldEngAsst	FieldEngAsst		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	12													FieldEngSnr	FieldEngSnr		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%R	13													OPTGP	OPTGP		1	QT_Hour		Y	Y	Y	N			RT_Labor					
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	rsrc_id	total_float_hr_cnt	free_float_hr_cnt	remain_drtn_hr_cnt	act_work_qty	remain_work_qty	target_work_qty	target_drtn_hr_cnt	target_equip_qty	act_equip_qty	remain_equip_qty	cstr_date	act_start_date	act_end_date	late_start_date	late_end_date	expect_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	cstr_type	priority_type	suspend_date	resume_date	float_path	float_path_order	guid	tmpl_guid	cstr_date2	cstr_type2	driving_path_flag	act_this_per_work_qty	act_this_per_equip_qty	external_early_start_date	external_late_end_date	create_date	update_date	create_user	update_user	location_id	crt_path_num
+%R	1	1	3	1	0	N	1	N	N	CP_Phys	TT_Mile	DT_FixedDrtn	TK_NotStart	MS-1000	Notice to proceed		0	0	0	0	0	0	0	0	0	0				2026-02-02 08:00	2026-02-02 08:00		2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00	2026-02-02 08:00		PT_Normal									Y	0	0								
+%R	2	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1010	Civil design issued for construction		1800	880	0	0	0	0	0	0	0	0				2027-06-14 17:00	2027-06-14 17:00		2026-07-17 17:00	2026-07-17 17:00	2026-07-17 17:00	2026-07-17 17:00	2026-07-17 17:00	2026-07-17 17:00	2027-06-14 17:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	3	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1020	Electrical design issued for construction		1520	1520	0	0	0	0	0	0	0	0				2027-06-14 17:00	2027-06-14 17:00		2026-09-04 17:00	2026-09-04 17:00	2026-09-04 17:00	2026-09-04 17:00	2026-09-04 17:00	2026-09-04 17:00	2027-06-14 17:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	4	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1030	225 kV GIS delivered to site		120	0	0	0	0	0	0	0	0	0				2027-03-10 17:00	2027-03-10 17:00		2027-02-17 17:00	2027-02-17 17:00	2027-02-17 17:00	2027-02-17 17:00	2027-02-17 17:00	2027-02-17 17:00	2027-03-10 17:00	2027-03-10 17:00		PT_Normal									N	0	0								
+%R	5	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1040	Power transformers delivered to site		0	0	0	0	0	0	0	0	0	0				2027-04-08 17:00	2027-04-08 17:00		2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00	2027-04-08 17:00		PT_Normal									Y	0	0								
+%R	6	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1050	Civil works complete		920	920	0	0	0	0	0	0	0	0				2027-06-14 17:00	2027-06-14 17:00		2026-12-21 17:00	2026-12-21 17:00	2026-12-21 17:00	2026-12-21 17:00	2026-12-21 17:00	2026-12-21 17:00	2027-06-14 17:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	7	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1060	Mechanical completion		0	0	0	0	0	0	0	0	0	0				2027-06-14 17:00	2027-06-14 17:00		2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00	2027-06-14 17:00		PT_Normal									Y	0	0								
+%R	8	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1070	Ready for energization		0	0	0	0	0	0	0	0	0	0				2027-06-28 17:00	2027-06-28 17:00		2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00	2027-06-28 17:00		PT_Normal									Y	0	0								
+%R	9	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1080	First energization 225 kV		0	0	0	0	0	0	0	0	0	0				2027-06-30 17:00	2027-06-30 17:00		2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00		PT_Normal									Y	0	0								
+%R	10	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1090	Provisional acceptance		0	0	0	0	0	0	0	0	0	0				2027-08-16 17:00	2027-08-16 17:00		2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00		PT_Normal									Y	0	0								
+%R	11	1	3	1	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	MS-1100	Project completion		0	0	0	0	0	0	0	0	0	0				2027-08-16 17:00	2027-08-16 17:00		2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00	2027-08-16 17:00		PT_Normal									Y	0	0								
+%R	12	1	2	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PM-1000	Project execution plan	3	240	0	120	0	120	120	120	0	0	0				2026-03-16 08:00	2026-04-03 17:00		2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-03-16 08:00	2026-04-03 17:00		PT_Normal									N	0	0								
+%R	13	1	2	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PM-1010	HSE plan	3	880	40	80	0	80	80	80	0	0	0				2026-07-10 08:00	2026-07-24 17:00		2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-07-10 08:00	2026-07-24 17:00		PT_Normal									N	0	0								
+%R	14	1	2	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PM-1020	Quality plan	3	880	40	80	0	80	80	80	0	0	0				2026-07-10 08:00	2026-07-24 17:00		2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-07-10 08:00	2026-07-24 17:00		PT_Normal									N	0	0								
+%R	15	1	2	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PM-1030	Procurement plan approval	3	240	200	80	0	80	80	80	0	0	0				2026-04-07 08:00	2026-04-20 17:00		2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-04-07 08:00	2026-04-20 17:00		PT_Normal									N	0	0								
+%R	16	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1000	Topographic survey and geotechnical report - preparation	1	480	0	120	0	240	240	120	0	0	0				2026-04-28 08:00	2026-05-20 17:00		2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-04-28 08:00	2026-05-20 17:00		PT_Normal									N	0	0								
+%R	17	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1010	Topographic survey and geotechnical report - client review	2	480	0	80	0	40	40	80	0	0	0				2026-05-21 08:00	2026-06-04 17:00		2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-05-21 08:00	2026-06-04 17:00		PT_Normal									N	0	0								
+%R	18	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1020	Topographic survey and geotechnical report - revise and issue for construction	2	480	0	40	0	40	40	40	0	0	0				2026-06-05 08:00	2026-06-11 17:00		2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-06-05 08:00	2026-06-11 17:00		PT_Normal									N	0	0								
+%R	19	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1030	Earthing grid design - preparation	1	560	0	120	0	240	240	120	0	0	0				2026-08-03 08:00	2026-08-21 17:00		2026-04-21 08:00	2026-05-12 17:00	2026-04-21 08:00	2026-05-12 17:00	2026-04-21 08:00	2026-05-12 17:00	2026-08-03 08:00	2026-08-21 17:00		PT_Normal									N	0	0								
+%R	20	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1040	Earthing grid design - client review	2	560	0	80	0	40	40	80	0	0	0				2026-08-24 08:00	2026-09-04 17:00		2026-05-13 08:00	2026-05-28 17:00	2026-05-13 08:00	2026-05-28 17:00	2026-05-13 08:00	2026-05-28 17:00	2026-08-24 08:00	2026-09-04 17:00		PT_Normal									N	0	0								
+%R	21	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1050	Earthing grid design - revise and issue for construction	2	560	80	40	0	40	40	40	0	0	0				2026-09-07 08:00	2026-09-11 17:00		2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-09-07 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	22	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1060	GIS building structural design - preparation	1	480	0	200	0	400	400	200	0	0	0				2026-07-27 08:00	2026-08-28 17:00		2026-04-28 08:00	2026-06-04 17:00	2026-04-28 08:00	2026-06-04 17:00	2026-04-28 08:00	2026-06-04 17:00	2026-07-27 08:00	2026-08-28 17:00		PT_Normal									N	0	0								
+%R	23	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1070	GIS building structural design - client review	2	480	80	80	0	40	40	80	0	0	0				2026-08-31 08:00	2026-09-11 17:00		2026-06-05 08:00	2026-06-18 17:00	2026-06-05 08:00	2026-06-18 17:00	2026-06-05 08:00	2026-06-18 17:00	2026-08-31 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	24	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1080	GIS building structural design - revise and issue for construction	2	400	0	80	0	80	80	80	0	0	0				2026-09-14 08:00	2026-09-25 17:00		2026-07-03 08:00	2026-07-17 17:00	2026-07-03 08:00	2026-07-17 17:00	2026-07-03 08:00	2026-07-17 17:00	2026-09-14 08:00	2026-09-25 17:00		PT_Normal									N	0	0								
+%R	25	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1090	Control building design - preparation	1	1040	0	160	0	320	320	160	0	0	0				2026-09-21 08:00	2026-10-16 17:00		2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-09-21 08:00	2026-10-16 17:00		PT_Normal									N	0	0								
+%R	26	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1100	Control building design - client review	2	1040	0	80	0	40	40	80	0	0	0				2026-10-19 08:00	2026-10-30 17:00		2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-10-19 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	27	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1110	Control building design - revise and issue for construction	2	1040	320	40	0	40	40	40	0	0	0				2026-11-02 08:00	2026-11-06 17:00		2026-04-28 08:00	2026-05-05 17:00	2026-04-28 08:00	2026-05-05 17:00	2026-04-28 08:00	2026-05-05 17:00	2026-11-02 08:00	2026-11-06 17:00		PT_Normal									N	0	0								
+%R	28	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1120	Transformer foundations and oil pit design - preparation	1	1280	0	120	0	240	240	120	0	0	0				2026-12-15 08:00	2027-01-13 17:00		2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-12-15 08:00	2027-01-13 17:00		PT_Normal									N	0	0								
+%R	29	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1130	Transformer foundations and oil pit design - client review	2	1280	160	80	0	40	40	80	0	0	0				2027-01-14 08:00	2027-01-27 17:00		2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2027-01-14 08:00	2027-01-27 17:00		PT_Normal									N	0	0								
+%R	30	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1140	Transformer foundations and oil pit design - revise and issue for construction	2	1120	0	40	0	40	40	40	0	0	0				2027-01-28 08:00	2027-02-03 17:00		2026-07-03 08:00	2026-07-09 17:00	2026-07-03 08:00	2026-07-09 17:00	2026-07-03 08:00	2026-07-09 17:00	2027-01-28 08:00	2027-02-03 17:00		PT_Normal									N	0	0								
+%R	31	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1150	Cable trench, drainage and roads design - preparation	1	1280	0	160	0	320	320	160	0	0	0				2026-12-15 08:00	2027-01-20 17:00		2026-04-28 08:00	2026-05-28 17:00	2026-04-28 08:00	2026-05-28 17:00	2026-04-28 08:00	2026-05-28 17:00	2026-12-15 08:00	2027-01-20 17:00		PT_Normal									N	0	0								
+%R	32	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1160	Cable trench, drainage and roads design - client review	2	1280	0	80	0	40	40	80	0	0	0				2027-01-21 08:00	2027-02-03 17:00		2026-05-29 08:00	2026-06-11 17:00	2026-05-29 08:00	2026-06-11 17:00	2026-05-29 08:00	2026-06-11 17:00	2027-01-21 08:00	2027-02-03 17:00		PT_Normal									N	0	0								
+%R	33	1	8	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-CIV-1170	Cable trench, drainage and roads design - revise and issue for construction	2	1280	0	40	0	40	40	40	0	0	0				2027-02-04 08:00	2027-02-10 17:00		2026-06-12 08:00	2026-06-18 17:00	2026-06-12 08:00	2026-06-18 17:00	2026-06-12 08:00	2026-06-18 17:00	2027-02-04 08:00	2027-02-10 17:00		PT_Normal									N	0	0								
+%R	34	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1000	Single line diagram - preparation	1	0	0	80	0	160	160	80	0	0	0				2026-02-02 08:00	2026-02-13 17:00		2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00		PT_Normal									Y	0	0								
+%R	35	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1010	Single line diagram - client review	2	0	0	80	0	40	40	80	0	0	0				2026-02-16 08:00	2026-02-27 17:00		2026-02-16 08:00	2026-02-27 17:00	2026-02-16 08:00	2026-02-27 17:00	2026-02-16 08:00	2026-02-27 17:00	2026-02-16 08:00	2026-02-27 17:00		PT_Normal									Y	0	0								
+%R	36	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1020	Single line diagram - revise and issue for construction	2	0	0	40	0	40	40	40	0	0	0				2026-03-02 08:00	2026-03-06 17:00		2026-03-02 08:00	2026-03-06 17:00	2026-03-02 08:00	2026-03-06 17:00	2026-03-02 08:00	2026-03-06 17:00	2026-03-02 08:00	2026-03-06 17:00		PT_Normal									Y	0	0								
+%R	37	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1030	Substation layout and sections - preparation	1	480	0	160	0	320	320	160	0	0	0				2026-06-05 08:00	2026-07-02 17:00		2026-03-09 08:00	2026-04-03 17:00	2026-03-09 08:00	2026-04-03 17:00	2026-03-09 08:00	2026-04-03 17:00	2026-06-05 08:00	2026-07-02 17:00		PT_Normal									N	0	0								
+%R	38	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1040	Substation layout and sections - client review	2	480	0	80	0	40	40	80	0	0	0				2026-07-03 08:00	2026-07-17 17:00		2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-07-03 08:00	2026-07-17 17:00		PT_Normal									N	0	0								
+%R	39	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1050	Substation layout and sections - revise and issue for construction	2	480	0	40	0	40	40	40	0	0	0				2026-07-20 08:00	2026-07-24 17:00		2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-07-20 08:00	2026-07-24 17:00		PT_Normal									N	0	0								
+%R	40	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1060	225 kV GIS technical specification - preparation	1	120	0	120	0	240	240	120	0	0	0				2026-03-30 08:00	2026-04-20 17:00		2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-30 08:00	2026-04-20 17:00		PT_Normal									N	0	0								
+%R	41	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1070	225 kV GIS technical specification - client review	2	120	0	80	0	40	40	80	0	0	0				2026-04-21 08:00	2026-05-05 17:00		2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-04-21 08:00	2026-05-05 17:00		PT_Normal									N	0	0								
+%R	42	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1080	225 kV GIS technical specification - revise and issue for construction	2	120	0	40	0	40	40	40	0	0	0				2026-05-06 08:00	2026-05-12 17:00		2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-05-06 08:00	2026-05-12 17:00		PT_Normal									N	0	0								
+%R	43	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1090	63 kV GIS technical specification - preparation	1	600	0	120	0	240	240	120	0	0	0				2026-06-26 08:00	2026-07-17 17:00		2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-06-26 08:00	2026-07-17 17:00		PT_Normal									N	0	0								
+%R	44	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1100	63 kV GIS technical specification - client review	2	600	0	80	0	40	40	80	0	0	0				2026-07-20 08:00	2026-07-31 17:00		2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-07-20 08:00	2026-07-31 17:00		PT_Normal									N	0	0								
+%R	45	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1110	63 kV GIS technical specification - revise and issue for construction	2	600	0	40	0	40	40	40	0	0	0				2026-08-03 08:00	2026-08-07 17:00		2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-08-03 08:00	2026-08-07 17:00		PT_Normal									N	0	0								
+%R	46	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1120	Power transformer technical specification - preparation	1	0	0	120	0	240	240	120	0	0	0				2026-03-09 08:00	2026-03-27 17:00		2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00		PT_Normal									Y	0	0								
+%R	47	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1130	Power transformer technical specification - client review	2	0	0	80	0	40	40	80	0	0	0				2026-03-30 08:00	2026-04-13 17:00		2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00		PT_Normal									Y	0	0								
+%R	48	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1140	Power transformer technical specification - revise and issue for construction	2	0	0	40	0	40	40	40	0	0	0				2026-04-14 08:00	2026-04-20 17:00		2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00		PT_Normal									Y	0	0								
+%R	49	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1150	HV cable system specification - preparation	1	880	0	80	0	160	160	80	0	0	0				2026-08-17 08:00	2026-08-28 17:00		2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-08-17 08:00	2026-08-28 17:00		PT_Normal									N	0	0								
+%R	50	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1160	HV cable system specification - client review	2	880	0	80	0	40	40	80	0	0	0				2026-08-31 08:00	2026-09-11 17:00		2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-08-31 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	51	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1170	HV cable system specification - revise and issue for construction	2	880	0	40	0	40	40	40	0	0	0				2026-09-14 08:00	2026-09-18 17:00		2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-09-14 08:00	2026-09-18 17:00		PT_Normal									N	0	0								
+%R	52	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1180	MV switchgear and auxiliary transformer specification - preparation	1	1160	0	80	0	160	160	80	0	0	0				2026-10-05 08:00	2026-10-16 17:00		2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-10-05 08:00	2026-10-16 17:00		PT_Normal									N	0	0								
+%R	53	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1190	MV switchgear and auxiliary transformer specification - client review	2	1160	0	80	0	40	40	80	0	0	0				2026-10-19 08:00	2026-10-30 17:00		2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-10-19 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	54	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1200	MV switchgear and auxiliary transformer specification - revise and issue for construction	2	1160	0	40	0	40	40	40	0	0	0				2026-11-02 08:00	2026-11-06 17:00		2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-11-02 08:00	2026-11-06 17:00		PT_Normal									N	0	0								
+%R	55	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1210	Insulation coordination and lightning protection study - preparation	1	2000	0	120	0	240	240	120	0	0	0				2027-04-30 08:00	2027-05-24 17:00		2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2027-04-30 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	56	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1220	Insulation coordination and lightning protection study - client review	2	2000	0	80	0	40	40	80	0	0	0				2027-05-25 08:00	2027-06-07 17:00		2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2027-05-25 08:00	2027-06-07 17:00		PT_Normal									N	0	0								
+%R	57	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1230	Insulation coordination and lightning protection study - revise and issue for construction	2	2000	480	40	0	40	40	40	0	0	0				2027-06-08 08:00	2027-06-14 17:00		2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2027-06-08 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	58	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1240	Earthing study - preparation	1	480	0	80	0	160	160	80	0	0	0				2026-06-12 08:00	2026-06-25 17:00		2026-03-16 08:00	2026-03-27 17:00	2026-03-16 08:00	2026-03-27 17:00	2026-03-16 08:00	2026-03-27 17:00	2026-06-12 08:00	2026-06-25 17:00		PT_Normal									N	0	0								
+%R	59	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1250	Earthing study - client review	2	480	0	80	0	40	40	80	0	0	0				2026-06-26 08:00	2026-07-09 17:00		2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-06-26 08:00	2026-07-09 17:00		PT_Normal									N	0	0								
+%R	60	1	9	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-PRI-1260	Earthing study - revise and issue for construction	2	480	0	40	0	40	40	40	0	0	0				2026-07-10 08:00	2026-07-17 17:00		2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-07-10 08:00	2026-07-17 17:00		PT_Normal									N	0	0								
+%R	61	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1000	Protection and control philosophy - preparation	1	640	0	120	0	240	240	120	0	0	0				2026-05-29 08:00	2026-06-18 17:00		2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-05-29 08:00	2026-06-18 17:00		PT_Normal									N	0	0								
+%R	62	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1010	Protection and control philosophy - client review	2	640	0	80	0	40	40	80	0	0	0				2026-06-19 08:00	2026-07-02 17:00		2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-06-19 08:00	2026-07-02 17:00		PT_Normal									N	0	0								
+%R	63	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1020	Protection and control philosophy - revise and issue for construction	2	640	0	40	0	40	40	40	0	0	0				2026-07-03 08:00	2026-07-09 17:00		2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-07-03 08:00	2026-07-09 17:00		PT_Normal									N	0	0								
+%R	64	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1030	Protection and control panel specification - preparation	1	640	0	120	0	240	240	120	0	0	0				2026-07-10 08:00	2026-07-31 17:00		2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-07-10 08:00	2026-07-31 17:00		PT_Normal									N	0	0								
+%R	65	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1040	Protection and control panel specification - client review	2	640	0	80	0	40	40	80	0	0	0				2026-08-03 08:00	2026-08-14 17:00		2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-08-03 08:00	2026-08-14 17:00		PT_Normal									N	0	0								
+%R	66	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1050	Protection and control panel specification - revise and issue for construction	2	640	0	40	0	40	40	40	0	0	0				2026-08-17 08:00	2026-08-21 17:00		2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-08-17 08:00	2026-08-21 17:00		PT_Normal									N	0	0								
+%R	67	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1060	SCADA and telecom specification - preparation	1	1040	0	120	0	240	240	120	0	0	0				2026-09-21 08:00	2026-10-09 17:00		2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-09-21 08:00	2026-10-09 17:00		PT_Normal									N	0	0								
+%R	68	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1070	SCADA and telecom specification - client review	2	1040	0	80	0	40	40	80	0	0	0				2026-10-12 08:00	2026-10-23 17:00		2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-10-12 08:00	2026-10-23 17:00		PT_Normal									N	0	0								
+%R	69	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1080	SCADA and telecom specification - revise and issue for construction	2	1040	0	40	0	40	40	40	0	0	0				2026-10-26 08:00	2026-10-30 17:00		2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-10-26 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	70	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1090	Schematic and wiring diagrams - preparation	1	1440	0	240	0	480	480	240	0	0	0				2027-01-21 08:00	2027-03-03 17:00		2026-04-28 08:00	2026-06-11 17:00	2026-04-28 08:00	2026-06-11 17:00	2026-04-28 08:00	2026-06-11 17:00	2027-01-21 08:00	2027-03-03 17:00		PT_Normal									N	0	0								
+%R	71	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1100	Schematic and wiring diagrams - client review	2	1440	40	120	0	60	60	120	0	0	0				2027-03-04 08:00	2027-03-24 17:00		2026-06-12 08:00	2026-07-02 17:00	2026-06-12 08:00	2026-07-02 17:00	2026-06-12 08:00	2026-07-02 17:00	2027-03-04 08:00	2027-03-24 17:00		PT_Normal									N	0	0								
+%R	72	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1110	Schematic and wiring diagrams - revise and issue for construction	2	1400	0	80	0	80	80	80	0	0	0				2027-03-25 08:00	2027-04-08 17:00		2026-07-10 08:00	2026-07-24 17:00	2026-07-10 08:00	2026-07-24 17:00	2026-07-10 08:00	2026-07-24 17:00	2027-03-25 08:00	2027-04-08 17:00		PT_Normal									N	0	0								
+%R	73	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1120	Protection relay settings - preparation	1	1400	0	120	0	240	240	120	0	0	0				2027-04-09 08:00	2027-04-29 17:00		2026-07-27 08:00	2026-08-14 17:00	2026-07-27 08:00	2026-08-14 17:00	2026-07-27 08:00	2026-08-14 17:00	2027-04-09 08:00	2027-04-29 17:00		PT_Normal									N	0	0								
+%R	74	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1130	Protection relay settings - client review	2	1400	0	80	0	40	40	80	0	0	0				2027-04-30 08:00	2027-05-14 17:00		2026-08-17 08:00	2026-08-28 17:00	2026-08-17 08:00	2026-08-28 17:00	2026-08-17 08:00	2026-08-28 17:00	2027-04-30 08:00	2027-05-14 17:00		PT_Normal									N	0	0								
+%R	75	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1140	Protection relay settings - revise and issue for construction	2	1400	0	40	0	40	40	40	0	0	0				2027-05-18 08:00	2027-05-24 17:00		2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2027-05-18 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	76	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1150	LV AC/DC auxiliary systems design - preparation	1	1160	0	120	0	240	240	120	0	0	0				2026-10-12 08:00	2026-10-30 17:00		2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-10-12 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	77	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1160	LV AC/DC auxiliary systems design - client review	2	1160	0	80	0	40	40	80	0	0	0				2026-11-02 08:00	2026-11-16 17:00		2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-11-02 08:00	2026-11-16 17:00		PT_Normal									N	0	0								
+%R	78	1	10	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	ENG-SEC-1170	LV AC/DC auxiliary systems design - revise and issue for construction	2	1160	0	40	0	40	40	40	0	0	0				2026-11-17 08:00	2026-11-23 17:00		2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-11-17 08:00	2026-11-23 17:00		PT_Normal									N	0	0								
+%R	79	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1000	225 kV GIS - issue request for quotation	4	120	0	80	0	80	80	80	0	0	0				2026-05-13 08:00	2026-05-28 17:00		2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-05-13 08:00	2026-05-28 17:00		PT_Normal									N	0	0								
+%R	80	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1010	225 kV GIS - technical and commercial evaluation	4	120	0	120	0	180	180	120	0	0	0				2026-05-29 08:00	2026-06-18 17:00		2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-29 08:00	2026-06-18 17:00		PT_Normal									N	0	0								
+%R	81	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1020	225 kV GIS - award purchase order	4	120	0	40	0	40	40	40	0	0	0				2026-06-19 08:00	2026-06-25 17:00		2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-06-19 08:00	2026-06-25 17:00		PT_Normal									N	0	0								
+%R	82	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1030	225 kV GIS - manufacturer drawings approval	2	120	0	160	0	80	80	160	0	0	0				2026-06-26 08:00	2026-07-24 17:00		2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-26 08:00	2026-07-24 17:00		PT_Normal									N	0	0								
+%R	83	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1040	225 kV GIS - manufacturing		120	0	960	0	0	0	960	0	0	0				2026-07-27 08:00	2027-01-20 17:00		2026-07-03 08:00	2026-12-21 17:00	2026-07-03 08:00	2026-12-21 17:00	2026-07-03 08:00	2026-12-21 17:00	2026-07-27 08:00	2027-01-20 17:00		PT_Normal									N	0	0								
+%R	84	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1050	225 kV GIS - factory acceptance test	5	120	0	40	0	40	40	40	0	0	0				2027-01-21 08:00	2027-01-27 17:00		2026-12-22 08:00	2027-01-06 17:00	2026-12-22 08:00	2027-01-06 17:00	2026-12-22 08:00	2027-01-06 17:00	2027-01-21 08:00	2027-01-27 17:00		PT_Normal									N	0	0								
+%R	85	1	25	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS225-1060	225 kV GIS - shipping and delivery to site		120	0	240	0	0	0	240	0	0	0				2027-01-28 08:00	2027-03-10 17:00		2027-01-07 08:00	2027-02-17 17:00	2027-01-07 08:00	2027-02-17 17:00	2027-01-07 08:00	2027-02-17 17:00	2027-01-28 08:00	2027-03-10 17:00		PT_Normal									N	0	0								
+%R	86	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1000	63 kV GIS - issue request for quotation	4	600	0	80	0	80	80	80	0	0	0				2026-08-10 08:00	2026-08-21 17:00		2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-08-10 08:00	2026-08-21 17:00		PT_Normal									N	0	0								
+%R	87	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1010	63 kV GIS - technical and commercial evaluation	4	600	0	120	0	180	180	120	0	0	0				2026-08-24 08:00	2026-09-11 17:00		2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-08-24 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	88	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1020	63 kV GIS - award purchase order	4	600	0	40	0	40	40	40	0	0	0				2026-09-14 08:00	2026-09-18 17:00		2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-09-14 08:00	2026-09-18 17:00		PT_Normal									N	0	0								
+%R	89	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1030	63 kV GIS - manufacturer drawings approval	2	600	0	160	0	80	80	160	0	0	0				2026-09-21 08:00	2026-10-16 17:00		2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-09-21 08:00	2026-10-16 17:00		PT_Normal									N	0	0								
+%R	90	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1040	63 kV GIS - manufacturing		600	0	800	0	0	0	800	0	0	0				2026-10-19 08:00	2027-03-17 17:00		2026-07-03 08:00	2026-11-23 17:00	2026-07-03 08:00	2026-11-23 17:00	2026-07-03 08:00	2026-11-23 17:00	2026-10-19 08:00	2027-03-17 17:00		PT_Normal									N	0	0								
+%R	91	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1050	63 kV GIS - factory acceptance test	5	600	0	40	0	40	40	40	0	0	0				2027-03-18 08:00	2027-03-24 17:00		2026-11-24 08:00	2026-11-30 17:00	2026-11-24 08:00	2026-11-30 17:00	2026-11-24 08:00	2026-11-30 17:00	2027-03-18 08:00	2027-03-24 17:00		PT_Normal									N	0	0								
+%R	92	1	26	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-GIS63-1060	63 kV GIS - shipping and delivery to site		600	280	200	0	0	0	200	0	0	0				2027-03-25 08:00	2027-04-29 17:00		2026-12-01 08:00	2027-01-13 17:00	2026-12-01 08:00	2027-01-13 17:00	2026-12-01 08:00	2027-01-13 17:00	2027-03-25 08:00	2027-04-29 17:00		PT_Normal									N	0	0								
+%R	93	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1000	Power transformers 225/63 kV - issue request for quotation	4	0	0	80	0	80	80	80	0	0	0				2026-04-21 08:00	2026-05-05 17:00		2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00		PT_Normal									Y	0	0								
+%R	94	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1010	Power transformers 225/63 kV - technical and commercial evaluation	4	0	0	120	0	180	180	120	0	0	0				2026-05-06 08:00	2026-05-28 17:00		2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00		PT_Normal									Y	0	0								
+%R	95	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1020	Power transformers 225/63 kV - award purchase order	4	0	0	40	0	40	40	40	0	0	0				2026-05-29 08:00	2026-06-04 17:00		2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00		PT_Normal									Y	0	0								
+%R	96	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1030	Power transformers 225/63 kV - manufacturer drawings approval	2	0	0	160	0	80	80	160	0	0	0				2026-06-05 08:00	2026-07-02 17:00		2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00		PT_Normal									Y	0	0								
+%R	97	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1040	Power transformers 225/63 kV - manufacturing		0	0	1200	0	0	0	1200	0	0	0				2026-07-03 08:00	2027-02-10 17:00		2026-07-03 08:00	2027-02-10 17:00	2026-07-03 08:00	2027-02-10 17:00	2026-07-03 08:00	2027-02-10 17:00	2026-07-03 08:00	2027-02-10 17:00		PT_Normal									Y	0	0								
+%R	98	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1050	Power transformers 225/63 kV - factory acceptance test	5	0	0	40	0	40	40	40	0	0	0				2027-02-11 08:00	2027-02-17 17:00		2027-02-11 08:00	2027-02-17 17:00	2027-02-11 08:00	2027-02-17 17:00	2027-02-11 08:00	2027-02-17 17:00	2027-02-11 08:00	2027-02-17 17:00		PT_Normal									Y	0	0								
+%R	99	1	27	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-TR-1060	Power transformers 225/63 kV - shipping and delivery to site		0	0	280	0	0	0	280	0	0	0				2027-02-18 08:00	2027-04-08 17:00		2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00		PT_Normal									Y	0	0								
+%R	100	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1000	225 kV cables and accessories - issue request for quotation	4	880	0	80	0	80	80	80	0	0	0				2026-09-21 08:00	2026-10-02 17:00		2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-09-21 08:00	2026-10-02 17:00		PT_Normal									N	0	0								
+%R	101	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1010	225 kV cables and accessories - technical and commercial evaluation	4	880	0	120	0	180	180	120	0	0	0				2026-10-05 08:00	2026-10-23 17:00		2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-10-05 08:00	2026-10-23 17:00		PT_Normal									N	0	0								
+%R	102	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1020	225 kV cables and accessories - award purchase order	4	880	0	40	0	40	40	40	0	0	0				2026-10-26 08:00	2026-10-30 17:00		2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-10-26 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	103	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1030	225 kV cables and accessories - manufacturer drawings approval	2	880	0	160	0	80	80	160	0	0	0				2026-11-02 08:00	2026-11-30 17:00		2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-11-02 08:00	2026-11-30 17:00		PT_Normal									N	0	0								
+%R	104	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1040	225 kV cables and accessories - manufacturing		880	0	480	0	0	0	480	0	0	0				2026-12-01 08:00	2027-03-03 17:00		2026-06-26 08:00	2026-09-18 17:00	2026-06-26 08:00	2026-09-18 17:00	2026-06-26 08:00	2026-09-18 17:00	2026-12-01 08:00	2027-03-03 17:00		PT_Normal									N	0	0								
+%R	105	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1050	225 kV cables and accessories - factory acceptance test	5	880	0	40	0	40	40	40	0	0	0				2027-03-04 08:00	2027-03-10 17:00		2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-03-04 08:00	2027-03-10 17:00		PT_Normal									N	0	0								
+%R	106	1	28	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-HVC-1060	225 kV cables and accessories - shipping and delivery to site		880	0	200	0	0	0	200	0	0	0				2027-03-11 08:00	2027-04-15 17:00		2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2027-03-11 08:00	2027-04-15 17:00		PT_Normal									N	0	0								
+%R	107	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1000	Steel structures and gantries - issue request for quotation	4	1040	0	80	0	80	80	80	0	0	0				2026-11-02 08:00	2026-11-16 17:00		2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-02 08:00	2026-11-16 17:00		PT_Normal									N	0	0								
+%R	108	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1010	Steel structures and gantries - technical and commercial evaluation	4	1040	0	120	0	180	180	120	0	0	0				2026-11-17 08:00	2026-12-07 17:00		2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00		PT_Normal									N	0	0								
+%R	109	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1020	Steel structures and gantries - award purchase order	4	1040	0	40	0	40	40	40	0	0	0				2026-12-08 08:00	2026-12-14 17:00		2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-12-08 08:00	2026-12-14 17:00		PT_Normal									N	0	0								
+%R	110	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1030	Steel structures and gantries - manufacturer drawings approval	2	1040	0	160	0	80	80	160	0	0	0				2026-12-15 08:00	2027-01-20 17:00		2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-12-15 08:00	2027-01-20 17:00		PT_Normal									N	0	0								
+%R	111	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1040	Steel structures and gantries - fabrication and galvanizing		1040	0	400	0	0	0	400	0	0	0				2027-01-21 08:00	2027-04-01 17:00		2026-07-10 08:00	2026-09-18 17:00	2026-07-10 08:00	2026-09-18 17:00	2026-07-10 08:00	2026-09-18 17:00	2027-01-21 08:00	2027-04-01 17:00		PT_Normal									N	0	0								
+%R	112	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1050	Steel structures and gantries - shop inspection	5	1040	0	40	0	40	40	40	0	0	0				2027-04-02 08:00	2027-04-08 17:00		2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-04-02 08:00	2027-04-08 17:00		PT_Normal									N	0	0								
+%R	113	1	29	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-STL-1060	Steel structures and gantries - shipping and delivery to site		1040	0	80	0	0	0	80	0	0	0				2027-04-09 08:00	2027-04-22 17:00		2026-09-28 08:00	2026-10-09 17:00	2026-09-28 08:00	2026-10-09 17:00	2026-09-28 08:00	2026-10-09 17:00	2027-04-09 08:00	2027-04-22 17:00		PT_Normal									N	0	0								
+%R	114	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1000	MV switchgear - issue request for quotation	4	1160	0	80	0	80	80	80	0	0	0				2026-11-09 08:00	2026-11-23 17:00		2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-11-09 08:00	2026-11-23 17:00		PT_Normal									N	0	0								
+%R	115	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1010	MV switchgear - technical and commercial evaluation	4	1160	0	120	0	180	180	120	0	0	0				2026-11-24 08:00	2026-12-14 17:00		2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-11-24 08:00	2026-12-14 17:00		PT_Normal									N	0	0								
+%R	116	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1020	MV switchgear - award purchase order	4	1160	0	40	0	40	40	40	0	0	0				2026-12-15 08:00	2026-12-21 17:00		2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-12-15 08:00	2026-12-21 17:00		PT_Normal									N	0	0								
+%R	117	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1030	MV switchgear - manufacturer drawings approval	2	1160	0	160	0	80	80	160	0	0	0				2026-12-22 08:00	2027-01-27 17:00		2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-12-22 08:00	2027-01-27 17:00		PT_Normal									N	0	0								
+%R	118	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1040	MV switchgear - manufacturing		1160	0	480	0	0	0	480	0	0	0				2027-01-28 08:00	2027-04-22 17:00		2026-06-26 08:00	2026-09-18 17:00	2026-06-26 08:00	2026-09-18 17:00	2026-06-26 08:00	2026-09-18 17:00	2027-01-28 08:00	2027-04-22 17:00		PT_Normal									N	0	0								
+%R	119	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1050	MV switchgear - factory acceptance test	5	1160	0	40	0	40	40	40	0	0	0				2027-04-23 08:00	2027-04-29 17:00		2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-04-23 08:00	2027-04-29 17:00		PT_Normal									N	0	0								
+%R	120	1	30	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-MVS-1060	MV switchgear - shipping and delivery to site		1160	80	120	0	0	0	120	0	0	0				2027-04-30 08:00	2027-05-24 17:00		2026-09-28 08:00	2026-10-16 17:00	2026-09-28 08:00	2026-10-16 17:00	2026-09-28 08:00	2026-10-16 17:00	2027-04-30 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	121	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1000	Auxiliary transformers - issue request for quotation	4	1336	0	80	0	80	80	80	0	0	0				2026-12-10 08:00	2026-12-23 17:00		2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-12-10 08:00	2026-12-23 17:00		PT_Normal									N	0	0								
+%R	122	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1010	Auxiliary transformers - technical and commercial evaluation	4	1336	0	120	0	180	180	120	0	0	0				2027-01-04 08:00	2027-01-22 17:00		2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2027-01-04 08:00	2027-01-22 17:00		PT_Normal									N	0	0								
+%R	123	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1020	Auxiliary transformers - award purchase order	4	1336	0	40	0	40	40	40	0	0	0				2027-01-25 08:00	2027-01-29 17:00		2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2027-01-25 08:00	2027-01-29 17:00		PT_Normal									N	0	0								
+%R	124	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1030	Auxiliary transformers - manufacturer drawings approval	2	1336	0	160	0	80	80	160	0	0	0				2027-02-01 08:00	2027-02-26 17:00		2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2027-02-01 08:00	2027-02-26 17:00		PT_Normal									N	0	0								
+%R	125	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1040	Auxiliary transformers - manufacturing		1336	0	360	0	0	0	360	0	0	0				2027-03-01 08:00	2027-05-03 17:00		2026-06-26 08:00	2026-08-28 17:00	2026-06-26 08:00	2026-08-28 17:00	2026-06-26 08:00	2026-08-28 17:00	2027-03-01 08:00	2027-05-03 17:00		PT_Normal									N	0	0								
+%R	126	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1050	Auxiliary transformers - factory acceptance test	5	1336	0	40	0	40	40	40	0	0	0				2027-05-04 08:00	2027-05-11 17:00		2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2027-05-04 08:00	2027-05-11 17:00		PT_Normal									N	0	0								
+%R	127	1	31	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-AUX-1060	Auxiliary transformers - shipping and delivery to site		1336	0	120	0	0	0	120	0	0	0				2027-05-12 08:00	2027-06-02 17:00		2026-09-07 08:00	2026-09-25 17:00	2026-09-07 08:00	2026-09-25 17:00	2026-09-07 08:00	2026-09-25 17:00	2027-05-12 08:00	2027-06-02 17:00		PT_Normal									N	0	0								
+%R	128	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1000	LV AC/DC boards, batteries and chargers - issue request for quotation	4	1160	0	80	0	80	80	80	0	0	0				2026-11-24 08:00	2026-12-07 17:00		2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-24 08:00	2026-12-07 17:00		PT_Normal									N	0	0								
+%R	129	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1010	LV AC/DC boards, batteries and chargers - technical and commercial evaluation	4	1160	0	120	0	180	180	120	0	0	0				2026-12-08 08:00	2027-01-06 17:00		2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-12-08 08:00	2027-01-06 17:00		PT_Normal									N	0	0								
+%R	130	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1020	LV AC/DC boards, batteries and chargers - award purchase order	4	1160	0	40	0	40	40	40	0	0	0				2027-01-07 08:00	2027-01-13 17:00		2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2027-01-07 08:00	2027-01-13 17:00		PT_Normal									N	0	0								
+%R	131	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1030	LV AC/DC boards, batteries and chargers - manufacturer drawings approval	2	1160	0	160	0	80	80	160	0	0	0				2027-01-14 08:00	2027-02-10 17:00		2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2027-01-14 08:00	2027-02-10 17:00		PT_Normal									N	0	0								
+%R	132	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1040	LV AC/DC boards, batteries and chargers - manufacturing		1160	0	320	0	0	0	320	0	0	0				2027-02-11 08:00	2027-04-08 17:00		2026-07-10 08:00	2026-09-04 17:00	2026-07-10 08:00	2026-09-04 17:00	2026-07-10 08:00	2026-09-04 17:00	2027-02-11 08:00	2027-04-08 17:00		PT_Normal									N	0	0								
+%R	133	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1050	LV AC/DC boards, batteries and chargers - factory acceptance test	5	1160	0	40	0	40	40	40	0	0	0				2027-04-09 08:00	2027-04-15 17:00		2026-09-07 08:00	2026-09-11 17:00	2026-09-07 08:00	2026-09-11 17:00	2026-09-07 08:00	2026-09-11 17:00	2027-04-09 08:00	2027-04-15 17:00		PT_Normal									N	0	0								
+%R	134	1	32	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-LVB-1060	LV AC/DC boards, batteries and chargers - shipping and delivery to site		1160	200	80	0	0	0	80	0	0	0				2027-04-16 08:00	2027-04-29 17:00		2026-09-14 08:00	2026-09-25 17:00	2026-09-14 08:00	2026-09-25 17:00	2026-09-14 08:00	2026-09-25 17:00	2027-04-16 08:00	2027-04-29 17:00		PT_Normal									N	0	0								
+%R	135	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1000	Protection and control panels - issue request for quotation	4	640	0	80	0	80	80	80	0	0	0				2026-08-24 08:00	2026-09-04 17:00		2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-08-24 08:00	2026-09-04 17:00		PT_Normal									N	0	0								
+%R	136	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1010	Protection and control panels - technical and commercial evaluation	4	640	0	120	0	180	180	120	0	0	0				2026-09-07 08:00	2026-09-25 17:00		2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-09-07 08:00	2026-09-25 17:00		PT_Normal									N	0	0								
+%R	137	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1020	Protection and control panels - award purchase order	4	640	0	40	0	40	40	40	0	0	0				2026-09-28 08:00	2026-10-02 17:00		2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-09-28 08:00	2026-10-02 17:00		PT_Normal									N	0	0								
+%R	138	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1030	Protection and control panels - manufacturer drawings approval	2	640	0	160	0	80	80	160	0	0	0				2026-10-05 08:00	2026-10-30 17:00		2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-10-05 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	139	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1040	Protection and control panels - manufacturing		640	0	560	0	0	0	560	0	0	0				2026-11-02 08:00	2027-02-17 17:00		2026-07-10 08:00	2026-10-16 17:00	2026-07-10 08:00	2026-10-16 17:00	2026-07-10 08:00	2026-10-16 17:00	2026-11-02 08:00	2027-02-17 17:00		PT_Normal									N	0	0								
+%R	140	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1050	Protection and control panels - factory acceptance test	5	640	0	40	0	40	40	40	0	0	0				2027-02-18 08:00	2027-02-24 17:00		2026-10-19 08:00	2026-10-23 17:00	2026-10-19 08:00	2026-10-23 17:00	2026-10-19 08:00	2026-10-23 17:00	2027-02-18 08:00	2027-02-24 17:00		PT_Normal									N	0	0								
+%R	141	1	33	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-PCP-1060	Protection and control panels - shipping and delivery to site		640	0	120	0	0	0	120	0	0	0				2027-02-25 08:00	2027-03-17 17:00		2026-10-26 08:00	2026-11-16 17:00	2026-10-26 08:00	2026-11-16 17:00	2026-10-26 08:00	2026-11-16 17:00	2027-02-25 08:00	2027-03-17 17:00		PT_Normal									N	0	0								
+%R	142	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1000	SCADA and telecom equipment - issue request for quotation	4	1040	0	80	0	80	80	80	0	0	0				2026-11-02 08:00	2026-11-16 17:00		2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-02 08:00	2026-11-16 17:00		PT_Normal									N	0	0								
+%R	143	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1010	SCADA and telecom equipment - technical and commercial evaluation	4	1040	0	120	0	180	180	120	0	0	0				2026-11-17 08:00	2026-12-07 17:00		2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00		PT_Normal									N	0	0								
+%R	144	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1020	SCADA and telecom equipment - award purchase order	4	1040	0	40	0	40	40	40	0	0	0				2026-12-08 08:00	2026-12-14 17:00		2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-12-08 08:00	2026-12-14 17:00		PT_Normal									N	0	0								
+%R	145	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1030	SCADA and telecom equipment - manufacturer drawings approval	2	1040	0	160	0	80	80	160	0	0	0				2026-12-15 08:00	2027-01-20 17:00		2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-12-15 08:00	2027-01-20 17:00		PT_Normal									N	0	0								
+%R	146	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1040	SCADA and telecom equipment - manufacturing		1040	0	480	0	0	0	480	0	0	0				2027-01-21 08:00	2027-04-15 17:00		2026-07-10 08:00	2026-10-02 17:00	2026-07-10 08:00	2026-10-02 17:00	2026-07-10 08:00	2026-10-02 17:00	2027-01-21 08:00	2027-04-15 17:00		PT_Normal									N	0	0								
+%R	147	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1050	SCADA and telecom equipment - factory acceptance test	5	1040	0	40	0	40	40	40	0	0	0				2027-04-16 08:00	2027-04-22 17:00		2026-10-05 08:00	2026-10-09 17:00	2026-10-05 08:00	2026-10-09 17:00	2026-10-05 08:00	2026-10-09 17:00	2027-04-16 08:00	2027-04-22 17:00		PT_Normal									N	0	0								
+%R	148	1	34	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-SCA-1060	SCADA and telecom equipment - shipping and delivery to site		1040	120	120	0	0	0	120	0	0	0				2027-04-23 08:00	2027-05-14 17:00		2026-10-12 08:00	2026-10-30 17:00	2026-10-12 08:00	2026-10-30 17:00	2026-10-12 08:00	2026-10-30 17:00	2027-04-23 08:00	2027-05-14 17:00		PT_Normal									N	0	0								
+%R	149	1	35	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-BLK-1000	Earthing and bulk materials - issue request for quotation	4	480	0	80	0	80	80	80	0	0	0				2026-07-20 08:00	2026-07-31 17:00		2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-07-20 08:00	2026-07-31 17:00		PT_Normal									N	0	0								
+%R	150	1	35	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-BLK-1010	Earthing and bulk materials - award purchase order	4	480	0	40	0	40	40	40	0	0	0				2026-08-03 08:00	2026-08-07 17:00		2026-05-06 08:00	2026-05-12 17:00	2026-05-06 08:00	2026-05-12 17:00	2026-05-06 08:00	2026-05-12 17:00	2026-08-03 08:00	2026-08-07 17:00		PT_Normal									N	0	0								
+%R	151	1	35	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-BLK-1020	Earthing and bulk materials - supply		480	0	160	0	0	0	160	0	0	0				2026-08-10 08:00	2026-09-04 17:00		2026-05-13 08:00	2026-06-11 17:00	2026-05-13 08:00	2026-06-11 17:00	2026-05-13 08:00	2026-06-11 17:00	2026-08-10 08:00	2026-09-04 17:00		PT_Normal									N	0	0								
+%R	152	1	35	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	PRC-BLK-1030	Earthing and bulk materials - delivery to site		480	0	40	0	0	0	40	0	0	0				2026-09-07 08:00	2026-09-11 17:00		2026-06-12 08:00	2026-06-18 17:00	2026-06-12 08:00	2026-06-18 17:00	2026-06-12 08:00	2026-06-18 17:00	2026-09-07 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	153	1	17	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SITE-1000	Mobilization and site establishment	6	840	0	120	0	840	840	120	0	0	0				2026-07-27 08:00	2026-08-14 17:00		2026-02-23 08:00	2026-03-13 17:00	2026-02-23 08:00	2026-03-13 17:00	2026-02-23 08:00	2026-03-13 17:00	2026-07-27 08:00	2026-08-14 17:00		PT_Normal									N	0	0								
+%R	154	1	17	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SITE-1010	Site clearance and grading	6	840	0	160	0	1120	1120	160	0	0	0				2026-08-17 08:00	2026-09-11 17:00		2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-08-17 08:00	2026-09-11 17:00		PT_Normal									N	0	0								
+%R	155	1	17	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SITE-1020	Access road and perimeter fencing	6	2120	760	200	0	1400	1400	200	0	0	0				2027-04-16 08:00	2027-05-24 17:00		2026-03-23 08:00	2026-04-27 17:00	2026-03-23 08:00	2026-04-27 17:00	2026-03-23 08:00	2026-04-27 17:00	2027-04-16 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	156	1	17	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SITE-1030	Earthing grid installation	6	480	0	160	0	1120	1120	160	0	0	0				2026-09-14 08:00	2026-10-09 17:00		2026-06-19 08:00	2026-07-17 17:00	2026-06-19 08:00	2026-07-17 17:00	2026-06-19 08:00	2026-07-17 17:00	2026-09-14 08:00	2026-10-09 17:00		PT_Normal									N	0	0								
+%R	157	1	17	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SITE-1040	Drainage and oil separator	6	1560	200	120	0	840	840	120	0	0	0				2027-04-02 08:00	2027-04-22 17:00		2026-06-19 08:00	2026-07-09 17:00	2026-06-19 08:00	2026-07-09 17:00	2026-06-19 08:00	2026-07-09 17:00	2027-04-02 08:00	2027-04-22 17:00		PT_Normal									N	0	0								
+%R	158	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1000	GIS building foundations	7	400	0	200	0	1800	1800	200	0	0	0				2026-09-28 08:00	2026-10-30 17:00		2026-07-20 08:00	2026-08-21 17:00	2026-07-20 08:00	2026-08-21 17:00	2026-07-20 08:00	2026-08-21 17:00	2026-09-28 08:00	2026-10-30 17:00		PT_Normal									N	0	0								
+%R	159	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1010	Control building foundations	7	720	0	160	0	1440	1440	160	0	0	0				2026-11-09 08:00	2026-12-07 17:00		2026-07-03 08:00	2026-07-31 17:00	2026-07-03 08:00	2026-07-31 17:00	2026-07-03 08:00	2026-07-31 17:00	2026-11-09 08:00	2026-12-07 17:00		PT_Normal									N	0	0								
+%R	160	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1020	Transformer TR1 foundation and oil pit	7	1120	0	160	0	1440	1440	160	0	0	0				2027-02-04 08:00	2027-03-03 17:00		2026-07-10 08:00	2026-08-07 17:00	2026-07-10 08:00	2026-08-07 17:00	2026-07-10 08:00	2026-08-07 17:00	2027-02-04 08:00	2027-03-03 17:00		PT_Normal									N	0	0								
+%R	161	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1030	Transformer TR2 foundation and oil pit	7	1120	0	160	0	1440	1440	160	0	0	0				2027-02-18 08:00	2027-03-17 17:00		2026-07-27 08:00	2026-08-21 17:00	2026-07-27 08:00	2026-08-21 17:00	2026-07-27 08:00	2026-08-21 17:00	2027-02-18 08:00	2027-03-17 17:00		PT_Normal									N	0	0								
+%R	162	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1040	Gantry and outdoor equipment foundations	7	1360	0	200	0	1800	1800	200	0	0	0				2027-03-18 08:00	2027-04-22 17:00		2026-07-10 08:00	2026-08-14 17:00	2026-07-10 08:00	2026-08-14 17:00	2026-07-10 08:00	2026-08-14 17:00	2027-03-18 08:00	2027-04-22 17:00		PT_Normal									N	0	0								
+%R	163	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1050	Cable trench construction	7	1200	0	240	0	2160	2160	240	0	0	0				2027-02-11 08:00	2027-03-24 17:00		2026-07-03 08:00	2026-08-14 17:00	2026-07-03 08:00	2026-08-14 17:00	2026-07-03 08:00	2026-08-14 17:00	2027-02-11 08:00	2027-03-24 17:00		PT_Normal									N	0	0								
+%R	164	1	18	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-FDN-1060	Transformer firewall	7	1120	560	120	0	1080	1080	120	0	0	0				2027-03-18 08:00	2027-04-08 17:00		2026-08-24 08:00	2026-09-11 17:00	2026-08-24 08:00	2026-09-11 17:00	2026-08-24 08:00	2026-09-11 17:00	2027-03-18 08:00	2027-04-08 17:00		PT_Normal									N	0	0								
+%R	165	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1000	GIS building structure	8	400	0	320	0	3520	3520	320	0	0	0				2026-11-09 08:00	2027-01-13 17:00		2026-08-31 08:00	2026-10-23 17:00	2026-08-31 08:00	2026-10-23 17:00	2026-08-31 08:00	2026-10-23 17:00	2026-11-09 08:00	2027-01-13 17:00		PT_Normal									N	0	0								
+%R	166	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1010	GIS building roofing and cladding	8	400	0	160	0	1760	1760	160	0	0	0				2027-01-14 08:00	2027-02-10 17:00		2026-10-26 08:00	2026-11-23 17:00	2026-10-26 08:00	2026-11-23 17:00	2026-10-26 08:00	2026-11-23 17:00	2027-01-14 08:00	2027-02-10 17:00		PT_Normal									N	0	0								
+%R	167	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1020	GIS building finishing and overhead crane	8	400	0	160	0	1760	1760	160	0	0	0				2027-02-11 08:00	2027-03-10 17:00		2026-11-24 08:00	2026-12-21 17:00	2026-11-24 08:00	2026-12-21 17:00	2026-11-24 08:00	2026-12-21 17:00	2027-02-11 08:00	2027-03-10 17:00		PT_Normal									N	0	0								
+%R	168	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1030	Control building structure	8	720	0	280	0	3080	3080	280	0	0	0				2026-12-15 08:00	2027-02-10 17:00		2026-08-10 08:00	2026-09-25 17:00	2026-08-10 08:00	2026-09-25 17:00	2026-08-10 08:00	2026-09-25 17:00	2026-12-15 08:00	2027-02-10 17:00		PT_Normal									N	0	0								
+%R	169	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1040	Control building finishing	8	720	0	200	0	2200	2200	200	0	0	0				2027-02-11 08:00	2027-03-17 17:00		2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2027-02-11 08:00	2027-03-17 17:00		PT_Normal									N	0	0								
+%R	170	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1050	Building services (HVAC, lighting, fire detection)	8	720	0	200	0	2200	2200	200	0	0	0				2027-05-10 08:00	2027-06-14 17:00		2026-12-22 08:00	2027-02-03 17:00	2026-12-22 08:00	2027-02-03 17:00	2026-12-22 08:00	2027-02-03 17:00	2027-05-10 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	171	1	19	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-BLD-1060	Internal roads and gravel surfacing	6	1360	0	160	0	1120	1120	160	0	0	0				2027-04-23 08:00	2027-05-24 17:00		2026-08-17 08:00	2026-09-11 17:00	2026-08-17 08:00	2026-09-11 17:00	2026-08-17 08:00	2026-09-11 17:00	2027-04-23 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	172	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1000	Gantry steel structures and busbars	9	1040	1040	160	0	1120	1120	160	0	0	0				2027-04-23 08:00	2027-05-24 17:00		2026-10-12 08:00	2026-11-06 17:00	2026-10-12 08:00	2026-11-06 17:00	2026-10-12 08:00	2026-11-06 17:00	2027-04-23 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	173	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1010	225 kV GIS erection	9	120	0	280	0	1960	1960	280	0	0	0				2027-03-11 08:00	2027-04-29 17:00		2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-03-11 08:00	2027-04-29 17:00		PT_Normal									N	0	0								
+%R	174	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1020	225 kV GIS gas filling and checks	9	160	0	80	0	560	560	80	0	0	0				2027-05-10 08:00	2027-05-24 17:00		2027-04-09 08:00	2027-04-22 17:00	2027-04-09 08:00	2027-04-22 17:00	2027-04-09 08:00	2027-04-22 17:00	2027-05-10 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	175	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1030	63 kV GIS erection	9	320	0	240	0	1680	1680	240	0	0	0				2027-04-30 08:00	2027-06-14 17:00		2027-03-04 08:00	2027-04-15 17:00	2027-03-04 08:00	2027-04-15 17:00	2027-03-04 08:00	2027-04-15 17:00	2027-04-30 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	176	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1040	Power transformer TR1 installation and oil filling	9	0	0	160	0	1120	1120	160	0	0	0				2027-04-09 08:00	2027-05-07 17:00		2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00		PT_Normal									Y	0	0								
+%R	177	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1050	Power transformer TR2 installation and oil filling	9	0	0	160	0	1120	1120	160	0	0	0				2027-04-23 08:00	2027-05-24 17:00		2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00		PT_Normal									Y	0	0								
+%R	178	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1060	225 kV cable laying	9	880	720	200	0	1400	1400	200	0	0	0				2027-04-16 08:00	2027-05-24 17:00		2026-11-02 08:00	2026-12-07 17:00	2026-11-02 08:00	2026-12-07 17:00	2026-11-02 08:00	2026-12-07 17:00	2027-04-16 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	179	1	20	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-HV-1070	225 kV cable terminations	9	160	0	120	0	840	840	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2027-04-23 08:00	2027-05-14 17:00	2027-04-23 08:00	2027-05-14 17:00	2027-04-23 08:00	2027-05-14 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	180	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1000	MV switchgear installation	9	1080	1080	120	0	840	840	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2026-11-02 08:00	2026-11-23 17:00	2026-11-02 08:00	2026-11-23 17:00	2026-11-02 08:00	2026-11-23 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	181	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1010	Auxiliary transformer installation	9	1336	1336	64	0	448	448	64	0	0	0				2027-06-03 08:00	2027-06-14 17:00		2026-09-28 08:00	2026-10-07 17:00	2026-09-28 08:00	2026-10-07 17:00	2026-09-28 08:00	2026-10-07 17:00	2027-06-03 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	182	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1020	LV AC/DC boards, batteries and chargers installation	9	960	0	80	0	560	560	80	0	0	0				2027-04-30 08:00	2027-05-14 17:00		2026-11-02 08:00	2026-11-16 17:00	2026-11-02 08:00	2026-11-16 17:00	2026-11-02 08:00	2026-11-16 17:00	2027-04-30 08:00	2027-05-14 17:00		PT_Normal									N	0	0								
+%R	183	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1030	Protection and control panel installation	9	640	0	120	0	840	840	120	0	0	0				2027-03-18 08:00	2027-04-08 17:00		2026-11-17 08:00	2026-12-07 17:00	2026-11-17 08:00	2026-12-07 17:00	2026-11-17 08:00	2026-12-07 17:00	2027-03-18 08:00	2027-04-08 17:00		PT_Normal									N	0	0								
+%R	184	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1040	SCADA and telecom installation	9	920	0	120	0	840	840	120	0	0	0				2027-05-18 08:00	2027-06-07 17:00		2026-11-24 08:00	2026-12-14 17:00	2026-11-24 08:00	2026-12-14 17:00	2026-11-24 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-07 17:00		PT_Normal									N	0	0								
+%R	185	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1050	Transformer firefighting system	9	0	0	120	0	840	840	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									Y	0	0								
+%R	186	1	21	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-SEC-1060	Perimeter lighting and CCTV	9	1360	1360	120	0	840	840	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2026-09-14 08:00	2026-10-02 17:00	2026-09-14 08:00	2026-10-02 17:00	2026-09-14 08:00	2026-10-02 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	187	1	16	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-CBL-1000	Control cable laying	9	120	0	280	0	2520	2520	280	0	0	0				2027-03-25 08:00	2027-05-14 17:00		2027-03-04 08:00	2027-04-22 17:00	2027-03-04 08:00	2027-04-22 17:00	2027-03-04 08:00	2027-04-22 17:00	2027-03-25 08:00	2027-05-14 17:00		PT_Normal									N	0	0								
+%R	188	1	16	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-CBL-1010	Control cable terminations	9	120	0	240	0	2160	2160	240	0	0	0				2027-04-09 08:00	2027-05-24 17:00		2027-03-18 08:00	2027-04-29 17:00	2027-03-18 08:00	2027-04-29 17:00	2027-03-18 08:00	2027-04-29 17:00	2027-04-09 08:00	2027-05-24 17:00		PT_Normal									N	0	0								
+%R	189	1	16	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-CBL-1020	LV power cabling	9	960	0	160	0	1440	1440	160	0	0	0				2027-05-18 08:00	2027-06-14 17:00		2026-11-17 08:00	2026-12-14 17:00	2026-11-17 08:00	2026-12-14 17:00	2026-11-17 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	190	1	16	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-CBL-1030	Earthing connections to equipment	9	0	0	120	0	1080	1080	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									Y	0	0								
+%R	191	1	16	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	CON-CBL-1040	Lighting and small power	9	720	720	160	0	1440	1440	160	0	0	0				2027-05-18 08:00	2027-06-14 17:00		2027-01-07 08:00	2027-02-03 17:00	2027-01-07 08:00	2027-02-03 17:00	2027-01-07 08:00	2027-02-03 17:00	2027-05-18 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	192	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1000	225 kV GIS high-voltage test	13	320	320	40	0	160	160	40	0	0	0				2027-06-22 08:00	2027-06-28 17:00		2027-04-23 08:00	2027-04-29 17:00	2027-04-23 08:00	2027-04-29 17:00	2027-04-23 08:00	2027-04-29 17:00	2027-06-22 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	193	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1010	63 kV GIS high-voltage test	13	360	360	40	0	160	160	40	0	0	0				2027-06-22 08:00	2027-06-28 17:00		2027-04-16 08:00	2027-04-22 17:00	2027-04-16 08:00	2027-04-22 17:00	2027-04-16 08:00	2027-04-22 17:00	2027-06-22 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	194	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1020	Power transformer TR1 tests	13	0	0	40	0	160	160	40	0	0	0				2027-06-15 08:00	2027-06-21 17:00		2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00		PT_Normal									Y	0	0								
+%R	195	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1030	Power transformer TR2 tests	13	0	0	40	0	160	160	40	0	0	0				2027-06-22 08:00	2027-06-28 17:00		2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00		PT_Normal									Y	0	0								
+%R	196	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1040	225 kV cable sheath and high-voltage tests	13	208	208	32	0	128	128	32	0	0	0				2027-06-23 08:00	2027-06-28 17:00		2027-05-18 08:00	2027-05-21 17:00	2027-05-18 08:00	2027-05-21 17:00	2027-05-18 08:00	2027-05-21 17:00	2027-06-23 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	197	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1050	Protection relay secondary injection tests	13	120	0	120	0	480	480	120	0	0	0				2027-05-25 08:00	2027-06-14 17:00		2027-04-30 08:00	2027-05-24 17:00	2027-04-30 08:00	2027-05-24 17:00	2027-04-30 08:00	2027-05-24 17:00	2027-05-25 08:00	2027-06-14 17:00		PT_Normal									N	0	0								
+%R	198	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1060	Control and interlocking functional tests	13	120	0	120	0	480	480	120	0	0	0				2027-06-01 08:00	2027-06-21 17:00		2027-05-10 08:00	2027-05-31 17:00	2027-05-10 08:00	2027-05-31 17:00	2027-05-10 08:00	2027-05-31 17:00	2027-06-01 08:00	2027-06-21 17:00		PT_Normal									N	0	0								
+%R	199	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1070	SCADA point-to-point tests	13	120	120	120	0	480	480	120	0	0	0				2027-06-08 08:00	2027-06-28 17:00		2027-05-18 08:00	2027-06-07 17:00	2027-05-18 08:00	2027-06-07 17:00	2027-05-18 08:00	2027-06-07 17:00	2027-06-08 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	200	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1080	Telecom and teleprotection tests	13	976	976	64	0	256	256	64	0	0	0				2027-06-17 08:00	2027-06-28 17:00		2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	201	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1090	Auxiliary systems tests (AC/DC, batteries)	13	976	976	64	0	256	256	64	0	0	0				2027-06-17 08:00	2027-06-28 17:00		2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	202	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1100	Fire protection system tests	13	40	40	40	0	160	160	40	0	0	0				2027-06-22 08:00	2027-06-28 17:00		2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-22 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	203	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1110	Earthing resistance measurements	13	56	56	24	0	96	96	24	0	0	0				2027-06-24 08:00	2027-06-28 17:00		2027-06-15 08:00	2027-06-17 17:00	2027-06-15 08:00	2027-06-17 17:00	2027-06-15 08:00	2027-06-17 17:00	2027-06-24 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	204	1	22	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-PRE-1120	Metering tests	13	160	160	40	0	160	160	40	0	0	0				2027-06-22 08:00	2027-06-28 17:00		2027-05-25 08:00	2027-05-31 17:00	2027-05-25 08:00	2027-05-31 17:00	2027-05-25 08:00	2027-05-31 17:00	2027-06-22 08:00	2027-06-28 17:00		PT_Normal									N	0	0								
+%R	205	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1000	Energization procedure approval	2	0	0	80	0	80	80	80	0	0	0				2027-06-15 08:00	2027-06-28 17:00		2027-06-15 08:00	2027-06-28 17:00	2027-06-15 08:00	2027-06-28 17:00	2027-06-15 08:00	2027-06-28 17:00	2027-06-15 08:00	2027-06-28 17:00		PT_Normal									Y	0	0								
+%R	206	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1010	Back-energization of the 225 kV GIS	13	0	0	16	0	64	64	16	0	0	0				2027-06-29 08:00	2027-06-30 17:00		2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00		PT_Normal									Y	0	0								
+%R	207	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1020	Energization of transformer TR1	13	0	0	8	0	32	32	8	0	0	0				2027-07-01 08:00	2027-07-01 17:00		2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00		PT_Normal									Y	0	0								
+%R	208	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1030	Energization of transformer TR2	13	0	0	8	0	32	32	8	0	0	0				2027-07-02 08:00	2027-07-02 17:00		2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00		PT_Normal									Y	0	0								
+%R	209	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1040	On-load tests and protection stability checks	13	0	0	40	0	160	160	40	0	0	0				2027-07-05 08:00	2027-07-09 17:00		2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00		PT_Normal									Y	0	0								
+%R	210	1	23	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-ENR-1050	Trial operation	13	0	0	160	0	640	640	160	0	0	0				2027-07-12 08:00	2027-08-09 17:00		2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00		PT_Normal									Y	0	0								
+%R	211	1	24	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-HO-1000	Punch list closure	13	0	0	120	0	480	480	120	0	0	0				2027-07-12 08:00	2027-08-02 17:00		2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00		PT_Normal									Y	0	0								
+%R	212	1	24	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-HO-1010	As-built documentation	2	0	0	160	0	160	160	160	0	0	0				2027-07-20 08:00	2027-08-16 17:00		2027-07-20 08:00	2027-08-16 17:00	2027-07-20 08:00	2027-08-16 17:00	2027-07-20 08:00	2027-08-16 17:00	2027-07-20 08:00	2027-08-16 17:00		PT_Normal									Y	0	0								
+%R	213	1	24	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-HO-1020	Operator training	13	120	120	80	0	320	320	80	0	0	0				2027-08-03 08:00	2027-08-16 17:00		2027-07-12 08:00	2027-07-26 17:00	2027-07-12 08:00	2027-07-26 17:00	2027-07-12 08:00	2027-07-26 17:00	2027-08-03 08:00	2027-08-16 17:00		PT_Normal									N	0	0								
+%R	214	1	24	1	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDUR2	TK_NotStart	COM-HO-1030	Provisional acceptance inspection	13	0	0	40	0	160	160	40	0	0	0				2027-08-10 08:00	2027-08-16 17:00		2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00		PT_Normal									Y	0	0								
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt	comments	float_path	aref	arls
+%R	1	12	1	1	1	PR_FS	0				
+%R	2	13	1	1	1	PR_FS	0				
+%R	3	14	1	1	1	PR_FS	0				
+%R	4	15	12	1	1	PR_FS	0				
+%R	5	17	16	1	1	PR_FS	0				
+%R	6	18	17	1	1	PR_FS	0				
+%R	7	20	19	1	1	PR_FS	0				
+%R	8	21	20	1	1	PR_FS	0				
+%R	9	23	22	1	1	PR_FS	0				
+%R	10	24	23	1	1	PR_FS	0				
+%R	11	26	25	1	1	PR_FS	0				
+%R	12	27	26	1	1	PR_FS	0				
+%R	13	29	28	1	1	PR_FS	0				
+%R	14	30	29	1	1	PR_FS	0				
+%R	15	32	31	1	1	PR_FS	0				
+%R	16	33	32	1	1	PR_FS	0				
+%R	17	35	34	1	1	PR_FS	0				
+%R	18	36	35	1	1	PR_FS	0				
+%R	19	38	37	1	1	PR_FS	0				
+%R	20	39	38	1	1	PR_FS	0				
+%R	21	41	40	1	1	PR_FS	0				
+%R	22	42	41	1	1	PR_FS	0				
+%R	23	44	43	1	1	PR_FS	0				
+%R	24	45	44	1	1	PR_FS	0				
+%R	25	47	46	1	1	PR_FS	0				
+%R	26	48	47	1	1	PR_FS	0				
+%R	27	50	49	1	1	PR_FS	0				
+%R	28	51	50	1	1	PR_FS	0				
+%R	29	53	52	1	1	PR_FS	0				
+%R	30	54	53	1	1	PR_FS	0				
+%R	31	56	55	1	1	PR_FS	0				
+%R	32	57	56	1	1	PR_FS	0				
+%R	33	59	58	1	1	PR_FS	0				
+%R	34	60	59	1	1	PR_FS	0				
+%R	35	62	61	1	1	PR_FS	0				
+%R	36	63	62	1	1	PR_FS	0				
+%R	37	65	64	1	1	PR_FS	0				
+%R	38	66	65	1	1	PR_FS	0				
+%R	39	68	67	1	1	PR_FS	0				
+%R	40	69	68	1	1	PR_FS	0				
+%R	41	71	70	1	1	PR_FS	0				
+%R	42	72	71	1	1	PR_FS	0				
+%R	43	74	73	1	1	PR_FS	0				
+%R	44	75	74	1	1	PR_FS	0				
+%R	45	77	76	1	1	PR_FS	0				
+%R	46	78	77	1	1	PR_FS	0				
+%R	47	34	1	1	1	PR_FS	0				
+%R	48	16	1	1	1	PR_FS	0				
+%R	49	61	1	1	1	PR_FS	0				
+%R	50	37	36	1	1	PR_FS	0				
+%R	51	40	36	1	1	PR_FS	0				
+%R	52	43	36	1	1	PR_FS	0				
+%R	53	46	36	1	1	PR_FS	0				
+%R	54	49	36	1	1	PR_FS	0				
+%R	55	52	36	1	1	PR_FS	0				
+%R	56	55	39	1	1	PR_FS	0				
+%R	57	22	39	1	1	PR_FS	0				
+%R	58	28	39	1	1	PR_FS	0				
+%R	59	31	39	1	1	PR_FS	0				
+%R	60	58	18	1	1	PR_FS	0				
+%R	61	25	18	1	1	PR_FS	0				
+%R	62	22	18	1	1	PR_FS	0				
+%R	63	28	18	1	1	PR_FS	0				
+%R	64	31	18	1	1	PR_FS	0				
+%R	65	58	36	1	1	PR_FS	0				
+%R	66	19	60	1	1	PR_FS	0				
+%R	67	64	63	1	1	PR_FS	0				
+%R	68	67	63	1	1	PR_FS	0				
+%R	69	76	63	1	1	PR_FS	0				
+%R	70	70	66	1	1	PR_FS	0				
+%R	71	73	72	1	1	PR_FS	0				
+%R	72	2	18	1	1	PR_FS	0				
+%R	73	2	21	1	1	PR_FS	0				
+%R	74	2	24	1	1	PR_FS	0				
+%R	75	2	27	1	1	PR_FS	0				
+%R	76	2	30	1	1	PR_FS	0				
+%R	77	2	33	1	1	PR_FS	0				
+%R	78	3	36	1	1	PR_FS	0				
+%R	79	3	39	1	1	PR_FS	0				
+%R	80	3	42	1	1	PR_FS	0				
+%R	81	3	45	1	1	PR_FS	0				
+%R	82	3	48	1	1	PR_FS	0				
+%R	83	3	51	1	1	PR_FS	0				
+%R	84	3	54	1	1	PR_FS	0				
+%R	85	3	57	1	1	PR_FS	0				
+%R	86	3	60	1	1	PR_FS	0				
+%R	87	3	63	1	1	PR_FS	0				
+%R	88	3	66	1	1	PR_FS	0				
+%R	89	3	69	1	1	PR_FS	0				
+%R	90	3	72	1	1	PR_FS	0				
+%R	91	3	75	1	1	PR_FS	0				
+%R	92	3	78	1	1	PR_FS	0				
+%R	93	80	79	1	1	PR_FS	0				
+%R	94	81	80	1	1	PR_FS	0				
+%R	95	82	81	1	1	PR_FS	0				
+%R	96	83	82	1	1	PR_FS	0				
+%R	97	84	83	1	1	PR_FS	0				
+%R	98	85	84	1	1	PR_FS	0				
+%R	99	79	42	1	1	PR_FS	0				
+%R	100	79	15	1	1	PR_FS	0				
+%R	101	87	86	1	1	PR_FS	0				
+%R	102	88	87	1	1	PR_FS	0				
+%R	103	89	88	1	1	PR_FS	0				
+%R	104	90	89	1	1	PR_FS	0				
+%R	105	91	90	1	1	PR_FS	0				
+%R	106	92	91	1	1	PR_FS	0				
+%R	107	86	45	1	1	PR_FS	0				
+%R	108	86	15	1	1	PR_FS	0				
+%R	109	94	93	1	1	PR_FS	0				
+%R	110	95	94	1	1	PR_FS	0				
+%R	111	96	95	1	1	PR_FS	0				
+%R	112	97	96	1	1	PR_FS	0				
+%R	113	98	97	1	1	PR_FS	0				
+%R	114	99	98	1	1	PR_FS	0				
+%R	115	93	48	1	1	PR_FS	0				
+%R	116	93	15	1	1	PR_FS	0				
+%R	117	101	100	1	1	PR_FS	0				
+%R	118	102	101	1	1	PR_FS	0				
+%R	119	103	102	1	1	PR_FS	0				
+%R	120	104	103	1	1	PR_FS	0				
+%R	121	105	104	1	1	PR_FS	0				
+%R	122	106	105	1	1	PR_FS	0				
+%R	123	100	51	1	1	PR_FS	0				
+%R	124	100	15	1	1	PR_FS	0				
+%R	125	108	107	1	1	PR_FS	0				
+%R	126	109	108	1	1	PR_FS	0				
+%R	127	110	109	1	1	PR_FS	0				
+%R	128	111	110	1	1	PR_FS	0				
+%R	129	112	111	1	1	PR_FS	0				
+%R	130	113	112	1	1	PR_FS	0				
+%R	131	107	39	1	1	PR_FS	0				
+%R	132	107	15	1	1	PR_FS	0				
+%R	133	115	114	1	1	PR_FS	0				
+%R	134	116	115	1	1	PR_FS	0				
+%R	135	117	116	1	1	PR_FS	0				
+%R	136	118	117	1	1	PR_FS	0				
+%R	137	119	118	1	1	PR_FS	0				
+%R	138	120	119	1	1	PR_FS	0				
+%R	139	114	54	1	1	PR_FS	0				
+%R	140	114	15	1	1	PR_FS	0				
+%R	141	122	121	1	1	PR_FS	0				
+%R	142	123	122	1	1	PR_FS	0				
+%R	143	124	123	1	1	PR_FS	0				
+%R	144	125	124	1	1	PR_FS	0				
+%R	145	126	125	1	1	PR_FS	0				
+%R	146	127	126	1	1	PR_FS	0				
+%R	147	121	54	1	1	PR_FS	0				
+%R	148	121	15	1	1	PR_FS	0				
+%R	149	129	128	1	1	PR_FS	0				
+%R	150	130	129	1	1	PR_FS	0				
+%R	151	131	130	1	1	PR_FS	0				
+%R	152	132	131	1	1	PR_FS	0				
+%R	153	133	132	1	1	PR_FS	0				
+%R	154	134	133	1	1	PR_FS	0				
+%R	155	128	78	1	1	PR_FS	0				
+%R	156	128	15	1	1	PR_FS	0				
+%R	157	136	135	1	1	PR_FS	0				
+%R	158	137	136	1	1	PR_FS	0				
+%R	159	138	137	1	1	PR_FS	0				
+%R	160	139	138	1	1	PR_FS	0				
+%R	161	140	139	1	1	PR_FS	0				
+%R	162	141	140	1	1	PR_FS	0				
+%R	163	135	66	1	1	PR_FS	0				
+%R	164	135	15	1	1	PR_FS	0				
+%R	165	143	142	1	1	PR_FS	0				
+%R	166	144	143	1	1	PR_FS	0				
+%R	167	145	144	1	1	PR_FS	0				
+%R	168	146	145	1	1	PR_FS	0				
+%R	169	147	146	1	1	PR_FS	0				
+%R	170	148	147	1	1	PR_FS	0				
+%R	171	142	69	1	1	PR_FS	0				
+%R	172	142	15	1	1	PR_FS	0				
+%R	173	150	149	1	1	PR_FS	0				
+%R	174	151	150	1	1	PR_FS	0				
+%R	175	152	151	1	1	PR_FS	0				
+%R	176	149	60	1	1	PR_FS	0				
+%R	177	149	15	1	1	PR_FS	0				
+%R	178	24	82	1	1	PR_FS	0				
+%R	179	30	96	1	1	PR_FS	0				
+%R	180	72	138	1	1	PR_FS	0				
+%R	181	4	85	1	1	PR_FS	0				
+%R	182	5	99	1	1	PR_FS	0				
+%R	183	153	13	1	1	PR_FS	0				
+%R	184	153	14	1	1	PR_FS	0				
+%R	185	153	12	1	1	PR_FS	0				
+%R	186	154	153	1	1	PR_FS	0				
+%R	187	154	18	1	1	PR_FS	0				
+%R	188	155	154	1	1	PR_SS	40				
+%R	189	156	154	1	1	PR_FS	0				
+%R	190	156	21	1	1	PR_FS	0				
+%R	191	156	152	1	1	PR_FS	0				
+%R	192	157	154	1	1	PR_FS	0				
+%R	193	157	33	1	1	PR_FS	0				
+%R	194	158	156	1	1	PR_SS	80				
+%R	195	158	24	1	1	PR_FS	0				
+%R	196	159	156	1	1	PR_SS	80				
+%R	197	159	27	1	1	PR_FS	0				
+%R	198	160	156	1	1	PR_SS	80				
+%R	199	160	30	1	1	PR_FS	0				
+%R	200	161	160	1	1	PR_SS	80				
+%R	201	162	156	1	1	PR_SS	80				
+%R	202	162	30	1	1	PR_FS	0				
+%R	203	163	156	1	1	PR_SS	80				
+%R	204	163	33	1	1	PR_FS	0				
+%R	205	164	160	1	1	PR_FS	0				
+%R	206	164	161	1	1	PR_FS	0				
+%R	207	165	158	1	1	PR_FS	40				
+%R	208	166	165	1	1	PR_FS	0				
+%R	209	167	166	1	1	PR_FS	0				
+%R	210	168	159	1	1	PR_FS	40				
+%R	211	169	168	1	1	PR_FS	0				
+%R	212	170	167	1	1	PR_FS	0				
+%R	213	170	169	1	1	PR_SS	80				
+%R	214	170	169	1	1	PR_FF	40				
+%R	215	171	163	1	1	PR_FS	0				
+%R	216	171	162	1	1	PR_FS	0				
+%R	217	171	157	1	1	PR_FS	0				
+%R	218	172	162	1	1	PR_FS	0				
+%R	219	172	113	1	1	PR_FS	0				
+%R	220	173	167	1	1	PR_FS	0				
+%R	221	173	4	1	1	PR_FS	0				
+%R	222	174	173	1	1	PR_FS	0				
+%R	223	175	167	1	1	PR_FS	0				
+%R	224	175	92	1	1	PR_FS	0				
+%R	225	175	173	1	1	PR_SS	80				
+%R	226	176	160	1	1	PR_FS	0				
+%R	227	176	164	1	1	PR_FS	0				
+%R	228	176	5	1	1	PR_FS	0				
+%R	229	177	176	1	1	PR_SS	80				
+%R	230	177	161	1	1	PR_FS	0				
+%R	231	178	163	1	1	PR_FS	0				
+%R	232	178	106	1	1	PR_FS	0				
+%R	233	179	178	1	1	PR_FS	0				
+%R	234	179	174	1	1	PR_FS	0				
+%R	235	180	169	1	1	PR_FS	0				
+%R	236	180	120	1	1	PR_FS	0				
+%R	237	181	162	1	1	PR_FS	0				
+%R	238	181	127	1	1	PR_FS	0				
+%R	239	182	169	1	1	PR_FS	0				
+%R	240	182	134	1	1	PR_FS	0				
+%R	241	183	169	1	1	PR_FS	0				
+%R	242	183	141	1	1	PR_FS	0				
+%R	243	184	183	1	1	PR_SS	40				
+%R	244	184	148	1	1	PR_FS	0				
+%R	245	185	177	1	1	PR_FS	0				
+%R	246	186	155	1	1	PR_FS	0				
+%R	247	186	171	1	1	PR_FS	0				
+%R	248	187	163	1	1	PR_FS	0				
+%R	249	187	183	1	1	PR_SS	40				
+%R	250	187	173	1	1	PR_SS	80				
+%R	251	188	187	1	1	PR_SS	80				
+%R	252	188	187	1	1	PR_FF	40				
+%R	253	189	182	1	1	PR_FS	0				
+%R	254	189	163	1	1	PR_FS	0				
+%R	255	190	172	1	1	PR_FS	0				
+%R	256	190	174	1	1	PR_FS	0				
+%R	257	190	176	1	1	PR_FS	0				
+%R	258	190	177	1	1	PR_FS	0				
+%R	259	191	170	1	1	PR_SS	40				
+%R	260	6	156	1	1	PR_FS	0				
+%R	261	6	167	1	1	PR_FS	0				
+%R	262	6	169	1	1	PR_FS	0				
+%R	263	6	171	1	1	PR_FS	0				
+%R	264	6	155	1	1	PR_FS	0				
+%R	265	6	164	1	1	PR_FS	0				
+%R	266	6	2	1	1	PR_FS	0				
+%R	267	7	175	1	1	PR_FS	0				
+%R	268	7	177	1	1	PR_FS	0				
+%R	269	7	179	1	1	PR_FS	0				
+%R	270	7	180	1	1	PR_FS	0				
+%R	271	7	181	1	1	PR_FS	0				
+%R	272	7	183	1	1	PR_FS	0				
+%R	273	7	184	1	1	PR_FS	0				
+%R	274	7	185	1	1	PR_FS	0				
+%R	275	7	186	1	1	PR_FS	0				
+%R	276	7	188	1	1	PR_FS	0				
+%R	277	7	189	1	1	PR_FS	0				
+%R	278	7	190	1	1	PR_FS	0				
+%R	279	7	191	1	1	PR_FS	0				
+%R	280	7	170	1	1	PR_FS	0				
+%R	281	7	6	1	1	PR_FS	0				
+%R	282	7	3	1	1	PR_FS	0				
+%R	283	192	174	1	1	PR_FS	0				
+%R	284	193	175	1	1	PR_FS	0				
+%R	285	194	176	1	1	PR_FS	0				
+%R	286	194	190	1	1	PR_FS	0				
+%R	287	195	177	1	1	PR_FS	0				
+%R	288	195	194	1	1	PR_FS	0				
+%R	289	196	179	1	1	PR_FS	0				
+%R	290	197	188	1	1	PR_FS	0				
+%R	291	197	75	1	1	PR_FS	0				
+%R	292	198	197	1	1	PR_SS	40				
+%R	293	198	197	1	1	PR_FF	40				
+%R	294	199	184	1	1	PR_FS	0				
+%R	295	199	198	1	1	PR_SS	40				
+%R	296	200	184	1	1	PR_FS	0				
+%R	297	201	182	1	1	PR_FS	0				
+%R	298	201	189	1	1	PR_FS	0				
+%R	299	202	185	1	1	PR_FS	0				
+%R	300	202	170	1	1	PR_FS	0				
+%R	301	203	190	1	1	PR_FS	0				
+%R	302	204	197	1	1	PR_FS	0				
+%R	303	205	75	1	1	PR_FS	0				
+%R	304	205	7	1	1	PR_SS	0				
+%R	305	206	8	1	1	PR_FS	0				
+%R	306	9	206	1	1	PR_FS	0				
+%R	307	207	9	1	1	PR_FS	0				
+%R	308	208	207	1	1	PR_FS	0				
+%R	309	209	208	1	1	PR_FS	0				
+%R	310	210	209	1	1	PR_FS	0				
+%R	311	211	209	1	1	PR_FS	0				
+%R	312	212	211	1	1	PR_SS	40				
+%R	313	213	209	1	1	PR_FS	0				
+%R	314	214	210	1	1	PR_FS	0				
+%R	315	214	211	1	1	PR_FS	0				
+%R	316	10	214	1	1	PR_FS	0				
+%R	317	11	10	1	1	PR_FS	0				
+%R	318	11	212	1	1	PR_FS	0				
+%R	319	11	213	1	1	PR_FS	0				
+%R	320	8	192	1	1	PR_FS	0				
+%R	321	8	193	1	1	PR_FS	0				
+%R	322	8	195	1	1	PR_FS	0				
+%R	323	8	196	1	1	PR_FS	0				
+%R	324	8	198	1	1	PR_FS	0				
+%R	325	8	199	1	1	PR_FS	0				
+%R	326	8	200	1	1	PR_FS	0				
+%R	327	8	201	1	1	PR_FS	0				
+%R	328	8	202	1	1	PR_FS	0				
+%R	329	8	203	1	1	PR_FS	0				
+%R	330	8	204	1	1	PR_FS	0				
+%R	331	8	205	1	1	PR_FS	0				
+%R	332	8	7	1	1	PR_FS	0				
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	cost_qty_link_flag	role_id	acct_id	rsrc_id	pobs_id	skill_level	remain_qty	target_qty	remain_qty_per_hr	target_lag_drtn_hr_cnt	target_qty_per_hr	act_ot_qty	act_reg_qty	relag_drtn_hr_cnt	ot_factor	cost_per_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost	act_start_date	act_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	rollup_dates_flag	target_crv	remain_crv	actual_crv	ts_pend_act_end_flag	guid	rate_type	act_this_per_cost	act_this_per_qty	curv_id	rsrc_type	cost_per_qty_source_type	create_user	create_date	has_rsrchours	taskrsrc_sum_id
+%R	1	12	1	Y			3			120	120	1	0	1	0	0	0		110	13200	0	0	13200			2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-03-16 08:00	2026-04-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	2	13	1	Y			3			80	80	1	0	1	0	0	0		110	8800	0	0	8800			2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-07-10 08:00	2026-07-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	3	14	1	Y			3			80	80	1	0	1	0	0	0		110	8800	0	0	8800			2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-07-10 08:00	2026-07-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	4	15	1	Y			3			80	80	1	0	1	0	0	0		110	8800	0	0	8800			2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-04-07 08:00	2026-04-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	5	16	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-04-28 08:00	2026-05-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	6	17	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-05-21 08:00	2026-06-04 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	7	18	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-06-05 08:00	2026-06-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	8	19	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-04-21 08:00	2026-05-12 17:00	2026-04-21 08:00	2026-05-12 17:00	2026-08-03 08:00	2026-08-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	9	20	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-05-13 08:00	2026-05-28 17:00	2026-05-13 08:00	2026-05-28 17:00	2026-08-24 08:00	2026-09-04 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	10	21	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-09-07 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	11	22	1	Y			1			400	400	2	0	2	0	0	0		80	32000	0	0	32000			2026-04-28 08:00	2026-06-04 17:00	2026-04-28 08:00	2026-06-04 17:00	2026-07-27 08:00	2026-08-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	12	23	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-06-05 08:00	2026-06-18 17:00	2026-06-05 08:00	2026-06-18 17:00	2026-08-31 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	13	24	1	Y			2			80	80	1	0	1	0	0	0		75	6000	0	0	6000			2026-07-03 08:00	2026-07-17 17:00	2026-07-03 08:00	2026-07-17 17:00	2026-09-14 08:00	2026-09-25 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	14	25	1	Y			1			320	320	2	0	2	0	0	0		80	25600	0	0	25600			2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-09-21 08:00	2026-10-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	15	26	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-10-19 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	16	27	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-28 08:00	2026-05-05 17:00	2026-04-28 08:00	2026-05-05 17:00	2026-11-02 08:00	2026-11-06 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	17	28	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-12-15 08:00	2027-01-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	18	29	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2027-01-14 08:00	2027-01-27 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	19	30	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-07-03 08:00	2026-07-09 17:00	2026-07-03 08:00	2026-07-09 17:00	2027-01-28 08:00	2027-02-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	20	31	1	Y			1			320	320	2	0	2	0	0	0		80	25600	0	0	25600			2026-04-28 08:00	2026-05-28 17:00	2026-04-28 08:00	2026-05-28 17:00	2026-12-15 08:00	2027-01-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	21	32	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-05-29 08:00	2026-06-11 17:00	2026-05-29 08:00	2026-06-11 17:00	2027-01-21 08:00	2027-02-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	22	33	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-06-12 08:00	2026-06-18 17:00	2026-06-12 08:00	2026-06-18 17:00	2027-02-04 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	23	34	1	Y			1			160	160	2	0	2	0	0	0		80	12800	0	0	12800			2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	2026-02-02 08:00	2026-02-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	24	35	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-02-16 08:00	2026-02-27 17:00	2026-02-16 08:00	2026-02-27 17:00	2026-02-16 08:00	2026-02-27 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	25	36	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-03-02 08:00	2026-03-06 17:00	2026-03-02 08:00	2026-03-06 17:00	2026-03-02 08:00	2026-03-06 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	26	37	1	Y			1			320	320	2	0	2	0	0	0		80	25600	0	0	25600			2026-03-09 08:00	2026-04-03 17:00	2026-03-09 08:00	2026-04-03 17:00	2026-06-05 08:00	2026-07-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	27	38	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-07-03 08:00	2026-07-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	28	39	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-07-20 08:00	2026-07-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	29	40	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-30 08:00	2026-04-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	30	41	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-04-21 08:00	2026-05-05 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	31	42	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-05-06 08:00	2026-05-12 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	32	43	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-06-26 08:00	2026-07-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	33	44	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-07-20 08:00	2026-07-31 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	34	45	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-08-03 08:00	2026-08-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	35	46	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	2026-03-09 08:00	2026-03-27 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	36	47	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	37	48	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	38	49	1	Y			1			160	160	2	0	2	0	0	0		80	12800	0	0	12800			2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-08-17 08:00	2026-08-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	39	50	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-08-31 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	40	51	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-09-14 08:00	2026-09-18 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	41	52	1	Y			1			160	160	2	0	2	0	0	0		80	12800	0	0	12800			2026-03-09 08:00	2026-03-20 17:00	2026-03-09 08:00	2026-03-20 17:00	2026-10-05 08:00	2026-10-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	42	53	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-23 08:00	2026-04-03 17:00	2026-03-23 08:00	2026-04-03 17:00	2026-10-19 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	43	54	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-13 17:00	2026-04-07 08:00	2026-04-13 17:00	2026-11-02 08:00	2026-11-06 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	44	55	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2027-04-30 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	45	56	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-05-21 08:00	2026-06-04 17:00	2026-05-21 08:00	2026-06-04 17:00	2027-05-25 08:00	2027-06-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	46	57	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2027-06-08 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	47	58	1	Y			1			160	160	2	0	2	0	0	0		80	12800	0	0	12800			2026-03-16 08:00	2026-03-27 17:00	2026-03-16 08:00	2026-03-27 17:00	2026-06-12 08:00	2026-06-25 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	48	59	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-03-30 08:00	2026-04-13 17:00	2026-03-30 08:00	2026-04-13 17:00	2026-06-26 08:00	2026-07-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	49	60	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-14 08:00	2026-04-20 17:00	2026-04-14 08:00	2026-04-20 17:00	2026-07-10 08:00	2026-07-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	50	61	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-02-02 08:00	2026-02-20 17:00	2026-02-02 08:00	2026-02-20 17:00	2026-05-29 08:00	2026-06-18 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	51	62	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-02-23 08:00	2026-03-06 17:00	2026-02-23 08:00	2026-03-06 17:00	2026-06-19 08:00	2026-07-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	52	63	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-03-09 08:00	2026-03-13 17:00	2026-03-09 08:00	2026-03-13 17:00	2026-07-03 08:00	2026-07-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	53	64	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-07-10 08:00	2026-07-31 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	54	65	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-08-03 08:00	2026-08-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	55	66	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-08-17 08:00	2026-08-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	56	67	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-09-21 08:00	2026-10-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	57	68	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-10-12 08:00	2026-10-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	58	69	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-10-26 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	59	70	1	Y			1			480	480	2	0	2	0	0	0		80	38400	0	0	38400			2026-04-28 08:00	2026-06-11 17:00	2026-04-28 08:00	2026-06-11 17:00	2027-01-21 08:00	2027-03-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	60	71	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-06-12 08:00	2026-07-02 17:00	2026-06-12 08:00	2026-07-02 17:00	2027-03-04 08:00	2027-03-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	61	72	1	Y			2			80	80	1	0	1	0	0	0		75	6000	0	0	6000			2026-07-10 08:00	2026-07-24 17:00	2026-07-10 08:00	2026-07-24 17:00	2027-03-25 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	62	73	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-07-27 08:00	2026-08-14 17:00	2026-07-27 08:00	2026-08-14 17:00	2027-04-09 08:00	2027-04-29 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	63	74	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-08-17 08:00	2026-08-28 17:00	2026-08-17 08:00	2026-08-28 17:00	2027-04-30 08:00	2027-05-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	64	75	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2027-05-18 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	65	76	1	Y			1			240	240	2	0	2	0	0	0		80	19200	0	0	19200			2026-03-16 08:00	2026-04-03 17:00	2026-03-16 08:00	2026-04-03 17:00	2026-10-12 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	66	77	1	Y			2			40	40	0.5	0	0.5	0	0	0		75	3000	0	0	3000			2026-04-07 08:00	2026-04-20 17:00	2026-04-07 08:00	2026-04-20 17:00	2026-11-02 08:00	2026-11-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	67	78	1	Y			2			40	40	1	0	1	0	0	0		75	3000	0	0	3000			2026-04-21 08:00	2026-04-27 17:00	2026-04-21 08:00	2026-04-27 17:00	2026-11-17 08:00	2026-11-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	68	79	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-05-13 08:00	2026-05-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	69	80	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-29 08:00	2026-06-18 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	70	80	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-29 08:00	2026-06-18 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	71	81	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-06-19 08:00	2026-06-25 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	72	82	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-26 08:00	2026-07-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	73	84	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-12-22 08:00	2027-01-06 17:00	2026-12-22 08:00	2027-01-06 17:00	2027-01-21 08:00	2027-01-27 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	74	86	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-08-10 08:00	2026-08-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	75	87	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-08-24 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	76	87	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-08-24 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	77	88	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-09-14 08:00	2026-09-18 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	78	89	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-09-21 08:00	2026-10-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	79	91	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-11-24 08:00	2026-11-30 17:00	2026-11-24 08:00	2026-11-30 17:00	2027-03-18 08:00	2027-03-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	80	93	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	81	94	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	82	94	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	2026-05-06 08:00	2026-05-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	83	95	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	2026-05-29 08:00	2026-06-04 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	84	96	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	2026-06-05 08:00	2026-07-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	85	98	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2027-02-11 08:00	2027-02-17 17:00	2027-02-11 08:00	2027-02-17 17:00	2027-02-11 08:00	2027-02-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	86	100	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-09-21 08:00	2026-10-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	87	101	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-10-05 08:00	2026-10-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	88	101	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-10-05 08:00	2026-10-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	89	102	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-10-26 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	90	103	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-11-02 08:00	2026-11-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	91	105	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-03-04 08:00	2027-03-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	92	107	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-02 08:00	2026-11-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	93	108	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	94	108	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	95	109	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-12-08 08:00	2026-12-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	96	110	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-12-15 08:00	2027-01-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	97	112	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-04-02 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	98	114	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-11-09 08:00	2026-11-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	99	115	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-11-24 08:00	2026-12-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	100	115	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2026-11-24 08:00	2026-12-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	101	116	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2026-12-15 08:00	2026-12-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	102	117	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2026-12-22 08:00	2027-01-27 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	103	119	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-09-21 08:00	2026-09-25 17:00	2026-09-21 08:00	2026-09-25 17:00	2027-04-23 08:00	2027-04-29 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	104	121	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-14 08:00	2026-04-27 17:00	2026-04-14 08:00	2026-04-27 17:00	2026-12-10 08:00	2026-12-23 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	105	122	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2027-01-04 08:00	2027-01-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	106	122	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-04-28 08:00	2026-05-20 17:00	2026-04-28 08:00	2026-05-20 17:00	2027-01-04 08:00	2027-01-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	107	123	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-21 08:00	2026-05-28 17:00	2026-05-21 08:00	2026-05-28 17:00	2027-01-25 08:00	2027-01-29 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	108	124	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-05-29 08:00	2026-06-25 17:00	2026-05-29 08:00	2026-06-25 17:00	2027-02-01 08:00	2027-02-26 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	109	126	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-08-31 08:00	2026-09-04 17:00	2026-08-31 08:00	2026-09-04 17:00	2027-05-04 08:00	2027-05-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	110	128	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-24 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	111	129	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-12-08 08:00	2027-01-06 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	112	129	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-12-08 08:00	2027-01-06 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	113	130	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2027-01-07 08:00	2027-01-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	114	131	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2027-01-14 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	115	133	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-09-07 08:00	2026-09-11 17:00	2026-09-07 08:00	2026-09-11 17:00	2027-04-09 08:00	2027-04-15 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	116	135	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-08-24 08:00	2026-09-04 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	117	136	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-09-07 08:00	2026-09-25 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	118	136	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-09-07 08:00	2026-09-25 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	119	137	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-09-28 08:00	2026-10-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	120	138	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-10-05 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	121	140	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-10-19 08:00	2026-10-23 17:00	2026-10-19 08:00	2026-10-23 17:00	2027-02-18 08:00	2027-02-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	122	142	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-28 08:00	2026-05-12 17:00	2026-04-28 08:00	2026-05-12 17:00	2026-11-02 08:00	2026-11-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	123	143	1	Y			4			120	120	1	0	1	0	0	0		60	7200	0	0	7200			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	124	143	1	Y			2			60	60	0.5	0	0.5	0	0	0		75	4500	0	0	4500			2026-05-13 08:00	2026-06-04 17:00	2026-05-13 08:00	2026-06-04 17:00	2026-11-17 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	125	144	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-06-05 08:00	2026-06-11 17:00	2026-06-05 08:00	2026-06-11 17:00	2026-12-08 08:00	2026-12-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	126	145	1	Y			2			80	80	0.5	0	0.5	0	0	0		75	6000	0	0	6000			2026-06-12 08:00	2026-07-09 17:00	2026-06-12 08:00	2026-07-09 17:00	2026-12-15 08:00	2027-01-20 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	127	147	1	Y			5			40	40	1	0	1	0	0	0		85	3400	0	0	3400			2026-10-05 08:00	2026-10-09 17:00	2026-10-05 08:00	2026-10-09 17:00	2027-04-16 08:00	2027-04-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	128	149	1	Y			4			80	80	1	0	1	0	0	0		60	4800	0	0	4800			2026-04-21 08:00	2026-05-05 17:00	2026-04-21 08:00	2026-05-05 17:00	2026-07-20 08:00	2026-07-31 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	129	150	1	Y			4			40	40	1	0	1	0	0	0		60	2400	0	0	2400			2026-05-06 08:00	2026-05-12 17:00	2026-05-06 08:00	2026-05-12 17:00	2026-08-03 08:00	2026-08-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	130	153	1	Y			6			720	720	6	0	6	0	0	0		28	20160	0	0	20160			2026-02-23 08:00	2026-03-13 17:00	2026-02-23 08:00	2026-03-13 17:00	2026-07-27 08:00	2026-08-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	131	153	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-02-23 08:00	2026-03-13 17:00	2026-02-23 08:00	2026-03-13 17:00	2026-07-27 08:00	2026-08-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	132	154	1	Y			6			960	960	6	0	6	0	0	0		28	26880	0	0	26880			2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-08-17 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	133	154	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-03-16 08:00	2026-04-13 17:00	2026-03-16 08:00	2026-04-13 17:00	2026-08-17 08:00	2026-09-11 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	134	155	1	Y			6			1200	1200	6	0	6	0	0	0		28	33600	0	0	33600			2026-03-23 08:00	2026-04-27 17:00	2026-03-23 08:00	2026-04-27 17:00	2027-04-16 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	135	155	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-03-23 08:00	2026-04-27 17:00	2026-03-23 08:00	2026-04-27 17:00	2027-04-16 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	136	156	1	Y			6			960	960	6	0	6	0	0	0		28	26880	0	0	26880			2026-06-19 08:00	2026-07-17 17:00	2026-06-19 08:00	2026-07-17 17:00	2026-09-14 08:00	2026-10-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	137	156	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-06-19 08:00	2026-07-17 17:00	2026-06-19 08:00	2026-07-17 17:00	2026-09-14 08:00	2026-10-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	138	157	1	Y			6			720	720	6	0	6	0	0	0		28	20160	0	0	20160			2026-06-19 08:00	2026-07-09 17:00	2026-06-19 08:00	2026-07-09 17:00	2027-04-02 08:00	2027-04-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	139	157	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-06-19 08:00	2026-07-09 17:00	2026-06-19 08:00	2026-07-09 17:00	2027-04-02 08:00	2027-04-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	140	158	1	Y			7			1600	1600	8	0	8	0	0	0		40	64000	0	0	64000			2026-07-20 08:00	2026-08-21 17:00	2026-07-20 08:00	2026-08-21 17:00	2026-09-28 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	141	158	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-07-20 08:00	2026-08-21 17:00	2026-07-20 08:00	2026-08-21 17:00	2026-09-28 08:00	2026-10-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	142	159	1	Y			7			1280	1280	8	0	8	0	0	0		40	51200	0	0	51200			2026-07-03 08:00	2026-07-31 17:00	2026-07-03 08:00	2026-07-31 17:00	2026-11-09 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	143	159	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-07-03 08:00	2026-07-31 17:00	2026-07-03 08:00	2026-07-31 17:00	2026-11-09 08:00	2026-12-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	144	160	1	Y			7			1280	1280	8	0	8	0	0	0		40	51200	0	0	51200			2026-07-10 08:00	2026-08-07 17:00	2026-07-10 08:00	2026-08-07 17:00	2027-02-04 08:00	2027-03-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	145	160	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-07-10 08:00	2026-08-07 17:00	2026-07-10 08:00	2026-08-07 17:00	2027-02-04 08:00	2027-03-03 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	146	161	1	Y			7			1280	1280	8	0	8	0	0	0		40	51200	0	0	51200			2026-07-27 08:00	2026-08-21 17:00	2026-07-27 08:00	2026-08-21 17:00	2027-02-18 08:00	2027-03-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	147	161	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-07-27 08:00	2026-08-21 17:00	2026-07-27 08:00	2026-08-21 17:00	2027-02-18 08:00	2027-03-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	148	162	1	Y			7			1600	1600	8	0	8	0	0	0		40	64000	0	0	64000			2026-07-10 08:00	2026-08-14 17:00	2026-07-10 08:00	2026-08-14 17:00	2027-03-18 08:00	2027-04-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	149	162	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-07-10 08:00	2026-08-14 17:00	2026-07-10 08:00	2026-08-14 17:00	2027-03-18 08:00	2027-04-22 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	150	163	1	Y			7			1920	1920	8	0	8	0	0	0		40	76800	0	0	76800			2026-07-03 08:00	2026-08-14 17:00	2026-07-03 08:00	2026-08-14 17:00	2027-02-11 08:00	2027-03-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	151	163	1	Y			10			240	240	1	0	1	0	0	0		70	16800	0	0	16800			2026-07-03 08:00	2026-08-14 17:00	2026-07-03 08:00	2026-08-14 17:00	2027-02-11 08:00	2027-03-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	152	164	1	Y			7			960	960	8	0	8	0	0	0		40	38400	0	0	38400			2026-08-24 08:00	2026-09-11 17:00	2026-08-24 08:00	2026-09-11 17:00	2027-03-18 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	153	164	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-08-24 08:00	2026-09-11 17:00	2026-08-24 08:00	2026-09-11 17:00	2027-03-18 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	154	165	1	Y			8			3200	3200	10	0	10	0	0	0		38	121600	0	0	121600			2026-08-31 08:00	2026-10-23 17:00	2026-08-31 08:00	2026-10-23 17:00	2026-11-09 08:00	2027-01-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	155	165	1	Y			10			320	320	1	0	1	0	0	0		70	22400	0	0	22400			2026-08-31 08:00	2026-10-23 17:00	2026-08-31 08:00	2026-10-23 17:00	2026-11-09 08:00	2027-01-13 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	156	166	1	Y			8			1600	1600	10	0	10	0	0	0		38	60800	0	0	60800			2026-10-26 08:00	2026-11-23 17:00	2026-10-26 08:00	2026-11-23 17:00	2027-01-14 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	157	166	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-10-26 08:00	2026-11-23 17:00	2026-10-26 08:00	2026-11-23 17:00	2027-01-14 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	158	167	1	Y			8			1600	1600	10	0	10	0	0	0		38	60800	0	0	60800			2026-11-24 08:00	2026-12-21 17:00	2026-11-24 08:00	2026-12-21 17:00	2027-02-11 08:00	2027-03-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	159	167	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-11-24 08:00	2026-12-21 17:00	2026-11-24 08:00	2026-12-21 17:00	2027-02-11 08:00	2027-03-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	160	168	1	Y			8			2800	2800	10	0	10	0	0	0		38	106400	0	0	106400			2026-08-10 08:00	2026-09-25 17:00	2026-08-10 08:00	2026-09-25 17:00	2026-12-15 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	161	168	1	Y			10			280	280	1	0	1	0	0	0		70	19600	0	0	19600			2026-08-10 08:00	2026-09-25 17:00	2026-08-10 08:00	2026-09-25 17:00	2026-12-15 08:00	2027-02-10 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	162	169	1	Y			8			2000	2000	10	0	10	0	0	0		38	76000	0	0	76000			2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2027-02-11 08:00	2027-03-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	163	169	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-09-28 08:00	2026-10-30 17:00	2026-09-28 08:00	2026-10-30 17:00	2027-02-11 08:00	2027-03-17 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	164	170	1	Y			8			2000	2000	10	0	10	0	0	0		38	76000	0	0	76000			2026-12-22 08:00	2027-02-03 17:00	2026-12-22 08:00	2027-02-03 17:00	2027-05-10 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	165	170	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-12-22 08:00	2027-02-03 17:00	2026-12-22 08:00	2027-02-03 17:00	2027-05-10 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	166	171	1	Y			6			960	960	6	0	6	0	0	0		28	26880	0	0	26880			2026-08-17 08:00	2026-09-11 17:00	2026-08-17 08:00	2026-09-11 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	167	171	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-08-17 08:00	2026-09-11 17:00	2026-08-17 08:00	2026-09-11 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	168	172	1	Y			9			960	960	6	0	6	0	0	0		45	43200	0	0	43200			2026-10-12 08:00	2026-11-06 17:00	2026-10-12 08:00	2026-11-06 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	169	172	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2026-10-12 08:00	2026-11-06 17:00	2026-10-12 08:00	2026-11-06 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	170	173	1	Y			9			1680	1680	6	0	6	0	0	0		45	75600	0	0	75600			2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-03-11 08:00	2027-04-29 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	171	173	1	Y			10			280	280	1	0	1	0	0	0		70	19600	0	0	19600			2027-02-18 08:00	2027-04-08 17:00	2027-02-18 08:00	2027-04-08 17:00	2027-03-11 08:00	2027-04-29 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	172	174	1	Y			9			480	480	6	0	6	0	0	0		45	21600	0	0	21600			2027-04-09 08:00	2027-04-22 17:00	2027-04-09 08:00	2027-04-22 17:00	2027-05-10 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	173	174	1	Y			10			80	80	1	0	1	0	0	0		70	5600	0	0	5600			2027-04-09 08:00	2027-04-22 17:00	2027-04-09 08:00	2027-04-22 17:00	2027-05-10 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	174	175	1	Y			9			1440	1440	6	0	6	0	0	0		45	64800	0	0	64800			2027-03-04 08:00	2027-04-15 17:00	2027-03-04 08:00	2027-04-15 17:00	2027-04-30 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	175	175	1	Y			10			240	240	1	0	1	0	0	0		70	16800	0	0	16800			2027-03-04 08:00	2027-04-15 17:00	2027-03-04 08:00	2027-04-15 17:00	2027-04-30 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	176	176	1	Y			9			960	960	6	0	6	0	0	0		45	43200	0	0	43200			2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	177	176	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	2027-04-09 08:00	2027-05-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	178	177	1	Y			9			960	960	6	0	6	0	0	0		45	43200	0	0	43200			2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	179	177	1	Y			10			160	160	1	0	1	0	0	0		70	11200	0	0	11200			2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	2027-04-23 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	180	178	1	Y			9			1200	1200	6	0	6	0	0	0		45	54000	0	0	54000			2026-11-02 08:00	2026-12-07 17:00	2026-11-02 08:00	2026-12-07 17:00	2027-04-16 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	181	178	1	Y			10			200	200	1	0	1	0	0	0		70	14000	0	0	14000			2026-11-02 08:00	2026-12-07 17:00	2026-11-02 08:00	2026-12-07 17:00	2027-04-16 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	182	179	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2027-04-23 08:00	2027-05-14 17:00	2027-04-23 08:00	2027-05-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	183	179	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2027-04-23 08:00	2027-05-14 17:00	2027-04-23 08:00	2027-05-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	184	180	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2026-11-02 08:00	2026-11-23 17:00	2026-11-02 08:00	2026-11-23 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	185	180	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-11-02 08:00	2026-11-23 17:00	2026-11-02 08:00	2026-11-23 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	186	181	1	Y			9			384	384	6	0	6	0	0	0		45	17280	0	0	17280			2026-09-28 08:00	2026-10-07 17:00	2026-09-28 08:00	2026-10-07 17:00	2027-06-03 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	187	181	1	Y			10			64	64	1	0	1	0	0	0		70	4480	0	0	4480			2026-09-28 08:00	2026-10-07 17:00	2026-09-28 08:00	2026-10-07 17:00	2027-06-03 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	188	182	1	Y			9			480	480	6	0	6	0	0	0		45	21600	0	0	21600			2026-11-02 08:00	2026-11-16 17:00	2026-11-02 08:00	2026-11-16 17:00	2027-04-30 08:00	2027-05-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	189	182	1	Y			10			80	80	1	0	1	0	0	0		70	5600	0	0	5600			2026-11-02 08:00	2026-11-16 17:00	2026-11-02 08:00	2026-11-16 17:00	2027-04-30 08:00	2027-05-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	190	183	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2026-11-17 08:00	2026-12-07 17:00	2026-11-17 08:00	2026-12-07 17:00	2027-03-18 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	191	183	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-11-17 08:00	2026-12-07 17:00	2026-11-17 08:00	2026-12-07 17:00	2027-03-18 08:00	2027-04-08 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	192	184	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2026-11-24 08:00	2026-12-14 17:00	2026-11-24 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	193	184	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-11-24 08:00	2026-12-14 17:00	2026-11-24 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-07 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	194	185	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	195	185	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	196	186	1	Y			9			720	720	6	0	6	0	0	0		45	32400	0	0	32400			2026-09-14 08:00	2026-10-02 17:00	2026-09-14 08:00	2026-10-02 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	197	186	1	Y			10			120	120	1	0	1	0	0	0		70	8400	0	0	8400			2026-09-14 08:00	2026-10-02 17:00	2026-09-14 08:00	2026-10-02 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	198	187	1	Y			9			2240	2240	8	0	8	0	0	0		45	100800	0	0	100800			2027-03-04 08:00	2027-04-22 17:00	2027-03-04 08:00	2027-04-22 17:00	2027-03-25 08:00	2027-05-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	199	187	1	Y			11			280	280	1	0	1	0	0	0		50	14000	0	0	14000			2027-03-04 08:00	2027-04-22 17:00	2027-03-04 08:00	2027-04-22 17:00	2027-03-25 08:00	2027-05-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	200	188	1	Y			9			1920	1920	8	0	8	0	0	0		45	86400	0	0	86400			2027-03-18 08:00	2027-04-29 17:00	2027-03-18 08:00	2027-04-29 17:00	2027-04-09 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	201	188	1	Y			11			240	240	1	0	1	0	0	0		50	12000	0	0	12000			2027-03-18 08:00	2027-04-29 17:00	2027-03-18 08:00	2027-04-29 17:00	2027-04-09 08:00	2027-05-24 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	202	189	1	Y			9			1280	1280	8	0	8	0	0	0		45	57600	0	0	57600			2026-11-17 08:00	2026-12-14 17:00	2026-11-17 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	203	189	1	Y			11			160	160	1	0	1	0	0	0		50	8000	0	0	8000			2026-11-17 08:00	2026-12-14 17:00	2026-11-17 08:00	2026-12-14 17:00	2027-05-18 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	204	190	1	Y			9			960	960	8	0	8	0	0	0		45	43200	0	0	43200			2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	205	190	1	Y			11			120	120	1	0	1	0	0	0		50	6000	0	0	6000			2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	206	191	1	Y			9			1280	1280	8	0	8	0	0	0		45	57600	0	0	57600			2027-01-07 08:00	2027-02-03 17:00	2027-01-07 08:00	2027-02-03 17:00	2027-05-18 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	207	191	1	Y			11			160	160	1	0	1	0	0	0		50	8000	0	0	8000			2027-01-07 08:00	2027-02-03 17:00	2027-01-07 08:00	2027-02-03 17:00	2027-05-18 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	208	192	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-04-23 08:00	2027-04-29 17:00	2027-04-23 08:00	2027-04-29 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	209	192	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-04-23 08:00	2027-04-29 17:00	2027-04-23 08:00	2027-04-29 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	210	193	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-04-16 08:00	2027-04-22 17:00	2027-04-16 08:00	2027-04-22 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	211	193	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-04-16 08:00	2027-04-22 17:00	2027-04-16 08:00	2027-04-22 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	212	194	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	213	194	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	214	195	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	215	195	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	216	196	1	Y			13			96	96	3	0	3	0	0	0		90	8640	0	0	8640			2027-05-18 08:00	2027-05-21 17:00	2027-05-18 08:00	2027-05-21 17:00	2027-06-23 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	217	196	1	Y			12			32	32	1	0	1	0	0	0		95	3040	0	0	3040			2027-05-18 08:00	2027-05-21 17:00	2027-05-18 08:00	2027-05-21 17:00	2027-06-23 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	218	197	1	Y			13			360	360	3	0	3	0	0	0		90	32400	0	0	32400			2027-04-30 08:00	2027-05-24 17:00	2027-04-30 08:00	2027-05-24 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	219	197	1	Y			12			120	120	1	0	1	0	0	0		95	11400	0	0	11400			2027-04-30 08:00	2027-05-24 17:00	2027-04-30 08:00	2027-05-24 17:00	2027-05-25 08:00	2027-06-14 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	220	198	1	Y			13			360	360	3	0	3	0	0	0		90	32400	0	0	32400			2027-05-10 08:00	2027-05-31 17:00	2027-05-10 08:00	2027-05-31 17:00	2027-06-01 08:00	2027-06-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	221	198	1	Y			12			120	120	1	0	1	0	0	0		95	11400	0	0	11400			2027-05-10 08:00	2027-05-31 17:00	2027-05-10 08:00	2027-05-31 17:00	2027-06-01 08:00	2027-06-21 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	222	199	1	Y			13			360	360	3	0	3	0	0	0		90	32400	0	0	32400			2027-05-18 08:00	2027-06-07 17:00	2027-05-18 08:00	2027-06-07 17:00	2027-06-08 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	223	199	1	Y			12			120	120	1	0	1	0	0	0		95	11400	0	0	11400			2027-05-18 08:00	2027-06-07 17:00	2027-05-18 08:00	2027-06-07 17:00	2027-06-08 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	224	200	1	Y			13			192	192	3	0	3	0	0	0		90	17280	0	0	17280			2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	225	200	1	Y			12			64	64	1	0	1	0	0	0		95	6080	0	0	6080			2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	226	201	1	Y			13			192	192	3	0	3	0	0	0		90	17280	0	0	17280			2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	227	201	1	Y			12			64	64	1	0	1	0	0	0		95	6080	0	0	6080			2026-12-15 08:00	2027-01-04 17:00	2026-12-15 08:00	2027-01-04 17:00	2027-06-17 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	228	202	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	229	202	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-06-15 08:00	2027-06-21 17:00	2027-06-15 08:00	2027-06-21 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	230	203	1	Y			13			72	72	3	0	3	0	0	0		90	6480	0	0	6480			2027-06-15 08:00	2027-06-17 17:00	2027-06-15 08:00	2027-06-17 17:00	2027-06-24 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	231	203	1	Y			12			24	24	1	0	1	0	0	0		95	2280	0	0	2280			2027-06-15 08:00	2027-06-17 17:00	2027-06-15 08:00	2027-06-17 17:00	2027-06-24 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	232	204	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-05-25 08:00	2027-05-31 17:00	2027-05-25 08:00	2027-05-31 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	233	204	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-05-25 08:00	2027-05-31 17:00	2027-05-25 08:00	2027-05-31 17:00	2027-06-22 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	234	205	1	Y			2			80	80	1	0	1	0	0	0		75	6000	0	0	6000			2027-06-15 08:00	2027-06-28 17:00	2027-06-15 08:00	2027-06-28 17:00	2027-06-15 08:00	2027-06-28 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	235	206	1	Y			13			48	48	3	0	3	0	0	0		90	4320	0	0	4320			2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	236	206	1	Y			12			16	16	1	0	1	0	0	0		95	1520	0	0	1520			2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	2027-06-29 08:00	2027-06-30 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	237	207	1	Y			13			24	24	3	0	3	0	0	0		90	2160	0	0	2160			2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	238	207	1	Y			12			8	8	1	0	1	0	0	0		95	760	0	0	760			2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	2027-07-01 08:00	2027-07-01 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	239	208	1	Y			13			24	24	3	0	3	0	0	0		90	2160	0	0	2160			2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	240	208	1	Y			12			8	8	1	0	1	0	0	0		95	760	0	0	760			2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	2027-07-02 08:00	2027-07-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	241	209	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	242	209	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	2027-07-05 08:00	2027-07-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	243	210	1	Y			13			480	480	3	0	3	0	0	0		90	43200	0	0	43200			2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	244	210	1	Y			12			160	160	1	0	1	0	0	0		95	15200	0	0	15200			2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	2027-07-12 08:00	2027-08-09 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	245	211	1	Y			13			360	360	3	0	3	0	0	0		90	32400	0	0	32400			2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	246	211	1	Y			12			120	120	1	0	1	0	0	0		95	11400	0	0	11400			2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	2027-07-12 08:00	2027-08-02 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	247	212	1	Y			2			160	160	1	0	1	0	0	0		75	12000	0	0	12000			2027-07-20 08:00	2027-08-16 17:00	2027-07-20 08:00	2027-08-16 17:00	2027-07-20 08:00	2027-08-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	248	213	1	Y			13			240	240	3	0	3	0	0	0		90	21600	0	0	21600			2027-07-12 08:00	2027-07-26 17:00	2027-07-12 08:00	2027-07-26 17:00	2027-08-03 08:00	2027-08-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	249	213	1	Y			12			80	80	1	0	1	0	0	0		95	7600	0	0	7600			2027-07-12 08:00	2027-07-26 17:00	2027-07-12 08:00	2027-07-26 17:00	2027-08-03 08:00	2027-08-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	250	214	1	Y			13			120	120	3	0	3	0	0	0		90	10800	0	0	10800			2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%R	251	214	1	Y			12			40	40	1	0	1	0	0	0		95	3800	0	0	3800			2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	2027-08-10 08:00	2027-08-16 17:00	Y				N		COST_PER_QTY	0	0		RT_Labor	ST_Rsrc				
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	9001	20	10	Discipline	1		AS_Project
+%R	9002	20	20	Responsible	1		AS_Project
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num	color
+%R	9101		9001	Civil	C	10	
+%R	9102		9001	Electrical	E	20	
+%R	9103		9001	Management	M	30	
+%R	9104		9001	Protection and Control	PAC	40	
+%R	9105		9002	Civil subcontractor	CS	10	
+%R	9106		9002	Commissioning team	CT	20	
+%R	9107		9002	Electromechanical subcontractor	ES	30	
+%R	9108		9002	Engineering team	ET	40	
+%R	9109		9002	Procurement	P	50	
+%R	9110		9002	Project management	PM	60	
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	12	9001	9103	1
+%R	12	9002	9110	1
+%R	13	9001	9103	1
+%R	13	9002	9110	1
+%R	14	9001	9103	1
+%R	14	9002	9110	1
+%R	15	9001	9103	1
+%R	15	9002	9110	1
+%R	16	9001	9101	1
+%R	16	9002	9108	1
+%R	17	9001	9101	1
+%R	17	9002	9108	1
+%R	18	9001	9101	1
+%R	18	9002	9108	1
+%R	19	9001	9101	1
+%R	19	9002	9108	1
+%R	20	9001	9101	1
+%R	20	9002	9108	1
+%R	21	9001	9101	1
+%R	21	9002	9108	1
+%R	22	9001	9101	1
+%R	22	9002	9108	1
+%R	23	9001	9101	1
+%R	23	9002	9108	1
+%R	24	9001	9101	1
+%R	24	9002	9108	1
+%R	25	9001	9101	1
+%R	25	9002	9108	1
+%R	26	9001	9101	1
+%R	26	9002	9108	1
+%R	27	9001	9101	1
+%R	27	9002	9108	1
+%R	28	9001	9101	1
+%R	28	9002	9108	1
+%R	29	9001	9101	1
+%R	29	9002	9108	1
+%R	30	9001	9101	1
+%R	30	9002	9108	1
+%R	31	9001	9101	1
+%R	31	9002	9108	1
+%R	32	9001	9101	1
+%R	32	9002	9108	1
+%R	33	9001	9101	1
+%R	33	9002	9108	1
+%R	34	9001	9102	1
+%R	34	9002	9108	1
+%R	35	9001	9102	1
+%R	35	9002	9108	1
+%R	36	9001	9102	1
+%R	36	9002	9108	1
+%R	37	9001	9102	1
+%R	37	9002	9108	1
+%R	38	9001	9102	1
+%R	38	9002	9108	1
+%R	39	9001	9102	1
+%R	39	9002	9108	1
+%R	40	9001	9102	1
+%R	40	9002	9108	1
+%R	41	9001	9102	1
+%R	41	9002	9108	1
+%R	42	9001	9102	1
+%R	42	9002	9108	1
+%R	43	9001	9102	1
+%R	43	9002	9108	1
+%R	44	9001	9102	1
+%R	44	9002	9108	1
+%R	45	9001	9102	1
+%R	45	9002	9108	1
+%R	46	9001	9102	1
+%R	46	9002	9108	1
+%R	47	9001	9102	1
+%R	47	9002	9108	1
+%R	48	9001	9102	1
+%R	48	9002	9108	1
+%R	49	9001	9102	1
+%R	49	9002	9108	1
+%R	50	9001	9102	1
+%R	50	9002	9108	1
+%R	51	9001	9102	1
+%R	51	9002	9108	1
+%R	52	9001	9102	1
+%R	52	9002	9108	1
+%R	53	9001	9102	1
+%R	53	9002	9108	1
+%R	54	9001	9102	1
+%R	54	9002	9108	1
+%R	55	9001	9102	1
+%R	55	9002	9108	1
+%R	56	9001	9102	1
+%R	56	9002	9108	1
+%R	57	9001	9102	1
+%R	57	9002	9108	1
+%R	58	9001	9102	1
+%R	58	9002	9108	1
+%R	59	9001	9102	1
+%R	59	9002	9108	1
+%R	60	9001	9102	1
+%R	60	9002	9108	1
+%R	61	9001	9104	1
+%R	61	9002	9108	1
+%R	62	9001	9104	1
+%R	62	9002	9108	1
+%R	63	9001	9104	1
+%R	63	9002	9108	1
+%R	64	9001	9104	1
+%R	64	9002	9108	1
+%R	65	9001	9104	1
+%R	65	9002	9108	1
+%R	66	9001	9104	1
+%R	66	9002	9108	1
+%R	67	9001	9104	1
+%R	67	9002	9108	1
+%R	68	9001	9104	1
+%R	68	9002	9108	1
+%R	69	9001	9104	1
+%R	69	9002	9108	1
+%R	70	9001	9104	1
+%R	70	9002	9108	1
+%R	71	9001	9104	1
+%R	71	9002	9108	1
+%R	72	9001	9104	1
+%R	72	9002	9108	1
+%R	73	9001	9104	1
+%R	73	9002	9108	1
+%R	74	9001	9104	1
+%R	74	9002	9108	1
+%R	75	9001	9104	1
+%R	75	9002	9108	1
+%R	76	9001	9104	1
+%R	76	9002	9108	1
+%R	77	9001	9104	1
+%R	77	9002	9108	1
+%R	78	9001	9104	1
+%R	78	9002	9108	1
+%R	79	9001	9102	1
+%R	79	9002	9109	1
+%R	80	9001	9102	1
+%R	80	9002	9109	1
+%R	81	9001	9102	1
+%R	81	9002	9109	1
+%R	82	9001	9102	1
+%R	82	9002	9109	1
+%R	83	9001	9102	1
+%R	83	9002	9109	1
+%R	84	9001	9102	1
+%R	84	9002	9109	1
+%R	85	9001	9102	1
+%R	85	9002	9109	1
+%R	86	9001	9102	1
+%R	86	9002	9109	1
+%R	87	9001	9102	1
+%R	87	9002	9109	1
+%R	88	9001	9102	1
+%R	88	9002	9109	1
+%R	89	9001	9102	1
+%R	89	9002	9109	1
+%R	90	9001	9102	1
+%R	90	9002	9109	1
+%R	91	9001	9102	1
+%R	91	9002	9109	1
+%R	92	9001	9102	1
+%R	92	9002	9109	1
+%R	93	9001	9102	1
+%R	93	9002	9109	1
+%R	94	9001	9102	1
+%R	94	9002	9109	1
+%R	95	9001	9102	1
+%R	95	9002	9109	1
+%R	96	9001	9102	1
+%R	96	9002	9109	1
+%R	97	9001	9102	1
+%R	97	9002	9109	1
+%R	98	9001	9102	1
+%R	98	9002	9109	1
+%R	99	9001	9102	1
+%R	99	9002	9109	1
+%R	100	9001	9102	1
+%R	100	9002	9109	1
+%R	101	9001	9102	1
+%R	101	9002	9109	1
+%R	102	9001	9102	1
+%R	102	9002	9109	1
+%R	103	9001	9102	1
+%R	103	9002	9109	1
+%R	104	9001	9102	1
+%R	104	9002	9109	1
+%R	105	9001	9102	1
+%R	105	9002	9109	1
+%R	106	9001	9102	1
+%R	106	9002	9109	1
+%R	107	9001	9102	1
+%R	107	9002	9109	1
+%R	108	9001	9102	1
+%R	108	9002	9109	1
+%R	109	9001	9102	1
+%R	109	9002	9109	1
+%R	110	9001	9102	1
+%R	110	9002	9109	1
+%R	111	9001	9102	1
+%R	111	9002	9109	1
+%R	112	9001	9102	1
+%R	112	9002	9109	1
+%R	113	9001	9102	1
+%R	113	9002	9109	1
+%R	114	9001	9102	1
+%R	114	9002	9109	1
+%R	115	9001	9102	1
+%R	115	9002	9109	1
+%R	116	9001	9102	1
+%R	116	9002	9109	1
+%R	117	9001	9102	1
+%R	117	9002	9109	1
+%R	118	9001	9102	1
+%R	118	9002	9109	1
+%R	119	9001	9102	1
+%R	119	9002	9109	1
+%R	120	9001	9102	1
+%R	120	9002	9109	1
+%R	121	9001	9102	1
+%R	121	9002	9109	1
+%R	122	9001	9102	1
+%R	122	9002	9109	1
+%R	123	9001	9102	1
+%R	123	9002	9109	1
+%R	124	9001	9102	1
+%R	124	9002	9109	1
+%R	125	9001	9102	1
+%R	125	9002	9109	1
+%R	126	9001	9102	1
+%R	126	9002	9109	1
+%R	127	9001	9102	1
+%R	127	9002	9109	1
+%R	128	9001	9102	1
+%R	128	9002	9109	1
+%R	129	9001	9102	1
+%R	129	9002	9109	1
+%R	130	9001	9102	1
+%R	130	9002	9109	1
+%R	131	9001	9102	1
+%R	131	9002	9109	1
+%R	132	9001	9102	1
+%R	132	9002	9109	1
+%R	133	9001	9102	1
+%R	133	9002	9109	1
+%R	134	9001	9102	1
+%R	134	9002	9109	1
+%R	135	9001	9104	1
+%R	135	9002	9109	1
+%R	136	9001	9104	1
+%R	136	9002	9109	1
+%R	137	9001	9104	1
+%R	137	9002	9109	1
+%R	138	9001	9104	1
+%R	138	9002	9109	1
+%R	139	9001	9104	1
+%R	139	9002	9109	1
+%R	140	9001	9104	1
+%R	140	9002	9109	1
+%R	141	9001	9104	1
+%R	141	9002	9109	1
+%R	142	9001	9104	1
+%R	142	9002	9109	1
+%R	143	9001	9104	1
+%R	143	9002	9109	1
+%R	144	9001	9104	1
+%R	144	9002	9109	1
+%R	145	9001	9104	1
+%R	145	9002	9109	1
+%R	146	9001	9104	1
+%R	146	9002	9109	1
+%R	147	9001	9104	1
+%R	147	9002	9109	1
+%R	148	9001	9104	1
+%R	148	9002	9109	1
+%R	149	9001	9102	1
+%R	149	9002	9109	1
+%R	150	9001	9102	1
+%R	150	9002	9109	1
+%R	151	9001	9102	1
+%R	151	9002	9109	1
+%R	152	9001	9102	1
+%R	152	9002	9109	1
+%R	153	9001	9101	1
+%R	153	9002	9105	1
+%R	154	9001	9101	1
+%R	154	9002	9105	1
+%R	155	9001	9101	1
+%R	155	9002	9105	1
+%R	156	9001	9101	1
+%R	156	9002	9105	1
+%R	157	9001	9101	1
+%R	157	9002	9105	1
+%R	158	9001	9101	1
+%R	158	9002	9105	1
+%R	159	9001	9101	1
+%R	159	9002	9105	1
+%R	160	9001	9101	1
+%R	160	9002	9105	1
+%R	161	9001	9101	1
+%R	161	9002	9105	1
+%R	162	9001	9101	1
+%R	162	9002	9105	1
+%R	163	9001	9101	1
+%R	163	9002	9105	1
+%R	164	9001	9101	1
+%R	164	9002	9105	1
+%R	165	9001	9101	1
+%R	165	9002	9105	1
+%R	166	9001	9101	1
+%R	166	9002	9105	1
+%R	167	9001	9101	1
+%R	167	9002	9105	1
+%R	168	9001	9101	1
+%R	168	9002	9105	1
+%R	169	9001	9101	1
+%R	169	9002	9105	1
+%R	170	9001	9101	1
+%R	170	9002	9105	1
+%R	171	9001	9101	1
+%R	171	9002	9105	1
+%R	172	9001	9102	1
+%R	172	9002	9107	1
+%R	173	9001	9102	1
+%R	173	9002	9107	1
+%R	174	9001	9102	1
+%R	174	9002	9107	1
+%R	175	9001	9102	1
+%R	175	9002	9107	1
+%R	176	9001	9102	1
+%R	176	9002	9107	1
+%R	177	9001	9102	1
+%R	177	9002	9107	1
+%R	178	9001	9102	1
+%R	178	9002	9107	1
+%R	179	9001	9102	1
+%R	179	9002	9107	1
+%R	180	9001	9104	1
+%R	180	9002	9107	1
+%R	181	9001	9104	1
+%R	181	9002	9107	1
+%R	182	9001	9104	1
+%R	182	9002	9107	1
+%R	183	9001	9104	1
+%R	183	9002	9107	1
+%R	184	9001	9104	1
+%R	184	9002	9107	1
+%R	185	9001	9104	1
+%R	185	9002	9107	1
+%R	186	9001	9104	1
+%R	186	9002	9107	1
+%R	187	9001	9102	1
+%R	187	9002	9107	1
+%R	188	9001	9102	1
+%R	188	9002	9107	1
+%R	189	9001	9102	1
+%R	189	9002	9107	1
+%R	190	9001	9102	1
+%R	190	9002	9107	1
+%R	191	9001	9102	1
+%R	191	9002	9107	1
+%R	192	9001	9102	1
+%R	192	9002	9106	1
+%R	193	9001	9102	1
+%R	193	9002	9106	1
+%R	194	9001	9102	1
+%R	194	9002	9106	1
+%R	195	9001	9102	1
+%R	195	9002	9106	1
+%R	196	9001	9102	1
+%R	196	9002	9106	1
+%R	197	9001	9102	1
+%R	197	9002	9106	1
+%R	198	9001	9102	1
+%R	198	9002	9106	1
+%R	199	9001	9102	1
+%R	199	9002	9106	1
+%R	200	9001	9102	1
+%R	200	9002	9106	1
+%R	201	9001	9102	1
+%R	201	9002	9106	1
+%R	202	9001	9102	1
+%R	202	9002	9106	1
+%R	203	9001	9102	1
+%R	203	9002	9106	1
+%R	204	9001	9102	1
+%R	204	9002	9106	1
+%R	205	9001	9102	1
+%R	205	9002	9106	1
+%R	206	9001	9102	1
+%R	206	9002	9106	1
+%R	207	9001	9102	1
+%R	207	9002	9106	1
+%R	208	9001	9102	1
+%R	208	9002	9106	1
+%R	209	9001	9102	1
+%R	209	9002	9106	1
+%R	210	9001	9102	1
+%R	210	9002	9106	1
+%R	211	9001	9102	1
+%R	211	9002	9106	1
+%R	212	9001	9102	1
+%R	212	9002	9106	1
+%R	213	9001	9102	1
+%R	213	9002	9106	1
+%R	214	9001	9102	1
+%R	214	9002	9106	1
+%E

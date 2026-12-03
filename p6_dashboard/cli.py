@@ -1,0 +1,71 @@
+"""p6-dashboard command line.
+
+    p6-dashboard list    [--db PATH | --xer FILE ...]
+    p6-dashboard dataset --project ID [--baseline ID] [--weight auto|units|cost|resource:ID] [--codes A,B]
+                         [--db PATH | --xer FILE ...] [--out FILE.json]
+
+Without --db or --xer the database MCP for Primavera P6 is set to use is read (its Settings app).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from p6_dashboard import __version__
+from p6_dashboard.extract import NEAR_CRITICAL_DAYS, ExtractError, build_dataset, list_projects
+from p6_dashboard.sources import SourceError, open_configured, open_sqlite, open_xer
+
+
+def _source(args):
+    if args.db and args.xer:
+        raise SourceError("Pass --db or --xer, not both.")
+    if args.db:
+        return open_sqlite(args.db)
+    if args.xer:
+        return open_xer(args.xer)
+    return open_configured()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="p6-dashboard", description="Primavera P6 performance dashboards.")
+    ap.add_argument("--version", action="version", version=f"p6-dashboard {__version__}")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("list", "dataset"):
+        p = sub.add_parser(name)
+        g = p.add_argument_group("source (default: the database MCP for Primavera P6 uses)")
+        g.add_argument("--db", help="P6 SQLite database file")
+        g.add_argument("--xer", nargs="+", metavar="FILE", help="XER files (the project and its baseline)")
+        if name == "dataset":
+            p.add_argument("--project", required=True, help="Project ID")
+            p.add_argument("--baseline", help="Baseline Project ID (default: the project baseline set in P6)")
+            p.add_argument("--weight", default="auto", help="auto, units, cost or resource:<Resource ID>")
+            p.add_argument("--codes", help="activity code types to filter on, comma separated (default: all)")
+            p.add_argument("--near-days", type=float, default=NEAR_CRITICAL_DAYS, help="near critical float limit")
+            p.add_argument("--out", help="JSON file (default: standard output)")
+    args = ap.parse_args(argv)
+    try:
+        with _source(args) as src:
+            if args.cmd == "list":
+                for p in list_projects(src):
+                    print(f"{p['project']:<40} data date {p['data_date'] or '-':<20} finish {p['finish'] or '-':<20}"
+                          + ("  baseline" if p["is_baseline"] else ""))
+                return 0
+            codes = [c.strip() for c in args.codes.split(",") if c.strip()] if args.codes else None
+            data = build_dataset(src, args.project, args.baseline, args.weight, codes, args.near_days)
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                f.write(text)
+            print(f"{args.out}: {len(data['acts'])} activities")
+        else:
+            sys.stdout.write(text + "\n")
+        return 0
+    except (SourceError, ExtractError) as e:
+        print(f"p6-dashboard: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

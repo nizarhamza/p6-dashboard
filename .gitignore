@@ -1,0 +1,27 @@
+# Schedules and databases: never commit real project data (synthetic fixtures only, by path)
+*.xer
+*.XER
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+!tests/fixtures/demo_*.xer
+
+# Built dashboards (may hold project data)
+out/
+*.dashboard.html
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local
+.env
+*.local.json
