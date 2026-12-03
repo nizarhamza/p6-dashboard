@@ -57,6 +57,22 @@ same data as JSON.
 
 Without `--db` or `--xer`, the database MCP for Primavera P6 is set to use is read.
 
+## Browse the projects of a source
+
+```powershell
+.venv\Scripts\p6-dashboard serve --xer testsixtures\demo_update.xer testsixtures\demo_baseline.xer
+```
+
+`serve` opens the browser on the projects of the source, grouped by EPS (baselines and template projects left
+out). A project opens its dashboard with a bar on top to change the baseline (the project baseline set in P6, or
+any other project of the source) and the weight, go back to the list, or save the page as the same file `build`
+writes. Pages are kept in memory until a source file changes. Options: `--port` (default 8765), `--no-open`,
+`--near-days`, and the same `--db` / `--xer` as `build`.
+
+The server answers this PC only: it listens on 127.0.0.1, accepts only GET requests addressed to 127.0.0.1 or
+localhost (a web page of another site cannot reach it), reads the source read-only, and sends each page with a
+content security policy that allows no network request. It is not meant to be shared on a network.
+
 Options: `--weight` (what the progress percentages weigh): `auto` (the default: budgeted units when the project
 has them, else budgeted cost), `units`, `cost`, `resource:<Resource ID>`, `duration` (original duration in hours;
 milestones, LOE and WBS summary left out, as the product's duration % complete) or `equal` (one per activity, LOE

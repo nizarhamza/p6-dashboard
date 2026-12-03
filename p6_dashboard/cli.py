@@ -5,6 +5,7 @@
                          [--weight auto|units|cost|duration|equal|resource:ID]
                          [--db PATH | --xer FILE ...] [--out FILE.html]
     p6-dashboard dataset (same options as build) [--out FILE.json]
+    p6-dashboard serve   [--db PATH | --xer FILE ...] [--port 8765] [--no-open]
 
 Without --db or --xer the database MCP for Primavera P6 is set to use is read (its Settings app).
 """
@@ -43,13 +44,18 @@ def main(argv=None) -> int:
     ap.add_argument("--version", action="version", version=f"p6-dashboard {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     helps = {"list": "list the projects of the source", "build": "write the HTML dashboard of a project",
-             "dataset": "write the dashboard data of a project as JSON"}
-    for name in ("list", "build", "dataset"):
+             "dataset": "write the dashboard data of a project as JSON",
+             "serve": "show the dashboards of the source in the browser (this PC only)"}
+    for name in ("list", "build", "dataset", "serve"):
         p = sub.add_parser(name, help=helps[name])
         g = p.add_argument_group("source (default: the database MCP for Primavera P6 uses)")
         g.add_argument("--db", help="P6 SQLite database file")
         g.add_argument("--xer", nargs="+", metavar="FILE", help="XER files (the project and its baseline)")
-        if name != "list":
+        if name == "serve":
+            p.add_argument("--port", type=int, default=8765, help="port on 127.0.0.1 (default 8765)")
+            p.add_argument("--no-open", action="store_true", help="do not open the browser")
+            p.add_argument("--near-days", type=float, default=NEAR_CRITICAL_DAYS, help="near critical float limit")
+        elif name != "list":
             p.add_argument("--project", required=True, help="Project ID")
             p.add_argument("--baseline", help="Baseline Project ID (default: the project baseline set in P6)")
             p.add_argument("--weight", default="auto", help="auto (units, else cost), units, cost, duration, equal "
@@ -59,6 +65,17 @@ def main(argv=None) -> int:
             p.add_argument("--out", help="JSON file (default: standard output)" if name == "dataset"
                            else "HTML file (default: <Project ID>.dashboard.html in the current folder)")
     args = ap.parse_args(argv)
+    if args.cmd == "serve":
+        from p6_dashboard.serve import App, serve  # the HTTP server only when asked for
+        try:
+            app = App(lambda: _source(args), args.near_days)
+        except SourceError as e:
+            print(f"p6-dashboard: {e}", file=sys.stderr)
+            return 2
+        try:
+            return serve(app, args.port, not args.no_open)
+        finally:
+            app.close()
     try:
         with _source(args) as src:
             if args.cmd == "list":

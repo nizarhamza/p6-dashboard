@@ -55,7 +55,8 @@ def _readonly(path: str) -> sqlite3.Connection:
     # dashboard process may open several sources, so the cache is cleared for each one. One source at a time.
     _state._cols_cache.clear()
     uri = "file:" + urllib.parse.quote(os.path.abspath(path).replace("\\", "/"), safe="/:") + "?mode=ro"
-    con = sqlite3.connect(uri, uri=True, timeout=5)
+    # serve answers in the server's thread, one request at a time: the connection is never used by two at once
+    con = sqlite3.connect(uri, uri=True, timeout=5, check_same_thread=False)
     con.execute("PRAGMA query_only = ON")
     con.row_factory = sqlite3.Row
     return con

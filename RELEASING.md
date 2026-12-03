@@ -10,6 +10,8 @@
      figures with the product's `p6_project_summary` and cost earned value. Real schedules never enter this
      repository.
    - Open the demo dashboard in a browser: every tab, both themes, phone width, print preview.
+   - `p6-dashboard serve --xer` with the demo files: the list, a dashboard, a baseline and a weight change, an
+     error (`?weight=resource:NOPE`), Save as HTML.
 3. Merge to `main` once CI is green, then tag: `git tag vX.Y.Z` and `git push origin vX.Y.Z`.
 4. The Release workflow checks that the tag matches `__version__`, runs the tests and opens a DRAFT release with
    the wheel, the source archive, the demo dashboard and `SHA256SUMS`, its notes taken from `CHANGELOG.md`.

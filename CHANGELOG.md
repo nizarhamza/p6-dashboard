@@ -19,3 +19,7 @@ First release: one command writes one self-contained HTML performance dashboard 
 - Activity panel: dates, variances, float, cost, resources, predecessors and successors with the driving links.
 - Light and dark themes, A3 landscape print, 12 px minimum text.
 - Offline: fonts embedded (IBM Plex, Source Serif 4, SIL Open Font License); large datasets embedded compressed.
+- `serve`: the projects of a source in the browser, from this PC only (127.0.0.1, GET only, Host checked,
+  read-only source): a list grouped by EPS, each dashboard with a bar to change the baseline and the weight, and
+  Save as HTML (the file `build` writes). Pages kept in memory until a source file changes; a "Building..." page
+  while a large project is read.
