@@ -1,8 +1,9 @@
 """p6-dashboard command line.
 
     p6-dashboard list    [--db PATH | --xer FILE ...]
-    p6-dashboard dataset --project ID [--baseline ID] [--weight auto|units|cost|resource:ID] [--codes A,B]
-                         [--db PATH | --xer FILE ...] [--out FILE.json]
+    p6-dashboard build   --project ID [--baseline ID] [--weight auto|units|cost|resource:ID] [--codes A,B]
+                         [--db PATH | --xer FILE ...] [--out FILE.html]
+    p6-dashboard dataset (same options as build) [--out FILE.json]
 
 Without --db or --xer the database MCP for Primavera P6 is set to use is read (its Settings app).
 """
@@ -11,11 +12,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 from p6_dashboard import __version__
 from p6_dashboard.extract import NEAR_CRITICAL_DAYS, ExtractError, build_dataset, list_projects
+from p6_dashboard.render import write
 from p6_dashboard.sources import SourceError, open_configured, open_sqlite, open_xer
+
+
+def _safe_name(project_id: str) -> str:
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", project_id).strip(" .")
+    return name or "project"
 
 
 def _source(args):
@@ -32,18 +40,21 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="p6-dashboard", description="Primavera P6 performance dashboards.")
     ap.add_argument("--version", action="version", version=f"p6-dashboard {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("list", "dataset"):
-        p = sub.add_parser(name)
+    helps = {"list": "list the projects of the source", "build": "write the HTML dashboard of a project",
+             "dataset": "write the dashboard data of a project as JSON"}
+    for name in ("list", "build", "dataset"):
+        p = sub.add_parser(name, help=helps[name])
         g = p.add_argument_group("source (default: the database MCP for Primavera P6 uses)")
         g.add_argument("--db", help="P6 SQLite database file")
         g.add_argument("--xer", nargs="+", metavar="FILE", help="XER files (the project and its baseline)")
-        if name == "dataset":
+        if name != "list":
             p.add_argument("--project", required=True, help="Project ID")
             p.add_argument("--baseline", help="Baseline Project ID (default: the project baseline set in P6)")
             p.add_argument("--weight", default="auto", help="auto, units, cost or resource:<Resource ID>")
             p.add_argument("--codes", help="activity code types to filter on, comma separated (default: all)")
             p.add_argument("--near-days", type=float, default=NEAR_CRITICAL_DAYS, help="near critical float limit")
-            p.add_argument("--out", help="JSON file (default: standard output)")
+            p.add_argument("--out", help="JSON file (default: standard output)" if name == "dataset"
+                           else "HTML file (default: <Project ID>.dashboard.html in the current folder)")
     args = ap.parse_args(argv)
     try:
         with _source(args) as src:
@@ -54,6 +65,11 @@ def main(argv=None) -> int:
                 return 0
             codes = [c.strip() for c in args.codes.split(",") if c.strip()] if args.codes else None
             data = build_dataset(src, args.project, args.baseline, args.weight, codes, args.near_days)
+        if args.cmd == "build":
+            out = args.out or _safe_name(data["project"]["id"]) + ".dashboard.html"
+            size = write(data, out)
+            print(f"{out}: {len(data['acts'])} activities, {size / 1e6:.1f} MB")
+            return 0
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:

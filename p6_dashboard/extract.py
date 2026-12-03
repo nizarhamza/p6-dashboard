@@ -163,6 +163,12 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
     except ValueError as e:
         raise ExtractError(str(e)) from None
     notes: list[str] = []
+    if bid is None and not baseline and src.kind == "xer":
+        # XER files rarely carry the baseline link: with one other project in the files, it is the baseline
+        others = [r[0] for r in con.execute("SELECT proj_id FROM PROJECT WHERE proj_id <> ?", (pid,))]
+        if len(others) == 1:
+            bid = others[0]
+            notes.append("Baseline: the other project of the XER files (no baseline link in the files).")
     if bid is None:
         notes.append("No baseline: planned values use the project's own planned dates.")
     prj = dict(con.execute("SELECT * FROM PROJECT WHERE proj_id = ?", (pid,)).fetchone())

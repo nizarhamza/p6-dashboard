@@ -1,0 +1,69 @@
+"""The single-file HTML page: placeholders filled, data embedded safely, the build command."""
+
+import json
+import os
+import re
+
+import pytest
+
+from p6_dashboard import cli, render
+from p6_dashboard.extract import build_dataset
+from p6_dashboard.sources import open_xer
+
+FIX = os.path.join(os.path.dirname(__file__), "fixtures")
+XER = [os.path.join(FIX, "demo_update.xer"), os.path.join(FIX, "demo_baseline.xer")]
+
+
+@pytest.fixture(scope="module")
+def data():
+    with open_xer(XER) as src:
+        return build_dataset(src, "DEMO-SS225")
+
+
+def _embedded(page: str) -> dict:
+    m = re.search(r"<script>window\.P6DASH = (.*?);</script>", page, re.S)
+    assert m, "data script missing"
+    return json.loads(m.group(1).replace("<\\/", "</").replace("<\\!--", "<!--"))
+
+
+def test_page_is_complete(data):
+    page = render.render(data)
+    for key in ("__TITLE__", "/*__CSS__*/", "/*__JS__*/", '"__DATA__"'):
+        assert key not in page
+    assert "<title>DEMO-SS225 · performance dashboard</title>" in page
+    assert ":root{" in page and "function renderView()" in page
+    assert _embedded(page) == data
+
+
+def test_xer_pair_picks_the_baseline(data):
+    # the XER files carry no baseline link: the other project of the files is taken, and said so
+    assert data["baseline"]["id"] == "DEMO-SS225_BL"
+    assert any("other project of the XER files" in n for n in data["meta"]["notes"])
+
+
+def test_data_cannot_break_out_of_the_script(data):
+    hostile = json.loads(json.dumps(data))
+    hostile["acts"][0][hostile["fields"].index("name")] = "</script><script>alert(1)</script><!-- /*__JS__*/"
+    page = render.render(hostile)
+    assert page.count("</script>") == 3  # theme bootstrap, data, app, and nothing more
+    assert "alert(1)</script>" not in page
+    assert _embedded(page) == hostile
+
+
+def test_build_command(tmp_path, capsys):
+    out = tmp_path / "demo.html"
+    assert cli.main(["build", "--xer", *XER, "--project", "DEMO-SS225", "--out", str(out)]) == 0
+    assert "214 activities" in capsys.readouterr().out
+    assert _embedded(out.read_text(encoding="utf-8"))["project"]["id"] == "DEMO-SS225"
+
+
+def test_build_default_name(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["build", "--xer", *XER, "--project", "DEMO-SS225"]) == 0
+    assert (tmp_path / "DEMO-SS225.dashboard.html").is_file()
+    assert cli._safe_name('A/B:C*"x"') == "A_B_C_x_"
+
+
+def test_build_unknown_project(capsys):
+    assert cli.main(["build", "--xer", *XER, "--project", "NOPE"]) == 2
+    assert "NOPE" in capsys.readouterr().err
