@@ -116,3 +116,15 @@ def test_font_files_and_licences_ship():
     for name in ("LICENSE-ibm-plex.txt", "LICENSE-source-serif-4.txt"):
         with open(os.path.join(fonts, name), encoding="utf-8") as f:
             assert "SIL Open Font License" in f.read()
+
+
+def test_layout_rules_for_phone_and_print():
+    """The view's grid column may shrink below its content (wide tables scroll inside their own box instead of
+    widening the page at phone width), and print keeps the wide layout on A3 with headings kept with what
+    follows (no section forced whole onto a new page)."""
+    css = open(os.path.join(os.path.dirname(render.__file__), "web", "styles.css"), encoding="utf-8").read()
+    view = re.search(r"^\.view\{([^}]*)\}", css, re.M)[1]
+    assert "grid-template-columns:minmax(0,1fr)" in view
+    printing = css[css.index("@media print{"):]
+    assert ".kpis{grid-template-columns:repeat(6,1fr)}" in printing and "break-after:avoid" in printing
+    assert ".sec{break-inside:avoid}" not in printing

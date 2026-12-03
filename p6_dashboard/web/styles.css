@@ -76,7 +76,7 @@ button,input{font:inherit;color:inherit}
 .pop input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 
 /* content */
-.view{padding-top:24px;display:grid;gap:28px}
+.view{padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .lede{font:400 16px/1.6 var(--font-serif);max-width:78ch}
 .lede strong{font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -194,5 +194,13 @@ table.mini th,table.mini td{padding:4px 6px}
   .page{box-shadow:none;margin:0;padding:0;max-width:none}
   .tabs,.fbar button,.fbar input,.iconbtn,.more,.drawer,.tip{display:none!important}
   .tablewrap{max-height:none;overflow:visible}
-  .sec{break-inside:avoid}
+  /* the wide layout on paper, whatever width the browser lays the print out at */
+  .kpis{grid-template-columns:repeat(6,1fr)}
+  .kpi,.kpi:nth-child(n){border-top:0;border-left:1px solid var(--line);padding-left:16px}
+  .kpi:first-child{border-left:0;padding-left:0}
+  .cols{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  /* long sections flow over pages; a heading stays with what follows, charts and rows are not cut */
+  .sec .head,h2{break-after:avoid}
+  svg.chart,.kpi,.grp,tr,li{break-inside:avoid}
 }
