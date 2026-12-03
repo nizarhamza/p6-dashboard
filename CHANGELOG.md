@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
 ## 0.1.0 (2026-12-03)
 
 First release: one command writes one self-contained HTML performance dashboard of a Primavera P6 project.
