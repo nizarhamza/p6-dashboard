@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-03)
 
 First release: one command writes one self-contained HTML performance dashboard of a Primavera P6 project.
+Requires MCP for Primavera P6 4.3.0 (installed from its v4.3.0 tag).
 
 - Sources: XER files (an update and its baseline), a P6 Professional standalone database, or the database MCP for
   Primavera P6 is set to use. The dataset and the page are MCP for Primavera P6's own dashboard module
