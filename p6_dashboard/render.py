@@ -38,6 +38,24 @@ def _asset(name: str) -> str:
     return (_WEB / name).read_text(encoding="utf-8")
 
 
+# the faces the stylesheet uses (web/fonts/README.txt: sources, versions, licences), Latin subset
+FONTS = (("IBM Plex Sans", "ibm-plex-sans", (400, 500, 600)), ("IBM Plex Mono", "ibm-plex-mono", (400, 600)),
+         ("Source Serif 4", "source-serif-4", (400, 600, 700)))
+LATIN = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,"
+         "U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
+
+
+def font_faces() -> str:
+    """@font-face rules with the WOFF2 files inlined as data URIs (about 220 kB), so the page needs no network."""
+    rules = []
+    for family, stem, weights in FONTS:
+        for w in weights:
+            data = base64.b64encode((_WEB / "fonts" / f"{stem}-latin-{w}.woff2").read_bytes()).decode("ascii")
+            rules.append(f"@font-face{{font-family:\"{family}\";font-style:normal;font-weight:{w};font-display:swap;"
+                         f"src:url(data:font/woff2;base64,{data}) format(\"woff2\");unicode-range:{LATIN}}}")
+    return "\n".join(rules)
+
+
 def _script_safe(text: str) -> str:
     # inside <script>, "</" could close the element and "<!--" could open a comment: escape both
     return text.replace("</", "<\\/").replace("<!--", "<\\!--")
@@ -57,7 +75,7 @@ def render(data: dict, compress: Optional[bool] = None) -> str:
     app = _script_safe(_LOADER.replace("/*__APP__*/", _asset("app.js")))
     for key, value in (
         ("__TITLE__", html.escape(title)),
-        ("/*__CSS__*/", _asset("styles.css")),
+        ("/*__CSS__*/", font_faces() + "\n" + _asset("styles.css")),
         ("/*__JS__*/", app),
         ('"__DATA__"', payload),  # last, so no text in the data is taken for a placeholder
     ):

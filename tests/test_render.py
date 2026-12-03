@@ -96,3 +96,23 @@ def test_page_script_parses(data, tmp_path):
     f.write_text(app, encoding="utf-8")
     r = subprocess.run([shutil.which("node"), "--check", str(f)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_page_is_offline(data):
+    page = render.render(data)
+    assert not re.search(r"""(?:src|href)\s*=\s*["']?https?:""", page, re.I)  # no external script, style or font
+    assert "fonts.googleapis" not in page
+    faces = re.findall(r'@font-face\{font-family:"([^"]+)";font-style:normal;font-weight:(\d+)', page)
+    assert len(faces) == sum(len(w) for _, _, w in render.FONTS) == 8
+    assert page.count("src:url(data:font/woff2;base64,d09GMg") == 8  # "wOF2" magic
+
+
+def test_font_files_and_licences_ship():
+    fonts = os.path.join(os.path.dirname(render.__file__), "web", "fonts")
+    for _, stem, weights in render.FONTS:
+        for w in weights:
+            with open(os.path.join(fonts, f"{stem}-latin-{w}.woff2"), "rb") as f:
+                assert f.read(4) == b"wOF2"
+    for name in ("LICENSE-ibm-plex.txt", "LICENSE-source-serif-4.txt"):
+        with open(os.path.join(fonts, name), encoding="utf-8") as f:
+            assert "SIL Open Font License" in f.read()
