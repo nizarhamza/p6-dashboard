@@ -10,6 +10,8 @@ First release: one command writes one self-contained HTML performance dashboard 
   technique, VAC), resources (labor per month against the baseline, units by resource), critical path (P6 float
   paths or the longest path, driving links), WBS tree, breakdown by any activity code, activities (sortable, CSV
   download), milestones.
+- Weights of the progress percentages: budgeted units (the default when the project has them), budgeted cost, the
+  units of one resource, original duration or one per activity.
 - Filters on WBS levels 1 and 2, every activity code type, status, criticality, float path and a text search;
   every figure is recomputed for the activities kept. Filters and view are kept in the link.
 - Activity panel: dates, variances, float, cost, resources, predecessors and successors with the driving links.

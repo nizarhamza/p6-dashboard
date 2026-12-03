@@ -1,7 +1,8 @@
 """p6-dashboard command line.
 
     p6-dashboard list    [--db PATH | --xer FILE ...]
-    p6-dashboard build   --project ID [--baseline ID] [--weight auto|units|cost|resource:ID] [--codes A,B]
+    p6-dashboard build   --project ID [--baseline ID] [--codes A,B]
+                         [--weight auto|units|cost|duration|equal|resource:ID]
                          [--db PATH | --xer FILE ...] [--out FILE.html]
     p6-dashboard dataset (same options as build) [--out FILE.json]
 
@@ -50,7 +51,8 @@ def main(argv=None) -> int:
         if name != "list":
             p.add_argument("--project", required=True, help="Project ID")
             p.add_argument("--baseline", help="Baseline Project ID (default: the project baseline set in P6)")
-            p.add_argument("--weight", default="auto", help="auto, units, cost or resource:<Resource ID>")
+            p.add_argument("--weight", default="auto", help="auto (units, else cost), units, cost, duration, equal "
+                                                                "or resource:<Resource ID>")
             p.add_argument("--codes", help="activity code types to filter on, comma separated (default: all)")
             p.add_argument("--near-days", type=float, default=NEAR_CRITICAL_DAYS, help="near critical float limit")
             p.add_argument("--out", help="JSON file (default: standard output)" if name == "dataset"

@@ -714,7 +714,7 @@ $('print').onclick = () => print();
 
 // header and footer
 $('m-name').textContent = P.name;
-$('m-ids').textContent = `${P.id}${D.baseline ? ' against baseline ' + D.baseline.id : ' (no baseline)'} · weights: ${D.meta.weight.label.toLowerCase()}`;
+$('m-ids').textContent = `${P.id}${D.baseline ? ' against baseline ' + D.baseline.id : ' (no baseline)'} · weights: ${D.meta.weight.label.charAt(0).toLowerCase() + D.meta.weight.label.slice(1)}`;
 $('m-dd').textContent = dstr(P.dd);
 const flag = $('m-flag');
 if (P.slip_wd == null) flag.hidden = true;

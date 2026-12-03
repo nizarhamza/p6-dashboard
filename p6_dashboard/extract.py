@@ -2,7 +2,9 @@
 read with MCP for Primavera P6's readers (p6_dashboard.sources.P6) so every figure matches the product's tools.
 
 Weights: the budgeted quantity of each activity in one measure (`units`: labor and nonlabor units, `cost`:
-budgeted cost, or the units of one resource). Earned = budget x performance % complete under the WBS earned
+budgeted cost, or the units of one resource), or a weight of the activity itself (`duration`: original duration
+in hours, milestones, LOE and WBS summary left out, as p6_project_summary's duration %; `equal`: 1 per
+activity, LOE and WBS summary left out). Earned = budget x performance % complete under the WBS earned
 value technique (p6_progress_curve's definition). Planned = the baseline's budget spread over the baseline's
 planned dates, on the working time of each assignment's calendar and resource curve, as p6_progress_curve; the
 planned value at the data date is linear over calendar time, as p6_project_summary.
@@ -79,26 +81,60 @@ def list_projects(src: Source) -> list[dict]:
              "is_baseline": r["orig"] is not None or r["flag"] == "N"} for r in rows]
 
 
+WEIGHT_LABELS = {"units": "Budgeted units (labor and nonlabor)", "cost": "Budgeted cost",
+                 "duration": "Original duration in hours (milestones, LOE and WBS summary left out)",
+                 "equal": "One per activity (LOE and WBS summary left out)"}
+ACTIVITY_WEIGHTS = ("duration", "equal")  # weights of the activity itself, not of its assignments
+NO_WEIGHT_TYPES = ("TT_LOE", "TT_WBS")  # their dates and progress mirror other activities: never weighted alone
+
+
 def _weight_measure(con, pid: int, weight: str) -> tuple[str, Optional[str], str]:
     """(measure, resource, label) of the weight option: 'auto' (units when the project has budgeted units, else
-    cost), 'units', 'cost' or 'resource:<Resource ID>'."""
+    cost), 'units', 'cost', 'duration', 'equal' or 'resource:<Resource ID>'."""
     if weight.startswith("resource:"):
         res = weight.split(":", 1)[1].strip()
         if not con.execute("SELECT 1 FROM RSRC WHERE rsrc_short_name = ?" + P6.alive(con, "RSRC"), (res,)).fetchone():
             raise ExtractError(f"Resource not found: {res}")
         return "units", res, f"Units of resource {res}"
-    if weight in ("units", "cost"):
-        return weight, None, "Budgeted units (labor and nonlabor)" if weight == "units" else "Budgeted cost"
+    if weight in WEIGHT_LABELS:
+        return weight, None, WEIGHT_LABELS[weight]
     if weight != "auto":
-        raise ExtractError(f"weight: {weight!r} is not auto, units, cost or resource:<Resource ID>")
+        raise ExtractError(f"weight: {weight!r} is not auto, units, cost, duration, equal or resource:<Resource ID>")
     units = sum(float(r["target"]) for r in P6.measure_rows(con, pid, "units"))
     if units > 0:
-        return "units", None, "Budgeted units (labor and nonlabor)"
+        return "units", None, WEIGHT_LABELS["units"]
     cost = sum(float(r["target"]) for r in P6.measure_rows(con, pid, "cost"))
     if cost > 0:
-        return "cost", None, "Budgeted cost"
-    raise ExtractError("The project has no budgeted units or cost to weight its activities: pass weight= "
-                       "resource:<Resource ID>, or add resource assignments in P6.")
+        return "cost", None, WEIGHT_LABELS["cost"]
+    raise ExtractError("The project has no budgeted units or cost to weight its activities: pass --weight duration, "
+                       "equal or resource:<Resource ID>, or add resource assignments in P6.")
+
+
+def _activity_rows(con, pid: int, measure: str) -> dict[int, list]:
+    """Rows shaped as P6.measure_rows rows (what P6.curve_items, P6.ev_pct and the working time spread read), one
+    per activity weighted by itself: target = original duration in hours ('duration') or 1 ('equal'); remain =
+    the remaining share of it (remaining / original duration; a completed activity 0, one not started all of it);
+    actual = the rest once started. Planned over the activity's planned dates, actual from its actual start,
+    remaining over its remaining dates, on the activity's calendar, as an assignment without a resource curve."""
+    out: dict[int, list] = {}
+    for t in con.execute(P6.act_from(con), (pid,)):
+        t = dict(t)
+        kind, st = t["task_type"], t["status_code"]
+        if kind in NO_WEIGHT_TYPES or (measure == "duration" and kind in ("TT_Mile", "TT_FinMile")):
+            continue
+        od, rd = float(t["target_drtn_hr_cnt"] or 0), float(t["remain_drtn_hr_cnt"] or 0)
+        q = od if measure == "duration" else 1.0
+        if q <= 0:
+            continue
+        left = 0.0 if st == "TK_Complete" else 1.0 if st == "TK_NotStart" or od <= 0 else min(1.0, max(0.0, rd / od))
+        out[t["task_id"]] = [{
+            **_ev_row(t), "wbs_id": t["wbs_id"], "target": q, "remain": q * left,
+            "actual": 0.0 if st == "TK_NotStart" else q * (1 - left),
+            **{k: t.get(k) for k in ("target_start_date", "target_end_date", "act_start_date", "act_end_date",
+                                     "restart_date", "reend_date")},
+            "taskrsrc_id": None, "rsrc_id": None, "rsrc_type": None, "rsrc_kind": None, "curv_id": None,
+            "task_type": kind, "task_clndr_id": t["clndr_id"], "rsrc_clndr_id": None}]
+    return out
 
 
 def _rows_by_task(con, rows: Sequence[sqlite3.Row]) -> dict[int, list]:
@@ -273,21 +309,26 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
         return round(cal.work_days(a, b), 1) + 0.0
 
     measure, resource, wlabel = _weight_measure(con, pid, weight)
-    sp = P6.Spread(con, [pid] + ([bid] if bid is not None else []), measure)
-    ev_map = P6.ev_map(con, pid)
-    cur_rows = _rows_by_task(con, P6.measure_rows(con, pid, measure, resource))
+    by_activity = measure in ACTIVITY_WEIGHTS
     pids = [pid] + ([bid] if bid is not None else [])
+    sp = P6.Spread(con, pids, "units" if by_activity else measure)
+    ev_map = P6.ev_map(con, pid)
+    cur_rows = (_activity_rows(con, pid, measure) if by_activity
+                else _rows_by_task(con, P6.measure_rows(con, pid, measure, resource)))
 
     def bl_by_code(measure_: str, resource_: Optional[str] = None, every_type: bool = False) -> dict[str, list]:
         if bid is None:
             return {}
         return _by_code(con, bid, _rows_by_task(con, P6.measure_rows(con, bid, measure_, resource_, every_type)))
-    bl_rows = bl_by_code(measure, resource)
+    bl_rows = (_by_code(con, bid, _activity_rows(con, bid, measure)) if by_activity and bid is not None
+               else bl_by_code(measure, resource))
+    if by_activity and not any(cur_rows.values()):
+        raise ExtractError(f"{project} has no activity to weight by {measure}.")
 
     # costs (every assignment plus expenses, as p6_progress_check's cost earned value) and units of every
     # resource type (labor for the histogram, every type for the resource table)
     csp = sp if measure == "cost" else P6.Spread(con, pids, "cost")
-    usp = sp if measure == "units" else P6.Spread(con, pids, "units")
+    usp = sp if measure == "units" or by_activity else P6.Spread(con, pids, "units")
     cost_rows = _rows_by_task(con, P6.measure_rows(con, pid, "cost"))
     cost_bl = bl_by_code("cost")
     exp_rows, exp_note = _expenses_by_task(con, pid)
@@ -448,6 +489,10 @@ def build_dataset(src: Source, project: str, baseline: Optional[str] = None, wei
                                                       if t["early_end_date"]), default=None)
     bl_finish = max((f for _, f in bl_dates.values() if f), default=None) if bid is not None else None
     must = P6.db_dt(prj.get("plan_end_date"))
+    if bid is not None and totals["bl_budget"] > 0 and abs(totals["budget"] / totals["bl_budget"] - 1) > 0.1:
+        notes.append(f"The baseline weighs {totals['bl_budget']:,.0f} in all and the project {totals['budget']:,.0f} "
+                     f"({100 * (totals['budget'] / totals['bl_budget'] - 1):+.0f} %): planned uses the baseline's "
+                     "weights and earned the project's, so the SPI also reflects that change.")
     if sp.counts.get("calendar_time"):
         notes.append(f"{sp.counts['calendar_time']} spans without working time on their calendar are spread over "
                      "calendar time.")

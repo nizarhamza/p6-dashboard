@@ -48,8 +48,10 @@ same data as JSON.
 
 Without `--db` or `--xer`, the database MCP for Primavera P6 is set to use is read.
 
-Options: `--weight auto|units|cost|resource:<Resource ID>` (what the progress percentages weigh),
-`--codes "Discipline,Phase"` (the activity code types to filter on), `--near-days 10`.
+Options: `--weight` (what the progress percentages weigh): `auto` (the default: budgeted units when the project
+has them, else budgeted cost), `units`, `cost`, `resource:<Resource ID>`, `duration` (original duration in hours;
+milestones, LOE and WBS summary left out, as the product's duration % complete) or `equal` (one per activity, LOE
+and WBS summary left out). `--codes "Discipline,Phase"` (the activity code types to filter on), `--near-days 10`.
 
 ## Data
 

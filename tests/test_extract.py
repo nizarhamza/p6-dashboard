@@ -85,6 +85,40 @@ def test_weight_options(src):
         build_dataset(src, "DEMO-SS225", "DEMO-SS225_BL", weight="resource:NOPE")
     with pytest.raises(ExtractError):
         build_dataset(src, "DEMO-SS225", "DEMO-SS225_BL", codes=["Nope"])
+    with pytest.raises(ExtractError, match="duration, equal"):
+        build_dataset(src, "DEMO-SS225", "DEMO-SS225_BL", weight="hours")
+
+
+@pytest.mark.parametrize("weight", ["duration", "equal"])
+def test_activity_weights(src, weight):
+    """duration: original hours of every activity but milestones, LOE and WBS summary (the activities of
+    p6_project_summary's duration %); equal: 1 per activity but LOE and WBS summary. Earned = weight x the
+    activity's performance %, and the curves add up to the totals, as with units."""
+    d = build_dataset(src, "DEMO-SS225", "DEMO-SS225_BL", weight=weight)
+    assert d["meta"]["weight"]["measure"] == weight and d["meta"]["weight"]["label"]
+    skip = ("TT_LOE", "TT_WBS") + (("TT_Mile", "TT_FinMile") if weight == "duration" else ())
+    q = "SUM(target_drtn_hr_cnt)" if weight == "duration" else "COUNT(*)"
+
+    def expected(project):
+        marks = ", ".join("?" * len(skip))
+        return src.con.execute(f"SELECT {q} FROM TASK WHERE proj_id = ? AND task_type NOT IN ({marks})",
+                               (P6.project_id(src.con, project), *skip)).fetchone()[0]
+    t = d["totals"]
+    assert t["budget"] == pytest.approx(expected("DEMO-SS225"))
+    assert t["bl_budget"] == pytest.approx(expected("DEMO-SS225_BL"))
+    assert sum(a[X["w"]] * a[X["pct"]] / 100 for a in d["acts"]) == pytest.approx(t["earned"], rel=1e-3)
+    assert 0 < t["earned"] < t["budget"] and 0 < t["pv"] < t["bl_budget"]
+    gap = abs(t["budget"] / t["bl_budget"] - 1) > 0.1
+    assert gap == any(n.startswith("The baseline weighs") for n in d["meta"]["notes"])
+    for a in d["acts"]:
+        if a[X["type"]] in (3, 4) or (weight == "duration" and a[X["type"]] in (1, 2)):
+            assert a[X["w"]] == 0
+
+    def total(k):
+        return sum(sum(c[k][1:]) for c in d["curves"] if c[k])
+    assert total(0) == pytest.approx(t["bl_budget"], rel=1e-6, abs=0.01)  # increments kept to 4 decimals
+    assert total(1) == pytest.approx(t["earned"], rel=1e-6, abs=0.01)
+    assert total(2) == pytest.approx(t["budget"] - t["earned"], rel=1e-6, abs=0.01)
 
 
 def test_sqlite_source_gives_the_same_dataset(src, data, tmp_path):
