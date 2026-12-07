@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-07)
+
+Requires MCP for Primavera P6 4.4.1 (installed from its v4.4.1 tag).
+
+- Fixed: `build`, `dataset` and `serve` on a P6 database (`--db`, or the database MCP for Primavera P6 is set to
+  use) refused every project with "has no data date: schedule it in P6 (F9) first", even right after an F9. P6
+  declares its column names in upper case and the dashboard module of MCP for Primavera P6 4.3.0 read them in lower
+  case only; 4.4.1 fixes it. XER files were not affected.
+- Changed (from MCP for Primavera P6 4.4.0): the cost weight of the progress percentages (planned, earned, SPI and
+  the S-curves) counts the project's expenses, as the cost view already did, and `--weight auto` picks the cost
+  weight for a project with expenses and no budgeted units.
+- Tests: the command line now also builds from a database whose columns are in upper case, as P6 declares them.
 
 ## 0.1.0 (2026-12-03)
 
