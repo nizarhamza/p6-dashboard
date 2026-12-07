@@ -3,7 +3,7 @@
 Interactive, self-contained HTML performance dashboards of Primavera P6 projects, built on
 [MCP for Primavera P6](https://github.com/nizarhamza/p6-mcp).
 
-Status: first release, v0.1.0. One command writes one HTML file that opens in any browser,
+Status: v0.1.1. One command writes one HTML file that opens in any browser,
 offline too (fonts embedded: IBM Plex and Source Serif 4, SIL Open Font License, shipped with MCP for Primavera
 P6), and can be mailed or printed (A3 landscape). Views: overview, progress and SPI, cost
 (earned value, CPI, EAC, when the project has costs), resources (labor histogram against the baseline, units by
@@ -29,7 +29,8 @@ The dashboard itself (the data it reads and the page) is part of MCP for Primave
 `p6mcp.core.htmldash`: in Claude Desktop or another MCP client, ask for it and the product's tool
 `p6_export_html_dashboard` writes the same page. p6-dashboard is the command line for it, without an AI client:
 it opens the source (XER files, a database file or the database the product is set to use) and calls that module.
-p6-dashboard 0.1.0 installs MCP for Primavera P6 4.3.0, the first release that ships the module.
+p6-dashboard 0.1.1 installs MCP for Primavera P6 4.4.1, the first release whose module reads a real P6 database
+(0.1.0 installed 4.3.0, which refused every project of one).
 
 ## What it reads
 

@@ -10,9 +10,9 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = [
-    # the dataset and the page are the product's (p6mcp.core.htmldash); pinned to the commit that added them
-    # (nizarhamza/p6-mcp#81) until the release that ships them (4.3.0)
-    "p6mcp @ git+https://github.com/nizarhamza/p6-mcp@v4.3.0",
+    # the dataset and the page are the product's (p6mcp.core.htmldash); 4.4.1 is the first release that reads a
+    # real P6 database (4.3.0 and 4.4.0 refused every project of one: "has no data date")
+    "p6mcp @ git+https://github.com/nizarhamza/p6-mcp@v4.4.1",
 ]
 
 classifiers = [

@@ -7,8 +7,9 @@
    - `ruff check .` and `python -m pytest -q` with `P6DASH_FORBIDDEN` set to the private list of real project and
      client names (the test then fails on any of them in a tracked file).
    - The maintainer's real-data check: build the dashboard of the private reference project and compare its key
-     figures with the product's `p6_project_summary` and cost earned value. Real schedules never enter this
-     repository.
+     figures with the product's `p6_project_summary` and cost earned value, then build dashboards from a copy of a
+     real P6 database with `--db` as well (P6 declares its columns in upper case: 0.1.0 refused every project of a
+     real database while every XER build passed). Real schedules never enter this repository.
    - Open the demo dashboard in a browser: every tab, both themes, phone width, print preview.
    - `p6-dashboard serve --xer` with the demo files: the list, a dashboard, a baseline and a weight change, an
      error (`?weight=resource:NOPE`), Save as HTML.

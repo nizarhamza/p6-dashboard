@@ -6,6 +6,8 @@ import gzip
 import json
 import os
 import re
+import shutil
+import sqlite3
 
 import pytest
 from p6mcp.core import reporting
@@ -99,6 +101,40 @@ def test_errors(args, why, tmp_path, capsys):
     assert cli.main(["build", "--xer", *XER, *args, "--out", str(tmp_path / "x.html")]) == 2
     assert why in capsys.readouterr().err
     assert not (tmp_path / "x.html").exists()
+
+
+def upper_case_database(path) -> None:
+    """Rebuild every table of a SQLite database with its column names in upper case, as P6 declares them in a real
+    database (the XER store declares them in lower case)."""
+    con = sqlite3.connect(path)
+    for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall():
+        cols = [(r[1], r[2]) for r in con.execute(f'PRAGMA table_info("{t}")')]
+        con.execute(f'CREATE TABLE "{t}__up" ({", ".join(f"{c.upper()} {k}" for c, k in cols)})')
+        con.execute(f'INSERT INTO "{t}__up" SELECT * FROM "{t}"')
+        con.execute(f'DROP TABLE "{t}"')
+        con.execute(f'ALTER TABLE "{t}__up" RENAME TO "{t}"')
+    con.commit()
+    con.close()
+
+
+def test_build_from_a_p6_database(tmp_path):
+    """A P6 database declares its columns in upper case: --db must give the dataset of the same XER files
+    (0.1.0 with MCP for Primavera P6 4.3.0 refused every project of a real database: 'has no data date')."""
+    db = tmp_path / "p6.db"
+    with open_xer(XER) as s:
+        shutil.copy(os.path.join(s._temp, "xer_store.db"), db)
+    upper_case_database(db)
+    con = sqlite3.connect(db)
+    assert con.execute("SELECT COUNT(*) FROM pragma_table_info('PROJECT') WHERE name = 'LAST_RECALC_DATE'"
+                       ).fetchone()[0] == 1
+    con.close()
+    args = ["--project", "DEMO-SS225", "--baseline", "DEMO-SS225_BL"]
+    assert cli.main(["dataset", "--xer", *XER, *args, "--out", str(tmp_path / "xer.json")]) == 0
+    assert cli.main(["dataset", "--db", str(db), *args, "--out", str(tmp_path / "db.json")]) == 0
+    from_xer, from_db = (json.loads((tmp_path / f).read_text(encoding="utf-8")) for f in ("xer.json", "db.json"))
+    assert from_db["meta"]["source_kind"] == "sqlite" and len(from_db["acts"]) == 214
+    for k in ("project", "baseline", "totals", "acts", "wbs", "links", "curves", "cost"):
+        assert from_db.get(k) == from_xer.get(k), k
 
 
 def test_db_and_xer_together(capsys):
